@@ -22,7 +22,7 @@ use Illuminate\Support\ServiceProvider;
  * Composition root of the persistence: binds every repository port of the domain to its Eloquent
  * adapter on the default (MySQL) connection.
  *
- * Grids and routes are rows too (docs/adr/0005-persistence.md), so a store, its layout, its
+ * Grids and routes are rows too (.context/docs/adr/0005-persistence.md), so a store, its layout, its
  * assortment, its grid and its routes live and are deleted together.
  */
 final class PersistenceServiceProvider extends ServiceProvider

@@ -14,7 +14,7 @@ Two more readings, each with the moment it applies:
 
 - **before adding a class, or an import between `app/` folders** —
   [`architecture.md`](/.context/docs/architecture.md), section "Layers", and
-  [ADR 0001](/docs/adr/0001-layered-architecture.md);
+  [ADR 0001](/.context/docs/adr/0001-layered-architecture.md);
 - **before naming anything in the domain** — [`glossary.md`](/.context/docs/glossary.md): the
   English word to use, and the Portuguese word the 2020 code used for it.
 
@@ -30,21 +30,21 @@ Two more readings, each with the moment it applies:
 | --- | --- |
 | [Project overview](/.context/docs/project-overview.md) | What bway does, what v1 was, what the v2 rewrite delivers and in which phases |
 | [Architecture](/.context/docs/architecture.md) | Layers and their dependency rules, where each kind of class goes, the composition root |
-| [Development conventions](/.context/docs/development-conventions.md) | **Normative.** Quality gate, layer rules, doc comments, readability, commits, branches, PRs, language |
+| [Development conventions](/.context/docs/development-conventions.md) | **Normative.** Quality gate, layer rules, doc comments, readability, commits, branches, PRs, the board, parallel work, delegating to agents, which document each change updates, language |
 | [Development workflow](/.context/docs/development-workflow.md) | Docker setup, day-to-day `make` targets, recipes |
 | [Testing strategy](/.context/docs/testing-strategy.md) | Unit and feature tests with Pest, the coverage gate, what each phase must test |
 | [Glossary](/.context/docs/glossary.md) | Domain vocabulary, English ↔ Portuguese of v1, allowed abbreviations |
 | [Security](/.context/docs/security.md) | What v1 got wrong, what v2 guarantees, how to report a vulnerability |
 | [Tooling](/.context/docs/tooling.md) | Every Composer and npm script, hook and CI job, and what each one catches |
 | [Technical debt](/.context/docs/tech-debt.md) | Known gaps, with the reason they are still open |
-| [Decision records](/docs/adr/README.md) | Why the code is layered this way, and the choices behind the domain model |
+| [Decision records](/.context/docs/adr/README.md) | Why the code is layered this way, and the choices behind the domain model |
 
 ## Agents and skills
 
 Playbooks tailored to this repository, for agents that support them:
 
 - [`agents/architect-specialist.md`](/.context/agents/architect-specialist.md), [`agents/code-reviewer.md`](/.context/agents/code-reviewer.md), [`agents/test-writer.md`](/.context/agents/test-writer.md)
-- [`skills/code-review`](/.context/skills/code-review/SKILL.md), [`skills/commit-message`](/.context/skills/commit-message/SKILL.md), [`skills/test-generation`](/.context/skills/test-generation/SKILL.md)
+- [`skills/code-review`](/.context/skills/code-review/SKILL.md), [`skills/commit-message`](/.context/skills/commit-message/SKILL.md), [`skills/context-refresh`](/.context/skills/context-refresh/SKILL.md), [`skills/test-generation`](/.context/skills/test-generation/SKILL.md)
 
 ## Repository map
 
@@ -56,6 +56,7 @@ Playbooks tailored to this repository, for agents that support them:
 - `app/Providers/` — the composition root
 - `tests/Unit/`, `tests/Feature/` — Pest; unit tests never boot Laravel
 - `docker/`, `docker-compose.yml`, `Makefile` — the local stack (PHP 8.4 on FrankenPHP, MySQL 8.4)
-- `docs/adr/` — decision records; `docs/paper/` — the 2020 paper (Portuguese)
+- `.context/` — this knowledge base: guides and decision records (`docs/`, `docs/adr/`), agents, skills
+- `docs/paper/` — the 2020 paper (Portuguese)
 - `.github/` — CI, CodeQL, Dependabot, PR and issue templates, CODEOWNERS
 - The 2020 code is not here: it is the `v1` tag and the `legacy/v1` branch

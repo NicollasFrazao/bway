@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schema;
 
 /*
  * Shopping lists (v1's `tb_lista_compras`): one list per user, and its items in the order they were
- * added. An item keeps the name its product had when it was added (docs/adr/0002-domain-model.md).
+ * added. An item keeps the name its product had when it was added (.context/docs/adr/0002-domain-model.md).
  * (list, product) is unique, as the aggregate refuses a duplicate item.
  */
 return new class extends Migration
