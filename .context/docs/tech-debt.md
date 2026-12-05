@@ -29,11 +29,11 @@ decisions rather than tasks.
 
 | Id | Gap | Closed by |
 | --- | --- | --- |
-| TD-01 | No route mapped a floor plan or called the routing use cases | B6 (#9) and B7 (#10): every use case is behind a page ([ADR 0008](/docs/adr/0008-store-management.md)) |
-| TD-02 | The user model was Laravel's skeleton model, moved to `Infrastructure`, with no domain account | B5 (#8): `App\Domain\Account\Account`, mapped from the `users` row by `EloquentAccountRepository` ([ADR 0006](/docs/adr/0006-accounts-and-authorisation.md)) |
-| TD-03 | Feature tests ran on SQLite; production runs MySQL | B4 (#7): the feature tests run on MySQL 8.4 (`bway_testing`), locally and as a service of the CI `test` job ([ADR 0005](/docs/adr/0005-persistence.md)) |
+| TD-01 | No route mapped a floor plan or called the routing use cases | B6 (#9) and B7 (#10): every use case is behind a page ([ADR 0008](adr/0008-store-management.md)) |
+| TD-02 | The user model was Laravel's skeleton model, moved to `Infrastructure`, with no domain account | B5 (#8): `App\Domain\Account\Account`, mapped from the `users` row by `EloquentAccountRepository` ([ADR 0006](adr/0006-accounts-and-authorisation.md)) |
+| TD-03 | Feature tests ran on SQLite; production runs MySQL | B4 (#7): the feature tests run on MySQL 8.4 (`bway_testing`), locally and as a service of the CI `test` job ([ADR 0005](adr/0005-persistence.md)) |
 | TD-04 | The v1 fixtures (store 1 mapping, routes, floor plan) were not in the default branch | B2 (#5): copied verbatim from the `v1` tag into `tests/Fixtures/v1/store-1/`, used by `tests/Feature/Golden/StoreOneTest.php` |
-| TD-07 | The welcome page was Laravel's | B6 (#9): a home page in the app's layout ([ADR 0007](/docs/adr/0007-web-interface.md)) |
-| TD-09 | Grids and cached routes were JSON files on the `local` disk (`stores/<id>/`), not database rows | B4 (#7): moved to the `store_grids` and `routes` tables, the filesystem adapters removed ([ADR 0005](/docs/adr/0005-persistence.md)) |
+| TD-07 | The welcome page was Laravel's | B6 (#9): a home page in the app's layout ([ADR 0007](adr/0007-web-interface.md)) |
+| TD-09 | Grids and cached routes were JSON files on the `local` disk (`stores/<id>/`), not database rows | B4 (#7): moved to the `store_grids` and `routes` tables, the filesystem adapters removed ([ADR 0005](adr/0005-persistence.md)) |
 | TD-11 | A store's routes were found during the first visit's request | B7 (#10): a queued job finds every pair after the layout or the plan changes |
 | TD-13 | `MapFloorPlan` saved the grid and forgot the routes outside one transaction | B7 (#10): `StoreGridWriter` does both on the `Transaction` port |

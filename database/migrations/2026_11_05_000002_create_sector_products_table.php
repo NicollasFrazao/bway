@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Schema;
  * The assortment of each store (v1's `setor_produto`): the sector a product is sold in.
  *
  * v1 let a product sit in several sectors of a store; the domain sells it in one
- * (docs/adr/0004-visit-planning.md), so (store, product) is unique. The sector is referenced together
+ * (.context/docs/adr/0004-visit-planning.md), so (store, product) is unique. The sector is referenced together
  * with the store, so a row cannot place a product in another store's sector.
  */
 return new class extends Migration

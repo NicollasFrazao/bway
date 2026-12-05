@@ -14,7 +14,7 @@ scaffoldVersion: "2.0.0"
 ## Before designing
 
 Read [architecture.md](../docs/architecture.md) ("Layers", "Where things go") and
-[ADR 0001](/docs/adr/0001-layered-architecture.md). The issue of the phase (#4 to #11) lists the
+[ADR 0001](../docs/adr/0001-layered-architecture.md). The issue of the phase (#4 to #11) lists the
 classes it expects; start from those names, in the vocabulary of [glossary.md](../docs/glossary.md).
 
 ## Decisions this role makes
@@ -30,7 +30,7 @@ classes it expects; start from those names, in the vocabulary of [glossary.md](.
 - **Extension points.** An interface only where the issue names a variation (`Heuristic`,
   `VisitOrderingStrategy`, the colour classification of the mapper). Otherwise, a final class.
 - **When to write an ADR.** A decision that would be expensive to reverse: a new layer or rule, how
-  routes are cached, the persistence of the grid. One file in `docs/adr/`, numbered, with context,
+  routes are cached, the persistence of the grid. One file in `.context/docs/adr/`, numbered, with context,
   decision, alternatives and consequences.
 
 ## Checks
