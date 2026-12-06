@@ -138,10 +138,12 @@ binding of 2-opt over nearest neighbour, gives 3, 5, 6, 10, 11 (1,193 steps), th
 | B5 accounts | Every account rule in unit tests on in-memory adapters (`InMemoryAccountRepository`, `PrefixHasher`); the contract of `AccountRepository`; sign-up, sign-in (the same answer for a wrong password and an unknown email, five failures a minute), sign-out and password reset end to end (`tests/Feature/Accounts/`); other users' ids sent every way v1 accepted them change only the session's list, v1's URLs answer 404, and a form without its token gets 419 (`tests/Feature/ShoppingList/OwnListTest.php`); store management forbidden to a shopper (`tests/Feature/Admin/`) |
 | B6 web interface | The main flow on the seeded store 1 (`tests/Feature/Visit/`): the store choice, the visit in walking order with the unsold item, ticking an item off and the plan without it, the map with one walk highlighted and one polyline per walk, a store not mapped, ids that are not positive; `MapVisit` on drawn shops, a bending walk kept to its corners |
 | B7 store management | The admin flow over HTTP with real PNG plans (`tests/Support/PngFloorPlan.php`, `tests/Feature/Admin/StoreLayoutTest.php`): a store created from its plan, every refused plan and entrance writing nothing, sectors and partitions added, moved and removed, an overlap and the entrance's removal refused, the assortment, the queued route generation with the unreachable sectors listed, a new plan forgetting the routes; the use cases on in-memory adapters (`tests/Support/StoreKit.php`); the repository contracts for `add`, `save`, `next*Id`, the assortment's `save` and the cache's unreachable pairs |
+| Routes (#68) | Each route of [ADR 0009](adr/0009-resource-routes-for-the-html-application.md) under its new path and name, the paths it left answering 404 (405 where only the method changed), a `303` after every successful form and a `302` kept for a `GET` (`tests/Feature/Http/ResourceRoutesTest.php` and the `assertStatus(303)` of each flow), and acquiring the same item twice leaving it acquired once (`tests/Feature/Visit/VisitTest.php`) |
 
 ## Today
 
-524 tests (datasets counted one per case): the welcome page and the health route, the `context:*`
+610 tests (datasets counted one per case): the welcome page and the health route, the route map and
+the `303` after every form, the `context:*`
 commands and their classes, the user model (password hashing, hidden attributes), the accounts and
 the list and store pages of B5 (sign-up, sign-in, rate limits, password reset, a user's own list,
 the `manage-stores` gate, CSRF), the domain in

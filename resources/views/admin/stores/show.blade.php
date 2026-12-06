@@ -26,8 +26,9 @@
                 </svg>
             </figure>
         @endif
-        <form method="POST" action="{{ route('admin.stores.floor-plan', $id) }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('admin.stores.floor-plan.update', $id) }}" enctype="multipart/form-data">
             @csrf
+            @method('PUT')
             <label for="floor_plan">{{ __('stores.sections.floor_plan') }}</label>
             <input id="floor_plan" name="floor_plan" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required>
             <button type="submit">{{ __('stores.actions.map') }}</button>

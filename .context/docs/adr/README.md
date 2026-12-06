@@ -16,3 +16,4 @@ same pull request.
 | [0006](0006-accounts-and-authorisation.md) | Accounts and authorisation: the account in the domain, the owner from the session, a gate for store management | Accepted |
 | [0007](0007-web-interface.md) | Web interface: server-rendered Blade pages, the map drawn as SVG from the store's layout and its routes | Accepted |
 | [0008](0008-store-management.md) | Store management: a store created from its plan, a layout written through the aggregate, routes found on a queue | Accepted |
+| [0009](0009-resource-routes-for-the-html-application.md) | Resource routes for the HTML application: resource names, Laravel's resource actions, 303 after a form, the authentication routes as Laravel names them | Accepted |
