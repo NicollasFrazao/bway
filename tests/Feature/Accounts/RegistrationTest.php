@@ -37,7 +37,7 @@ it('shows the sign-up form with a form token', function (): void {
 });
 
 it('registers a shopper with a hashed password, signs them in and opens their list', function (): void {
-    post('/register', anaForm())->assertRedirect('/list');
+    post('/register', anaForm())->assertStatus(303)->assertRedirect('/shopping-list');
 
     $user = User::query()->where('email', 'ana@example.com')->sole();
     assertAuthenticatedAs($user);
@@ -47,7 +47,7 @@ it('registers a shopper with a hashed password, signs them in and opens their li
 });
 
 it('ignores a role sent with the form', function (): void {
-    post('/register', anaForm(['role' => 'administrator']))->assertRedirect('/list');
+    post('/register', anaForm(['role' => 'administrator']))->assertStatus(303)->assertRedirect('/shopping-list');
 
     expect(User::query()->sole()->role)->toBe('shopper');
 });
@@ -91,5 +91,5 @@ it('limits sign-ups to six a minute from one address', function (): void {
 });
 
 it('sends a signed-in user away from the guest pages', function (string $page): void {
-    actingAs(User::factory()->create())->get($page)->assertRedirect('/list');
+    actingAs(User::factory()->create())->get($page)->assertRedirect('/shopping-list');
 })->with(['/register', '/login', '/forgot-password']);

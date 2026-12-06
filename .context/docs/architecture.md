@@ -140,6 +140,40 @@ uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `St
 - `routes/web.php` — the home page; the guest pages (sign-up, sign-in, recovery); the list, store
   choice, visit and map routes behind `auth`, none of which takes a user id; `admin/` behind
   `can:manage-stores`. `/up` is Laravel's health route, used by the container's health check.
+- `app/Http/Middleware/SeeOtherAfterForm` — first in the `web` group: the `302` that answers a
+  `POST`, `PUT`, `PATCH` or `DELETE` becomes `303 See Other` (post/redirect/get).
+
+### Route map
+
+Every route follows the HTML routes of [api-conventions.md](api-conventions.md): a resource in the
+path, Laravel's resource actions, no verb or extension, and a `303` after every form. The one
+exception, the authentication routes, is [ADR 0009](adr/0009-resource-routes-for-the-html-application.md).
+
+| Method and path | Name | Controller | Who |
+| --- | --- | --- | --- |
+| `GET /` | `home` | the `home` view | anyone |
+| `GET`, `POST /register` | `register` | `Account\RegistrationController` | guests |
+| `GET`, `POST /login` | `login` | `Account\SessionController` | guests |
+| `GET /forgot-password`, `POST /forgot-password` | `password.request`, `password.email` | `Account\PasswordResetLinkController` | guests |
+| `GET /reset-password/{token}`, `POST /reset-password` | `password.reset`, `password.update` | `Account\NewPasswordController` | guests |
+| `POST /logout` | `logout` | `Account\SessionController` | signed in |
+| `GET /shopping-list` | `shopping-list` | `ShoppingListController::show` | signed in |
+| `POST /shopping-list/items` | `shopping-list.items.store` | `ShoppingListItemController::store` | signed in |
+| `DELETE /shopping-list/items` | `shopping-list.items.clear` | `ShoppingListController::clear` | signed in |
+| `DELETE /shopping-list/items/{product}` | `shopping-list.items.destroy` | `ShoppingListItemController::destroy` | signed in |
+| `GET /stores` | `stores` | `StoreSelectionController` | signed in |
+| `GET /stores/{store}/visit` | `visit` | `VisitController` | signed in |
+| `PUT /stores/{store}/visit/acquired-items/{product}` | `visit.acquired-items.update` | `AcquiredItemController::update` | signed in |
+| `GET /stores/{store}/map` | `visit.map` | `VisitMapController` | signed in |
+| `GET /admin/stores` | `admin.stores` | `Admin\StoreController::index` | administrators |
+| `GET /admin/stores/create`, `POST /admin/stores` | `admin.stores.create`, `admin.stores.store` | `Admin\NewStoreController` | administrators |
+| `GET /admin/stores/{store}` | `admin.stores.show` | `Admin\StoreController::show` | administrators |
+| `GET /admin/stores/{store}/grid` (`image/png`) | `admin.stores.grid` | `Admin\StoreGridController` | administrators |
+| `PUT /admin/stores/{store}/floor-plan` (multipart) | `admin.stores.floor-plan.update` | `Admin\FloorPlanController` | administrators |
+| `POST /admin/stores/{store}/sectors`, `PUT`, `DELETE …/sectors/{sector}` | `admin.stores.sectors.store`, `.update`, `.destroy` | `Admin\SectorController` | administrators |
+| `POST /admin/stores/{store}/partitions`, `DELETE …/partitions/{partition}` | `admin.stores.partitions.store`, `.destroy` | `Admin\PartitionController` | administrators |
+| `GET`, `PUT /admin/stores/{store}/assortment` | `admin.stores.assortment` | `Admin\AssortmentController` | administrators |
+| `POST /admin/stores/{store}/routes` | `admin.stores.routes` | `Admin\RouteGenerationController` | administrators |
 
 ## Runtime
 

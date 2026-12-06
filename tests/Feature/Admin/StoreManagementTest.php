@@ -36,7 +36,7 @@ it('forbids store management to a shopper, whatever the request claims', functio
 });
 
 it('hides the store management link from a shopper', function (): void {
-    actingAs(User::factory()->create())->get('/list')->assertOk()->assertDontSee('/admin/stores');
+    actingAs(User::factory()->create())->get('/shopping-list')->assertOk()->assertDontSee('/admin/stores');
 });
 
 it('sends a guest to the sign-in page', function (): void {

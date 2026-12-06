@@ -44,7 +44,7 @@ final readonly class ShoppingListController
     }
 
     /**
-     * Empties the list.
+     * Empties the list: its items go, the list itself, one per user, stays.
      *
      * @throws AuthenticationException when nobody is signed in.
      */

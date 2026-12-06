@@ -192,6 +192,7 @@ The pull request that changes the code updates the documents it makes stale, in 
 | The change | The document |
 | --- | --- |
 | A new concept or word of the domain | [glossary.md](glossary.md), with the v1 word when there is one |
+| A new or changed route | [architecture.md](architecture.md), "Route map"; an ADR when it does not follow [api-conventions.md](api-conventions.md) |
 | A new folder, layer, port or adapter | [architecture.md](architecture.md), "Where things go" and "What exists today" |
 | A new Composer or npm script, hook, `make` target or CI job | [tooling.md](tooling.md), [development-workflow.md](development-workflow.md) and the quality gate above |
 | New tests, a new test helper or a phase's tests | [testing-strategy.md](testing-strategy.md), "Conventions", "What each phase must test" and "Today" |

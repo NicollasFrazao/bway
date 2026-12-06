@@ -14,7 +14,7 @@
                 </li>
             @endforeach
         </ul>
-        <form method="POST" action="{{ route('shopping-list.clear') }}">
+        <form method="POST" action="{{ route('shopping-list.items.clear') }}">
             @csrf
             @method('DELETE')
             <button type="submit">{{ __('shopping-list.actions.clear') }}</button>
