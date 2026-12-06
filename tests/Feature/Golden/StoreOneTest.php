@@ -21,7 +21,7 @@ use function Pest\Laravel\assertDatabaseMissing;
 /*
  * Golden tests: the PHP mapping and routing against what v1 computed for store 1 and committed at
  * the `v1` tag (tests/Fixtures/v1/store-1/). Every difference is listed here with its cause, and
- * any other difference fails. The decisions are in docs/adr/0003-floor-plan-mapping-and-routing.md.
+ * any other difference fails. The decisions are in .context/docs/adr/0003-floor-plan-mapping-and-routing.md.
  */
 uses(RefreshDatabase::class);
 

@@ -13,7 +13,7 @@ scaffoldVersion: "2.0.0"
 One Laravel 13 application on PHP 8.4 and MySQL 8.4. Laravel lives at the edges: HTTP, persistence,
 queues, configuration. The rules of the problem (lists, stores, grids, routes, visit order) are plain
 PHP that can be read and tested without the framework. The decision and its trade-offs are in
-[ADR 0001](/docs/adr/0001-layered-architecture.md).
+[ADR 0001](adr/0001-layered-architecture.md).
 
 ## Layers
 
@@ -64,11 +64,11 @@ Checked by `composer check:architecture` (Deptrac, `deptrac.yaml`, run with `--f
 (`ShoppingList` uses `Catalog`; `Store` uses `Grid` and, for its assortment, `Catalog`; `FloorPlan`
 uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `Store` and `Routing`);
 `Grid` and `Account` use only `Shared`. The choices behind the model are in
-[ADR 0002](/docs/adr/0002-domain-model.md), for mapping and routing in
-[ADR 0003](/docs/adr/0003-floor-plan-mapping-and-routing.md), for the visit in
-[ADR 0004](/docs/adr/0004-visit-planning.md), for persistence in
-[ADR 0005](/docs/adr/0005-persistence.md), and for accounts in
-[ADR 0006](/docs/adr/0006-accounts-and-authorisation.md).
+[ADR 0002](adr/0002-domain-model.md), for mapping and routing in
+[ADR 0003](adr/0003-floor-plan-mapping-and-routing.md), for the visit in
+[ADR 0004](adr/0004-visit-planning.md), for persistence in
+[ADR 0005](adr/0005-persistence.md), and for accounts in
+[ADR 0006](adr/0006-accounts-and-authorisation.md).
 
 ### Design rules inside the layers
 
@@ -103,7 +103,7 @@ uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `St
   `FindRouteBetweenSectors`. B7 (#10) added `Store\CreateStore`, `EditSectors`, `EditPartitions`
   (through `LayoutWriter`), `EditAssortment`, `ShowStoreLayout`, `ShowStoreGrid`,
   `FloorPlan\StoreGridWriter`, and `Routing\GenerateStoreRoutes` and `TrackRouteGeneration`
-  ([ADR 0008](/docs/adr/0008-store-management.md)). B6 (#9) added `Visit\MapVisit` (the visit with each walk kept to its
+  ([ADR 0008](adr/0008-store-management.md)). B6 (#9) added `Visit\MapVisit` (the visit with each walk kept to its
   corners, for the map) and `ShoppingList\AcquireItem`; the visit pages call them. B5 (#8) added
   `Account\RegisterAccount`, `SignIn`, `ResetPassword` and `AuthoriseStoreManagement`;
   `ShoppingList\ShowShoppingList`, `AddProductToList`, `RemoveProductFromList`, `ClearShoppingList`
@@ -115,7 +115,7 @@ uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `St
   `Eloquent/` the `*Record` models they map from. Grids and routes are rows (`store_grids`, `routes`),
   not files. `StoreRepository` only reads: the seeders write stores through
   `Database\Seeders\StoreWriter` until store creation (B7, #10).
-  [ADR 0005](/docs/adr/0005-persistence.md) has the schema and its constraints.
+  [ADR 0005](adr/0005-persistence.md) has the schema and its constraints.
 - `app/Domain/Account/` — B5 (#8): `Account` (`UserId`, `Name`, `Credentials`, `Role`), the values a
   person types (`EmailAddress`, `PlainPassword`, `HashedPassword`), the `AccountRepository` and
   `PasswordHasher` ports, and their errors.

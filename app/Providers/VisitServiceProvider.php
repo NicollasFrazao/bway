@@ -21,7 +21,7 @@ final class VisitServiceProvider extends ServiceProvider
     /**
      * Binds the route lengths to the routes found and cached by B2, and orders visits by nearest
      * neighbour improved by 2-opt, which is never longer than nearest neighbour alone
-     * (docs/adr/0004-visit-planning.md).
+     * (.context/docs/adr/0004-visit-planning.md).
      */
     public function register(): void
     {

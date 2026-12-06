@@ -37,7 +37,7 @@ Read [testing-strategy.md](../docs/testing-strategy.md) first.
 The v1 floor plan, mapping and routes of store 1 are in `tests/Fixtures/v1/store-1/`, read through
 `tests/Support/V1StoreOne.php`; `tests/Feature/Golden/StoreOneTest.php` asserts the PHP mapper and
 pathfinder give the same grid and the same cells, except the differences it lists by name with their
-cause ([ADR 0003](../../docs/adr/0003-floor-plan-mapping-and-routing.md)). A change to the mapping or
+cause ([ADR 0003](../docs/adr/0003-floor-plan-mapping-and-routing.md)). A change to the mapping or
 the search that moves a route must either keep those tests green or add the pair to the list with an
 assertion that explains it — never loosen the comparison.
 

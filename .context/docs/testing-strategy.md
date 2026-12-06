@@ -26,7 +26,7 @@ needs the container is a sign the class reaches outside the domain.
 ## Database
 
 Feature tests run on **MySQL 8.4**, the image of `docker-compose.yml`, because the queries and the
-constraints that repeat the domain rules are MySQL's ([ADR 0005](/docs/adr/0005-persistence.md)).
+constraints that repeat the domain rules are MySQL's ([ADR 0005](adr/0005-persistence.md)).
 `phpunit.xml` sets `DB_CONNECTION=mysql` and `DB_DATABASE=bway_testing`, a database of its own, so a
 test run never wipes the app's data; the host and the credentials come from `.env` (the compose
 service). MySQL creates `bway_testing` when its volume is new (`docker/mysql/initdb/`); a volume
@@ -42,27 +42,60 @@ Unit tests never touch the database, so `tests/Unit/` runs without the stack.
 
 ## Conventions
 
-- One behaviour per test, named as a sentence: `it('reports a surface edited by hand and a missing
-  one')`.
-- Arrange, act, assert, separated by blank lines when the test is longer than three lines.
+- **Files mirror the code.** A test sits in the folder that mirrors its class, with the `Test.php`
+  suffix: `app/Domain/Routing/` → `tests/Unit/Domain/Routing/`, `app/Application/Visit/PlanVisit.php`
+  → `tests/Unit/Application/Visit/PlanVisitTest.php`, an adapter of `app/Infrastructure/Persistence/`
+  → `tests/Feature/Infrastructure/Persistence/`. The use cases of one area may share a file
+  (`AccountUseCasesTest.php`). Tests that go through routes are grouped by the area of the pages
+  (`tests/Feature/Visit/`, `tests/Feature/Admin/`), the contracts by port in
+  `tests/Feature/Contracts/`.
+- One behaviour per test, named as a sentence, never after the method: `it('reports a surface edited
+  by hand and a missing one')`.
+- **Arrange, act, assert**: three blocks separated by a blank line when the test is longer than three
+  lines, one act per test, and one reason to fail.
 - No `$this->property` state in Pest closures: PHPStan cannot type it. Use a typed helper instead
   (`tests/Support/ScratchRepository.php` is the model) and the namespaced Laravel functions
   (`Pest\Laravel\get`, the `command()` helper in `tests/Pest.php`).
 - Files the test writes go under the system temp directory, through a helper that deletes them after
   each test (`ScratchRepository::deleteAll()` in `tests/Pest.php`).
+- **Fakes over mocks.** An in-memory adapter of a port is a class in `tests/Support/Domain/`
+  (`InMemoryStoreRepository`, `InMemoryRouteCache`, `InMemoryAccountRepository`...), reused by every
+  test of that port; a recording fake stands in for an outgoing call (`RecordingRouteGenerationQueue`
+  keeps the stores pushed, `FixedRouteLengths` the pairs asked for, `ImmediateTransaction` runs the
+  work at once, `PrefixHasher` makes readable hashes and counts the checks spent on unknown emails).
+  A mock or a Laravel fake is for an interaction the test is about, not for supplying data:
+  `Mockery::spy` checks that the decoy hash is made once (`FrameworkPasswordHasherTest.php`),
+  `Notification::fake()` that a reset link is sent.
 - A port (repository interface) is tested by a **contract**: one test file per port in
   `tests/Feature/Contracts/`, its tests run `->with()` a dataset of adapters. The in-memory adapter in
   `tests/Support/Domain/` is the reference; the Eloquent adapter joins the dataset and runs on
   MySQL. What only one adapter does (its storage format, refusing a row it did not write, a save that
-  is all or nothing) is tested next to it, in `tests/Feature/Infrastructure/Persistence/`. Hand-made domain objects come from
-  small builders such as `tests/Support/StoreLayout.php`; a store is written to the database through
-  `Database\Seeders\StoreWriter`, as the seed does.
-- Grids and floor plans are drawn as text: `tests/Support/GridDrawing.php` (`#` wall, `o` walkway,
-  `A` and `B` the start and the target, routes traced back with `*`), `DrawnFloorPlan.php` and
-  `TextFloorPlanDecoder.php` (pixels in the legend's colours), `CornerShop.php` (a store small
-  enough to draw), `AisleShop.php` (one aisle, with an assortment and lists, for the visit).
-  `tests/Support/Domain/FixedRouteLengths.php` gives route lengths from a hand-made table and
-  records the pairs asked for.
+  is all or nothing) is tested next to it, in `tests/Feature/Infrastructure/Persistence/`.
+- **A catalogue of builders.** Test data comes from the named builders of `tests/Support/`, each with
+  valid defaults, so a test states only what it is about:
+  - `StoreLayout.php` builds the parts of a store for tests that care about ids and kinds, never
+    overlapping; a store is written to the database through `Database\Seeders\StoreWriter`, as the
+    seed does; `StoreKit.php` gives the in-memory adapters of store management and the use cases
+    over them, on a U-shaped shop;
+  - grids and floor plans are drawn as text: `GridDrawing.php` (`#` wall, `o` walkway, `A` and `B`
+    the start and the target, routes traced back with `*`), `DrawnFloorPlan.php` and
+    `TextFloorPlanDecoder.php` (pixels in the legend's colours), `PngFloorPlan.php` (real PNG files
+    for the admin pages), `CornerShop.php` (a store small enough to draw), `AisleShop.php` (one
+    aisle, with an assortment and lists, for the visit);
+  - `tests/Support/Domain/FixedRouteLengths.php` gives route lengths from a hand-made table;
+  - user rows come from `Database\Factories\UserFactory`.
+- **Time is injected, never read in the domain.** No class of `app/Domain` or `app/Application`
+  reads the clock today; a rule that needs the time takes a clock port declared in `Domain`, and its
+  tests use a fixed clock in `tests/Support/Domain/`. Where the framework owns an expiry (a password
+  reset link), the feature test moves Laravel's clock with `Pest\Laravel\travel()`
+  (`PasswordResetTest.php`). No test sleeps.
+- **Limits that keep the suite fast and deterministic**: a unit test touches no database, network or
+  file outside the temp directory, and no random source it does not control (the one random value,
+  the scratch directory's name in `ScratchRepository`, only keeps one test's files apart from
+  another's); the visit planner and the pathfinder are deterministic, so their tests assert an exact
+  order and exact cells.
+  A property-based test, if one is added, sets its number of runs and its seed, so a failure
+  reproduces; a slow test gets an explicit timeout.
 - Literal numbers and strings are fine in tests: they are the readable form of a case. Tests are
   exempt from the magic-number check, not from PHPStan or PHP_CodeSniffer.
 
@@ -83,7 +116,7 @@ JPEG with GD and asserts:
 - the use cases map the plan, cache a route in MySQL (`store_grids`, `routes`) and forget it on a new
   mapping.
 
-A difference not listed there fails. [ADR 0003](/docs/adr/0003-floor-plan-mapping-and-routing.md)
+A difference not listed there fails. [ADR 0003](adr/0003-floor-plan-mapping-and-routing.md)
 records why each listed one is accepted.
 
 `tests/Feature/Golden/StoreOneVisitTest.php` plans a visit of store 1 (sector 2 as the entrance) for
@@ -92,7 +125,7 @@ asserts that every route the visit takes is as long as v1 stored it, that neares
 v1's order (3, 6, 5, 10, 11: 1,259 steps), and that the `PlanVisit` use case, with the production
 binding of 2-opt over nearest neighbour, gives 3, 5, 6, 10, 11 (1,193 steps), the shortest of the
 120 orders, with the items grouped by sector and the unsold product reported.
-[ADR 0004](/docs/adr/0004-visit-planning.md) records why.
+[ADR 0004](adr/0004-visit-planning.md) records why.
 
 ## What each phase must test
 

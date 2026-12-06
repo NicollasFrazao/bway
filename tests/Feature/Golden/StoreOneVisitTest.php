@@ -33,7 +33,7 @@ use Tests\Support\V1StoreOne;
 
 /*
  * Golden test of the visit: store 1 as v1 left it (sector 2 taken as the entrance, see V1StoreOne),
- * with a list that needs every other sector. The decisions are in docs/adr/0004-visit-planning.md.
+ * with a list that needs every other sector. The decisions are in .context/docs/adr/0004-visit-planning.md.
  */
 
 /**

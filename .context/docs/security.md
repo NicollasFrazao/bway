@@ -34,7 +34,7 @@ fixed by a phase of the rewrite:
 - Every query goes through Eloquent or the query builder with bindings; no SQL is built from
   strings.
 - A user only reads and changes their own list: no route takes a user or list id, and the owner
-  comes from the session ([ADR 0006](/docs/adr/0006-accounts-and-authorisation.md)).
+  comes from the session ([ADR 0006](adr/0006-accounts-and-authorisation.md)).
 - Store management only for administrators: the `admin/` routes require the `manage-stores` gate,
   which reads the account's role from the database on every request.
 - A sign-in answers the same, and takes as long, for an unknown email and a wrong password; the
