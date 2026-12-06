@@ -50,12 +50,33 @@ it('takes an acquired item off the list and plans the visit again without it', f
     $items = app(ShoppingListRepository::class)->forOwner(new UserId($user->id))->items();
     $bread = ($items[1] ?? throw new LogicException('The demo list has a second item.'))->productId->value;
 
-    actingAs($user)->post("/stores/1/visit/items/{$bread}")
+    actingAs($user)->put("/stores/1/visit/acquired-items/{$bread}")
+        ->assertStatus(303)
         ->assertRedirect('/stores/1/visit')
         ->assertSessionHas('status', 'Bread loaf is off your list.');
 
-    actingAs($user)->get('/stores/1/visit')->assertSee('4 sectors to visit')->assertDontSee('aria-label="Got Bread loaf"', false);
-    actingAs($user)->post("/stores/1/visit/items/{$bread}")->assertNotFound();
+    actingAs($user)->get('/stores/1/visit')
+        ->assertSee('4 sectors to visit')
+        ->assertDontSee('aria-label="Got Bread loaf"', false)
+        ->assertSee('/stores/1/visit/acquired-items/', false)
+        ->assertSee('name="_method" value="PUT"', false);
+});
+
+it('acquires an item once however many times the form is sent, as a PUT', function (): void {
+    $user = demoShopper();
+    $owner = new UserId($user->id);
+    $before = app(ShoppingListRepository::class)->forOwner($owner)->items();
+    $bread = ($before[1] ?? throw new LogicException('The demo list has a second item.'))->productId;
+
+    actingAs($user)->put("/stores/1/visit/acquired-items/{$bread->value}")->assertStatus(303);
+    actingAs($user)->put("/stores/1/visit/acquired-items/{$bread->value}")
+        ->assertStatus(303)
+        ->assertRedirect('/stores/1/visit')
+        ->assertSessionHas('status', 'That item is off your list already.');
+
+    $after = app(ShoppingListRepository::class)->forOwner($owner);
+    expect($after->items())->toHaveCount(count($before) - 1)
+        ->and($after->contains($bread))->toBeFalse();
 });
 
 it('draws the route on the plan, one walk highlighted at a time', function (): void {

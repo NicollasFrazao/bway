@@ -43,7 +43,7 @@ it('sends a reset link to an account, and answers the same for an unknown email'
     $user = User::factory()->create(['email' => 'ana@example.com']);
     $status = 'If an account uses this email, a link to reset the password was sent to it.';
 
-    post('/forgot-password', ['email' => ' Ana@example.com'])->assertSessionHas('status', $status);
+    post('/forgot-password', ['email' => ' Ana@example.com'])->assertStatus(303)->assertSessionHas('status', $status);
     post('/forgot-password', ['email' => 'bia@example.com'])->assertSessionHas('status', $status);
 
     Notification::assertSentTo($user, ResetPassword::class);
@@ -54,12 +54,12 @@ it('sets the new password with a valid link and ends the old "keep me signed in"
     $user = User::factory()->create(['email' => 'ana@example.com']);
     $rememberToken = $user->getRememberToken();
 
-    post('/reset-password', resetForm(Password::createToken($user)))->assertRedirect('/login');
+    post('/reset-password', resetForm(Password::createToken($user)))->assertStatus(303)->assertRedirect('/login');
 
     $user->refresh();
     expect(Hash::check('new password', $user->getAuthPassword()))->toBeTrue()
         ->and($user->getRememberToken())->not->toBe($rememberToken);
-    post('/login', ['email' => 'ana@example.com', 'password' => 'new password'])->assertRedirect('/list');
+    post('/login', ['email' => 'ana@example.com', 'password' => 'new password'])->assertRedirect('/shopping-list');
 });
 
 it('refuses a forged token and a new password that is too short', function (): void {

@@ -31,7 +31,8 @@ Route::pattern('partition', '[1-9][0-9]{0,18}');
 
 Route::view('/', 'home')->name('home');
 
-// Accounts (B5): sign-up, sign-in and password recovery, for guests only.
+// Accounts (B5): sign-up, sign-in and password recovery, for guests only. Their paths are the ones
+// Laravel's authentication scaffolding uses, an exception to the resource names (ADR 0009).
 Route::middleware('guest')->group(static function (): void {
     Route::get('/register', [RegistrationController::class, 'create'])->name('register');
     Route::post('/register', [RegistrationController::class, 'store'])->middleware('throttle:6,1');
@@ -50,18 +51,20 @@ Route::middleware('guest')->group(static function (): void {
 // The signed-in user's own list. No route takes a user id: the owner is always the session's.
 Route::middleware('auth')->group(static function (): void {
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
-    Route::get('/list', [ShoppingListController::class, 'show'])->name('shopping-list');
-    Route::delete('/list', [ShoppingListController::class, 'clear'])->name('shopping-list.clear');
-    Route::post('/list/items', [ShoppingListItemController::class, 'store'])->name('shopping-list.items.store');
-    Route::delete('/list/items/{product}', [ShoppingListItemController::class, 'destroy'])
+    Route::get('/shopping-list', [ShoppingListController::class, 'show'])->name('shopping-list');
+    Route::post('/shopping-list/items', [ShoppingListItemController::class, 'store'])->name('shopping-list.items.store');
+    // Clearing the list removes its items; the list itself, one per user, stays.
+    Route::delete('/shopping-list/items', [ShoppingListController::class, 'clear'])->name('shopping-list.items.clear');
+    Route::delete('/shopping-list/items/{product}', [ShoppingListItemController::class, 'destroy'])
         ->name('shopping-list.items.destroy');
 
     // B6: choose a store, follow the visit, see it on the map.
     Route::get('/stores', [StoreSelectionController::class, 'index'])->name('stores');
     Route::get('/stores/{store}/visit', [VisitController::class, 'show'])->name('visit');
     Route::get('/stores/{store}/map', [VisitMapController::class, 'show'])->name('visit.map');
-    Route::post('/stores/{store}/visit/items/{product}', [AcquiredItemController::class, 'store'])
-        ->name('visit.acquire');
+    // Marking an item acquired is idempotent, at a known URL: PUT.
+    Route::put('/stores/{store}/visit/acquired-items/{product}', [AcquiredItemController::class, 'update'])
+        ->name('visit.acquired-items.update');
 });
 
 // Store management, for administrators only.
@@ -72,8 +75,9 @@ Route::middleware(['auth', 'can:'.AccountServiceProvider::MANAGE_STORES])
         Route::get('/stores/create', [NewStoreController::class, 'create'])->name('admin.stores.create');
         Route::post('/stores', [NewStoreController::class, 'store'])->name('admin.stores.store');
         Route::get('/stores/{store}', [StoreController::class, 'show'])->name('admin.stores.show');
-        Route::get('/stores/{store}/grid.png', [StoreGridController::class, 'show'])->name('admin.stores.grid');
-        Route::post('/stores/{store}/floor-plan', [FloorPlanController::class, 'update'])->name('admin.stores.floor-plan');
+        // The grid answers image/png: the format is the response's Content-Type, not an extension.
+        Route::get('/stores/{store}/grid', [StoreGridController::class, 'show'])->name('admin.stores.grid');
+        Route::put('/stores/{store}/floor-plan', [FloorPlanController::class, 'update'])->name('admin.stores.floor-plan.update');
         Route::post('/stores/{store}/sectors', [SectorController::class, 'store'])->name('admin.stores.sectors.store');
         Route::put('/stores/{store}/sectors/{sector}', [SectorController::class, 'update'])->name('admin.stores.sectors.update');
         Route::delete('/stores/{store}/sectors/{sector}', [SectorController::class, 'destroy'])->name('admin.stores.sectors.destroy');

@@ -12,8 +12,9 @@
                         @foreach ($stop->items as $item)
                             <li>
                                 <span>{{ $item->productName->value }}</span>
-                                <form method="POST" action="{{ route('visit.acquire', [$storeId, $item->productId->value]) }}">
+                                <form method="POST" action="{{ route('visit.acquired-items.update', [$storeId, $item->productId->value]) }}">
                                     @csrf
+                                    @method('PUT')
                                     <button type="submit" aria-label="{{ __('visit.actions.acquire_named', ['product' => $item->productName->value]) }}">{{ __('visit.actions.acquire') }}</button>
                                 </form>
                             </li>

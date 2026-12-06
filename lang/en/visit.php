@@ -24,6 +24,7 @@ return [
     ],
     'status' => [
         'acquired' => ':product is off your list.',
+        'off_list' => 'That item is off your list already.',
     ],
     'map' => [
         'title' => 'Route map',

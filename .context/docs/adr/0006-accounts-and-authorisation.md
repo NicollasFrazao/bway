@@ -29,7 +29,8 @@ a user has one list, identified by its owner.
   `ShowShoppingList` (by product name, as v1 showed it), `AddProductToList`, `RemoveProductFromList`,
   `ClearShoppingList` and `SearchProducts`; in `app/Application/Store/`: `ListStores`.
 - **A user only reaches their own list because no route names a list or a user.** The list routes
-  (`/list`, `/list/items`, `/list/items/{product}`) sit behind `auth`, and the controllers take the
+  (`/list`, `/list/items`, `/list/items/{product}`; `/shopping-list` since
+  [ADR 0009](0009-resource-routes-for-the-html-application.md)) sit behind `auth`, and the controllers take the
   owner from the session only (`SignedInUser::id()`). There is no list id to authorise, so there is
   no list policy: a `user_id` in a form or a query is ignored, and v1's URLs answer 404. The feature
   tests send other users' ids every way v1 accepted them and check that only the session's list

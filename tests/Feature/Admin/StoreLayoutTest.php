@@ -58,15 +58,15 @@ it('creates a store from its floor plan and its entrance, and maps the plan', fu
     $response = createUShop($admin);
 
     $store = StoreRecord::query()->sole();
-    $response->assertRedirect("/admin/stores/{$store->id}");
+    $response->assertStatus(303)->assertRedirect("/admin/stores/{$store->id}");
     expect($store->name)->toBe('U shop')
         ->and(SectorRecord::query()->sole()->name)->toBe('Entrance')
         ->and(StoreGridRecord::query()->where('store_id', $store->id)->exists())->toBeTrue();
     actingAs($admin)->get("/admin/stores/{$store->id}")
         ->assertOk()
         ->assertSee('The grid is 7 × 7 cells')
-        ->assertSee("/admin/stores/{$store->id}/grid.png", false);
-    actingAs($admin)->get("/admin/stores/{$store->id}/grid.png")->assertOk()->assertHeader('Content-Type', 'image/png');
+        ->assertSee("/admin/stores/{$store->id}/grid\"", false);
+    actingAs($admin)->get("/admin/stores/{$store->id}/grid")->assertOk()->assertHeader('Content-Type', 'image/png');
 });
 
 it('refuses a plan that is not an image, one without a wall frame, and an entrance off the plan, writing nothing', function (array $changes, string $field, string $message): void {
@@ -80,17 +80,22 @@ it('refuses a plan that is not an image, one without a wall frame, and an entran
     'empty entrance' => [['width' => 0], 'area', 'Use a width and a height of at least 1 cell.'],
 ]);
 
-it('lays out sectors and partitions, refusing an overlap and removing the entrance', function (): void {
+it('lays out, edits and removes sectors and partitions, refusing an overlap and removing the entrance', function (): void {
     $admin = administrator();
     createUShop($admin);
     $store = StoreRecord::query()->sole()->id;
     $entrance = SectorRecord::query()->sole()->id;
 
     actingAs($admin)->post("/admin/stores/{$store}/sectors", ['name' => 'Bakery', 'x' => 5, 'y' => 5, 'width' => 1, 'height' => 1])
+        ->assertStatus(303)
         ->assertRedirect("/admin/stores/{$store}");
     $bakery = SectorRecord::query()->where('name', 'Bakery')->sole()->id;
-    actingAs($admin)->put("/admin/stores/{$store}/sectors/{$bakery}", ['name' => 'Bread', 'x' => 5, 'y' => 4, 'width' => 1, 'height' => 1]);
-    actingAs($admin)->post("/admin/stores/{$store}/partitions", ['x' => 3, 'y' => 3, 'width' => 1, 'height' => 1]);
+    actingAs($admin)->put("/admin/stores/{$store}/sectors/{$bakery}", ['name' => 'Bread', 'x' => 5, 'y' => 4, 'width' => 1, 'height' => 1])
+        ->assertStatus(303)
+        ->assertRedirect("/admin/stores/{$store}");
+    actingAs($admin)->post("/admin/stores/{$store}/partitions", ['x' => 3, 'y' => 3, 'width' => 1, 'height' => 1])
+        ->assertStatus(303)
+        ->assertRedirect("/admin/stores/{$store}");
     actingAs($admin)->from("/admin/stores/{$store}")
         ->post("/admin/stores/{$store}/sectors", ['name' => 'Clash', 'x' => 3, 'y' => 3, 'width' => 1, 'height' => 1])
         ->assertSessionHasErrors(['area' => 'This rectangle overlaps another sector or a partition.']);
@@ -99,6 +104,9 @@ it('lays out sectors and partitions, refusing an overlap and removing the entran
 
     actingAs($admin)->get("/admin/stores/{$store}")->assertSee('value="Bread"', false)->assertDontSee('Clash');
     expect(SectorRecord::query()->count())->toBe(2);
+
+    actingAs($admin)->delete("/admin/stores/{$store}/sectors/{$bakery}")->assertStatus(303)->assertRedirect("/admin/stores/{$store}");
+    expect(SectorRecord::query()->count())->toBe(1);
 });
 
 it('places products in sectors', function (): void {
@@ -112,6 +120,7 @@ it('places products in sectors', function (): void {
 
     actingAs($admin)->get("/admin/stores/{$store}/assortment")->assertOk()->assertSee('Bread')->assertSee('Not sold');
     actingAs($admin)->put("/admin/stores/{$store}/assortment", ['sectors' => [$bread => $bakery, $milk => '']])
+        ->assertStatus(303)
         ->assertRedirect("/admin/stores/{$store}");
     actingAs($admin)->from("/admin/stores/{$store}/assortment")
         ->put("/admin/stores/{$store}/assortment", ['sectors' => [$bread => 999]])
@@ -128,7 +137,7 @@ it('finds every route on the queue and shows the sectors no walkway reaches', fu
     actingAs($admin)->post("/admin/stores/{$store}/sectors", ['name' => 'Island', 'x' => 3, 'y' => 3, 'width' => 1, 'height' => 1]);
 
     actingAs($admin)->get("/admin/stores/{$store}")->assertSee('0 of 6 routes found.');
-    actingAs($admin)->post("/admin/stores/{$store}/routes")->assertRedirect("/admin/stores/{$store}");
+    actingAs($admin)->post("/admin/stores/{$store}/routes")->assertStatus(303)->assertRedirect("/admin/stores/{$store}");
 
     actingAs($admin)->get("/admin/stores/{$store}")
         ->assertSee('2 of 6 routes found.')
@@ -145,12 +154,13 @@ it('maps a new plan, forgetting the routes, and refuses one the layout does not 
     actingAs($admin)->post("/admin/stores/{$store}/sectors", ['name' => 'Corner', 'x' => 5, 'y' => 5, 'width' => 1, 'height' => 1]);
     actingAs($admin)->post("/admin/stores/{$store}/routes");
 
-    actingAs($admin)->post("/admin/stores/{$store}/floor-plan", ['floor_plan' => UploadedFile::fake()->createWithContent('u.png', PngFloorPlan::uShop())])
+    actingAs($admin)->put("/admin/stores/{$store}/floor-plan", ['floor_plan' => UploadedFile::fake()->createWithContent('u.png', PngFloorPlan::uShop())])
+        ->assertStatus(303)
         ->assertRedirect("/admin/stores/{$store}");
     expect(RouteRecord::query()->count())->toBe(0);
 
     actingAs($admin)->from("/admin/stores/{$store}")
-        ->post("/admin/stores/{$store}/floor-plan", ['floor_plan' => UploadedFile::fake()->createWithContent('small.png', PngFloorPlan::of('RRR', 'ROR', 'RRR'))])
+        ->put("/admin/stores/{$store}/floor-plan", ['floor_plan' => UploadedFile::fake()->createWithContent('small.png', PngFloorPlan::of('RRR', 'ROR', 'RRR'))])
         ->assertSessionHasErrors(['floor_plan' => 'The layout reaches beyond this plan; move the sectors first.']);
 });
 
@@ -158,7 +168,7 @@ it('answers not found for a store, a sector or a grid that does not exist', func
     actingAs(administrator())->call($method, $uri, ['name' => 'X', 'x' => 1, 'y' => 1, 'width' => 1, 'height' => 1])->assertNotFound();
 })->with([
     ['GET', '/admin/stores/9'],
-    ['GET', '/admin/stores/9/grid.png'],
+    ['GET', '/admin/stores/9/grid'],
     ['GET', '/admin/stores/9/assortment'],
     ['POST', '/admin/stores/9/sectors'],
     ['POST', '/admin/stores/9/partitions'],
@@ -183,7 +193,7 @@ it('removes a partition and answers not found for a sector that is not the store
     actingAs($admin)->post("/admin/stores/{$store}/partitions", ['x' => 3, 'y' => 3, 'width' => 1, 'height' => 1]);
     $partition = PartitionRecord::query()->sole()->id;
 
-    actingAs($admin)->delete("/admin/stores/{$store}/partitions/{$partition}")->assertRedirect("/admin/stores/{$store}");
+    actingAs($admin)->delete("/admin/stores/{$store}/partitions/{$partition}")->assertStatus(303)->assertRedirect("/admin/stores/{$store}");
     actingAs($admin)->delete("/admin/stores/{$store}/sectors/999")->assertNotFound();
     actingAs($admin)->put("/admin/stores/{$store}/sectors/999", ['name' => 'X', 'x' => 1, 'y' => 1, 'width' => 1, 'height' => 1])->assertNotFound();
     actingAs($admin)->delete('/admin/stores/999/partitions/1')->assertNotFound();
@@ -203,9 +213,9 @@ it('shows a store whose plan is not mapped, and refuses a new plan that is not o
 
     actingAs($admin)->get('/admin/stores/1')->assertOk()->assertSee('This store\'s floor plan is not mapped yet.');
     actingAs($admin)->from('/admin/stores/1')
-        ->post('/admin/stores/1/floor-plan', ['floor_plan' => UploadedFile::fake()->createWithContent('plan.png', 'not a picture')])
+        ->put('/admin/stores/1/floor-plan', ['floor_plan' => UploadedFile::fake()->createWithContent('plan.png', 'not a picture')])
         ->assertSessionHasErrors(['floor_plan' => 'This file is not an image that can be read.']);
-    actingAs($admin)->post('/admin/stores/9/floor-plan', ['floor_plan' => UploadedFile::fake()->createWithContent('u.png', PngFloorPlan::uShop())])
+    actingAs($admin)->put('/admin/stores/9/floor-plan', ['floor_plan' => UploadedFile::fake()->createWithContent('u.png', PngFloorPlan::uShop())])
         ->assertNotFound();
 });
 

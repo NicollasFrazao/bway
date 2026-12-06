@@ -44,7 +44,7 @@ it('signs in with the email in any case, renews the session and opens the list',
     get('/login');
     $before = Session::getId();
 
-    post('/login', ['email' => ' ANA@example.com', 'password' => 'correct horse'])->assertRedirect('/list');
+    post('/login', ['email' => ' ANA@example.com', 'password' => 'correct horse'])->assertStatus(303)->assertRedirect('/shopping-list');
 
     assertAuthenticatedAs($user);
     expect(Session::getId())->not->toBe($before);
@@ -54,7 +54,7 @@ it('goes back to the page the guest was sent away from', function (): void {
     ana();
     get('/admin/stores')->assertRedirect('/login');
 
-    post('/login', ['email' => 'ana@example.com', 'password' => 'correct horse'])->assertRedirect('/admin/stores');
+    post('/login', ['email' => 'ana@example.com', 'password' => 'correct horse'])->assertStatus(303)->assertRedirect('/admin/stores');
 });
 
 it('keeps the session with "keep me signed in"', function (): void {
@@ -100,11 +100,11 @@ it('starts counting again after a successful sign-in', function (): void {
     post('/logout');
     failSignIns(4);
 
-    post('/login', ['email' => 'ana@example.com', 'password' => 'correct horse'])->assertRedirect('/list');
+    post('/login', ['email' => 'ana@example.com', 'password' => 'correct horse'])->assertStatus(303)->assertRedirect('/shopping-list');
 });
 
 it('signs out, ends the session and goes home', function (): void {
-    actingAs(ana())->post('/logout')->assertRedirect('/');
+    actingAs(ana())->post('/logout')->assertStatus(303)->assertRedirect('/');
 
     assertGuest();
 });
