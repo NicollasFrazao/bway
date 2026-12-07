@@ -11,7 +11,7 @@ use App\Domain\ShoppingList\ProductNotInList;
 use App\Domain\ShoppingList\ShoppingListRepository;
 
 /**
- * Takes a product off a user's own list (use case).
+ * The use case that takes a product off a user's own list.
  */
 final readonly class RemoveProductFromList
 {

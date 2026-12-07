@@ -8,7 +8,7 @@ use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 
 /**
- * The summary of a doc comment is one sentence, so it ends with a full stop.
+ * The sniff that checks the summary of a doc comment is one sentence, ending with a full stop.
  *
  * The summary is the text before the first tag, up to the first blank line; what follows the blank
  * line is the long description, which this sniff leaves alone. A comment made only of tags, such
@@ -17,7 +17,7 @@ use PHP_CodeSniffer\Sniffs\Sniff;
 final class SummarySentenceSniff implements Sniff
 {
     /**
-     * Doc comment tokens this sniff reads.
+     * Registers the doc comment tokens this sniff reads.
      *
      * @return list<int|string>
      */

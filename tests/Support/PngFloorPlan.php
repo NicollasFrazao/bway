@@ -24,7 +24,7 @@ final class PngFloorPlan
     ];
 
     /**
-     * The PNG of the drawing, one pixel per letter.
+     * Encodes the drawing as a PNG, one pixel per letter.
      *
      * @throws RuntimeException when GD cannot make the image.
      */
@@ -51,8 +51,8 @@ final class PngFloorPlan
     }
 
     /**
-     * A 7 × 7 shop: a wall frame around a U of walkways; cells (1..5, 1) and (1, 2..5), (5, 2..5)
-     * walk, the middle is floor, so a sector on (3, 3) cannot be reached.
+     * Draws a 7 × 7 shop as a PNG: a wall frame around a U of walkways; cells (1..5, 1) and (1,
+     * 2..5), (5, 2..5) walk, the middle is floor, so a sector on (3, 3) cannot be reached.
      */
     public static function uShop(): string
     {

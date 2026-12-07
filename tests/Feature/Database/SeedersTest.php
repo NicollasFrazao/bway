@@ -46,7 +46,7 @@ use function Pest\Laravel\seed;
 uses(RefreshDatabase::class);
 
 /**
- * The plan of the demo user's visit of store 1, through the use case.
+ * Plans the demo user's visit of store 1, through the use case.
  *
  * @throws RouteNotFound when no walkway joins two sectors.
  * @throws InvalidIdentifier when an id is zero or negative.
@@ -63,7 +63,7 @@ function demoVisit(): VisitPlan
 }
 
 /**
- * Each stop of a plan, as its sector id and the names of the products to pick up there.
+ * Lists each stop of a plan, as its sector id and the names of the products to pick up there.
  *
  * @return list<array{int, list<string>}>
  */
@@ -79,7 +79,7 @@ function demoStops(VisitPlan $plan): array
 }
 
 /**
- * The areas of a store's sectors or partitions, keyed by id.
+ * Returns the areas of a store's sectors or partitions, keyed by id.
  *
  * @param  list<Sector>|list<Partition>  $parts  The sectors or the partitions of a store.
  * @return array<int, GridArea>

@@ -8,8 +8,9 @@ use App\Application\Account\RegistrationInput;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * The sign-up form: a name, an email address and the password twice. The domain checks the values;
- * this request checks only their shape.
+ * The sign-up form: a name, an email address and the password twice.
+ *
+ * The domain checks the values; this request checks only their shape.
  */
 final class RegisterRequest extends FormRequest
 {
@@ -19,7 +20,7 @@ final class RegisterRequest extends FormRequest
     private const int MAX_LENGTH = 255;
 
     /**
-     * The shape of the input.
+     * Describes the shape of the input.
      *
      * @return array<string, list<string>>
      */
@@ -33,7 +34,7 @@ final class RegisterRequest extends FormRequest
     }
 
     /**
-     * The input for the sign-up use case.
+     * Builds the input for the sign-up use case.
      */
     public function toInput(): RegistrationInput
     {

@@ -8,13 +8,13 @@ use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
 
 /**
- * Reads the name a person signs up with: any {@see Name}, refused as an account field so the form
- * shows the error on the name.
+ * The name a person signs up with: any {@see Name}, refused as an account field so the form shows
+ * the error on the name.
  */
 final class AccountName
 {
     /**
-     * The person's name.
+     * Reads the person's name.
      *
      * @throws InvalidAccountData when the name is blank, too long or not valid UTF-8.
      */

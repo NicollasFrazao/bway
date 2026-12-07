@@ -22,7 +22,7 @@ use function Pest\Laravel\seed;
 uses(RefreshDatabase::class);
 
 /**
- * The demo shopper of the seed, with the list of DemoShopperSeeder.
+ * Finds the demo shopper of the seed, with the list of DemoShopperSeeder.
  */
 function demoShopper(): User
 {

@@ -18,8 +18,8 @@ use App\Domain\Store\StoreNotFound;
 use App\Domain\Store\StoreRepository;
 
 /**
- * Writes a changed layout of a store: checked against the store's grid, then saved with the store's
- * routes forgotten, in one transaction, since they were found on the old layout.
+ * A writer of a store's changed layout: checked against the store's grid, then saved with the
+ * store's routes forgotten, in one transaction, since they were found on the old layout.
  */
 final readonly class LayoutWriter
 {

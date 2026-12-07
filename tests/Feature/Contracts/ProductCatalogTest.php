@@ -17,7 +17,7 @@ use Tests\Support\Domain\InMemoryProductCatalog;
 uses(RefreshDatabase::class);
 
 /**
- * The four products every catalogue of the contract holds.
+ * Returns the four products every catalogue of the contract holds.
  *
  * @return list<Product>
  *

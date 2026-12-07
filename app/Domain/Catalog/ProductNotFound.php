@@ -7,7 +7,7 @@ namespace App\Domain\Catalog;
 use App\Domain\Shared\DomainError;
 
 /**
- * The catalogue has no product with the requested identity.
+ * The error of a product identity the catalogue does not have.
  */
 final class ProductNotFound extends DomainError
 {

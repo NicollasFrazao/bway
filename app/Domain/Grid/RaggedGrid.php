@@ -7,7 +7,7 @@ namespace App\Domain\Grid;
 use App\Domain\Shared\DomainError;
 
 /**
- * A grid was built with rows of different lengths, so it is not a rectangle.
+ * The error of a grid built with rows of different lengths, so it is not a rectangle.
  */
 final class RaggedGrid extends DomainError
 {

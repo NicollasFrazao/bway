@@ -29,7 +29,7 @@ use function Pest\Laravel\actingAs;
 uses(RefreshDatabase::class);
 
 /**
- * An administrator.
+ * Creates an administrator.
  */
 function administrator(): User
 {

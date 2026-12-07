@@ -31,8 +31,8 @@ dataset('account repositories', [
 ]);
 
 /**
- * A bcrypt hash (cost 4, as `phpunit.xml` sets) of `first` or `second`: the user model keeps a hash it
- * is given and hashes anything else, so the contract uses real hashes.
+ * Returns a bcrypt hash (cost 4, as `phpunit.xml` sets) of `first` or `second`: the user model
+ * keeps a hash it is given and hashes anything else, so the contract uses real hashes.
  *
  * @param  'first'|'second'  $text  The password hashed.
  */
@@ -45,7 +45,7 @@ function bcryptOf(string $text): HashedPassword
 }
 
 /**
- * Ana's sign-up, with the hash of her password.
+ * Builds Ana's sign-up, with the hash of her password.
  *
  * @throws InvalidAccountData when the name, the email or the password is refused.
  * @throws InvalidName when a name is blank, too long or not valid UTF-8.

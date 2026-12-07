@@ -98,7 +98,7 @@ final readonly class SectorController
     }
 
     /**
-     * Back to the store's layout page with a status line.
+     * Redirects back to the store's layout page with a status line.
      */
     private function back(int $store, string $status): RedirectResponse
     {

@@ -8,7 +8,7 @@ use App\Domain\FloorPlan\UnreadableFloorPlan;
 use App\Infrastructure\FloorPlan\GdFloorPlanDecoder;
 
 /**
- * A 2 x 1 image, red then orange, encoded by GD in the given format.
+ * Encodes a 2 x 1 image, red then orange, with GD in the given format.
  *
  * @param  callable(GdImage): bool  $encode  imagepng, imagegif...
  */

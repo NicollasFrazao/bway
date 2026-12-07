@@ -14,7 +14,7 @@ use App\Domain\ShoppingList\ProductNotInList;
 use App\Domain\ShoppingList\ShoppingList;
 
 /**
- * A product of the catalogue with the given id and name.
+ * Builds a product of the catalogue with the given id and name.
  *
  * @throws InvalidIdentifier when an id is zero or negative.
  * @throws InvalidName when a name is blank, too long or not valid UTF-8.
@@ -25,7 +25,7 @@ function product(int $id, string $name): Product
 }
 
 /**
- * The product ids on a list, in its order.
+ * Lists the product ids on a list, in its order.
  *
  * @return list<int>
  */

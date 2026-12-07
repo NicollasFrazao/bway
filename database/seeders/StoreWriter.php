@@ -15,7 +15,8 @@ use App\Infrastructure\Persistence\Eloquent\SectorRecord;
 use App\Infrastructure\Persistence\Eloquent\StoreRecord;
 
 /**
- * Writes a store built as a domain aggregate, and its assortment, to the database, keeping every id.
+ * The writer of a store built as a domain aggregate, and its assortment, to the database, keeping
+ * every id.
  *
  * The StoreRepository port only reads (creating stores is B7's, issue #10), so the seeders and the
  * repository tests write through this class. Building the aggregate first means a layout the domain

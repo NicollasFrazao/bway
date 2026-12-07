@@ -19,7 +19,8 @@ use App\Domain\Store\StoreId;
 interface RouteLengths
 {
     /**
-     * The steps from the centre of one sector to the centre of the other; 0 from a sector to itself.
+     * Returns the steps from the centre of one sector to the centre of the other; 0 from a sector
+     * to itself.
      *
      * @throws RouteNotFound when no walkway joins the two sectors.
      * @throws DomainError when the store, either sector or the store's grid cannot be found.

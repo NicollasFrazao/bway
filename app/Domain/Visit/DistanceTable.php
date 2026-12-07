@@ -58,8 +58,8 @@ final readonly class DistanceTable
     }
 
     /**
-     * The steps from one sector to another; 0 from a sector to itself, which is not measured (the
-     * entrance is a stop too when it sells something on the list).
+     * Returns the steps from one sector to another; 0 from a sector to itself, which is not
+     * measured (the entrance is a stop too when it sells something on the list).
      *
      * @throws LogicException when the pair was not measured: an ordering strategy asked for a route
      *                        the visit does not take.
@@ -75,7 +75,7 @@ final readonly class DistanceTable
     }
 
     /**
-     * The steps of a walk through the sectors in the order given; 0 for one sector or none.
+     * Adds up the steps of a walk through the sectors in the order given; 0 for one sector or none.
      *
      * @param  list<SectorId>  $sectors  The start first, then each stop in visiting order.
      *

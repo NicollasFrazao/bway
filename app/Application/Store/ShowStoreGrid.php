@@ -25,7 +25,7 @@ final readonly class ShowStoreGrid
     ) {}
 
     /**
-     * The grid as a PNG image, one pixel per cell.
+     * Draws the store's grid as a PNG image, one pixel per cell.
      *
      * @throws GridNotMapped when the store's plan has not been mapped.
      * @throws EmptyGrid when there is no row, or the first row has no cell.

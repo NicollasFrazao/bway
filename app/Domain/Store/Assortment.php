@@ -49,8 +49,8 @@ final readonly class Assortment
     }
 
     /**
-     * The assortment of the placements, where a later placement of a product replaces an earlier one,
-     * so no product is ever in several sectors.
+     * Builds the assortment of the placements, where a later placement of a product replaces an
+     * earlier one, so no product is ever in several sectors.
      */
     public static function ofPlacements(StoreId $storeId, SectorProduct ...$placements): self
     {
@@ -68,7 +68,7 @@ final readonly class Assortment
     }
 
     /**
-     * The sector the product is sold in, or null when the store does not sell it.
+     * Finds the sector the product is sold in, or null when the store does not sell it.
      */
     public function sectorSelling(ProductId $productId): ?SectorId
     {
@@ -76,7 +76,7 @@ final readonly class Assortment
     }
 
     /**
-     * Every product the store sells with its sector, by product id.
+     * Lists every product the store sells with its sector, by product id.
      *
      * @return list<SectorProduct>
      *

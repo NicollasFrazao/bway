@@ -14,7 +14,8 @@ use Illuminate\Http\RedirectResponse;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Starts the finding of a store's routes on the queue; the layout page shows its progress.
+ * The controller that starts the finding of a store's routes on the queue; the layout page shows
+ * its progress.
  */
 final readonly class RouteGenerationController
 {

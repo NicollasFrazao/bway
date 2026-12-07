@@ -10,12 +10,12 @@ use App\Domain\Routing\BrokenRoute;
 use App\Domain\Routing\Route;
 
 /**
- * Builds routes from [x, y] pairs, which read better in a test than coordinate objects.
+ * The builder of routes from [x, y] pairs, which read better in a test than coordinate objects.
  */
 final class Routes
 {
     /**
-     * A route through the given cells, from the first to the last.
+     * Builds a route through the given cells, from the first to the last.
      *
      * @param  array{int, int}  ...$cells  [x, y] pairs, each one step from the one before.
      *

@@ -34,8 +34,8 @@ use Tests\Support\Domain\InMemoryStoreRepository;
 use Tests\Support\TextFloorPlanDecoder;
 
 /**
- * The use case over the corner shop, with the route cache it fills; the shop's plan is mapped first
- * unless the test says otherwise.
+ * Builds the use case over the corner shop, with the route cache it fills; the shop's plan is
+ * mapped first unless the test says otherwise.
  *
  * @return array{FindRouteBetweenSectors, InMemoryRouteCache}
  *

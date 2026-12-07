@@ -15,7 +15,7 @@ use App\Domain\Grid\NegativeCoordinate;
 use App\Domain\Grid\RaggedGrid;
 
 /**
- * Turns a floor-plan picture into the grid of the store it shows (domain service).
+ * The domain service that turns a floor-plan picture into the grid of the store it shows.
  *
  * The store is the rectangle framed by its outer wall: the frame starts at the first wall pixel
  * (reading rows from the top, each from the left), is as wide as the wall runs to the right from
@@ -93,8 +93,8 @@ final readonly class FloorPlanMapper
     }
 
     /**
-     * The first wall pixel, reading rows from the top and each row from the left; null when there is
-     * none.
+     * Finds the first wall pixel, reading rows from the top and each row from the left; null when
+     * there is none.
      *
      * @throws NegativeCoordinate when a cell has a negative x or y.
      * @throws InvalidColor when a channel is outside 0 to 255.

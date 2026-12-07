@@ -18,7 +18,7 @@ final readonly class ListStores
     public function __construct(private StoreRepository $stores) {}
 
     /**
-     * The stores with their layouts.
+     * Returns the stores with their layouts.
      *
      * @return list<Store>
      */

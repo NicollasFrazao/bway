@@ -26,7 +26,7 @@ use Tests\Support\GridDrawing;
 use Tests\Support\StoreLayout;
 
 /**
- * Store 1, with the given sectors and partitions.
+ * Builds store 1 with the given sectors and partitions.
  *
  * @param  list<Sector>  $sectors  The entrance included, when the test wants one.
  * @param  list<Partition>  $partitions  None by default.

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Store;
 
 /**
- * A store was assembled with two sectors that share an id.
+ * The error of a store assembled with two sectors that share an id.
  */
 final class DuplicateSector extends LayoutRefused
 {

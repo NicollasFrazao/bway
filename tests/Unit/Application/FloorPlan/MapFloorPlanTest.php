@@ -27,7 +27,7 @@ use Tests\Support\GridDrawing;
 use Tests\Support\TextFloorPlanDecoder;
 
 /**
- * The use case over the corner shop, with the grids and routes it keeps.
+ * Builds the use case over the corner shop, with the grids and routes it keeps.
  *
  * @return array{MapFloorPlan, InMemoryStoreGridRepository, InMemoryRouteCache}
  *

@@ -8,7 +8,7 @@ use App\Domain\Catalog\ProductId;
 use App\Domain\Shared\DomainError;
 
 /**
- * A product was removed or acquired from a shopping list that does not have it.
+ * The error of a product removed or acquired from a shopping list that does not have it.
  */
 final class ProductNotInList extends DomainError
 {

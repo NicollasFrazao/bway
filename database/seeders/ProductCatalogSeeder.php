@@ -8,17 +8,20 @@ use App\Infrastructure\Persistence\Eloquent\ProductRecord;
 use Illuminate\Database\Seeder;
 
 /**
- * Seeds the product catalogue: v1's catalogue (`ProdutoSeeder`, 212 products in Portuguese) in
- * English, 202 products. The ten v1 listed twice are merged: a singular and a plural ("Absorvente",
- * "Absorventes"), two words for one thing ("Cachaça", "Aguardente"), a brand next to its kind
- * ("Coca-Cola" and "Refrigerante", "Gatorade" and "Isotônico", "Sucrilhos" and "Cereais").
+ * The seeder of the product catalogue: v1's catalogue (`ProdutoSeeder`, 212 products in Portuguese)
+ * in English, 202 products.
+ *
+ * The ten v1 listed twice are merged: a singular and a plural ("Absorvente", "Absorventes"), two
+ * words for one thing ("Cachaça", "Aguardente"), a brand next to its kind ("Coca-Cola" and
+ * "Refrigerante", "Gatorade" and "Isotônico", "Sucrilhos" and "Cereais").
  */
 final class ProductCatalogSeeder extends Seeder
 {
     /**
-     * Every product, grouped by department. Store 1 sells each department in the sector of the same
-     * name (StoreOneSeeder); "General merchandise" has no sector there, so its products show up as
-     * unsold on a visit.
+     * Every product, grouped by department.
+     *
+     * Store 1 sells each department in the sector of the same name (StoreOneSeeder); "General
+     * merchandise" has no sector there, so its products show up as unsold on a visit.
      */
     public const array DEPARTMENTS = [
         'Bakery and breakfast' => [

@@ -17,7 +17,7 @@ final class ResetPasswordRequest extends FormRequest
     private const int MAX_LENGTH = 255;
 
     /**
-     * The shape of the input.
+     * Describes the shape of the input.
      *
      * @return array<string, list<string>>
      */
@@ -31,7 +31,7 @@ final class ResetPasswordRequest extends FormRequest
     }
 
     /**
-     * The address as the accounts store it: trimmed and lower-cased.
+     * Returns the address as the accounts store it: trimmed and lower-cased.
      */
     public function email(): string
     {

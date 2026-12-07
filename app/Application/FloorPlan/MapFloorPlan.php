@@ -20,7 +20,8 @@ use App\Domain\Store\StoreNotFound;
 use App\Domain\Store\StoreRepository;
 
 /**
- * Maps a store's floor plan to its grid and keeps it, in place of any earlier mapping (use case).
+ * The use case that maps a store's floor plan to its grid and keeps it, in place of any earlier
+ * mapping.
  *
  * The routes found on the earlier grid are forgotten, since walkways may have moved.
  */

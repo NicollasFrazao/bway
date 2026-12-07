@@ -17,7 +17,8 @@ use App\Domain\Store\SectorId;
 use App\Domain\Store\SectorKind;
 
 /**
- * Builds the parts of a store for tests that care only about ids and kinds, not about the geometry.
+ * The builder of the parts of a store for tests that care only about ids and kinds, not about the
+ * geometry.
  *
  * Each part gets its own 2 x 2 area, so no two parts overlap: sector or entrance n at (3n, 0),
  * partition n at (3n, 3).
@@ -25,7 +26,7 @@ use App\Domain\Store\SectorKind;
 final class StoreLayout
 {
     /**
-     * A sales sector with the given id, on a 2 x 2 area.
+     * Builds a sales sector with the given id, on a 2 x 2 area.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws InvalidName when a name is blank, too long or not valid UTF-8.
@@ -37,7 +38,7 @@ final class StoreLayout
     }
 
     /**
-     * An entrance sector with the given id, on a 2 x 2 area.
+     * Builds an entrance sector with the given id, on a 2 x 2 area.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws InvalidName when a name is blank, too long or not valid UTF-8.
@@ -49,7 +50,7 @@ final class StoreLayout
     }
 
     /**
-     * A partition with the given id, on a 2 x 2 area.
+     * Builds a partition with the given id, on a 2 x 2 area.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
@@ -60,7 +61,7 @@ final class StoreLayout
     }
 
     /**
-     * A 2 x 2 area with its top-left cell at (x, y).
+     * Builds a 2 x 2 area with its top-left cell at (x, y).
      *
      * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */

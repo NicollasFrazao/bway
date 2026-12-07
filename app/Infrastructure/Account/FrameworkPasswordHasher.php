@@ -11,7 +11,7 @@ use Illuminate\Contracts\Hashing\Hasher;
 use SensitiveParameter;
 
 /**
- * Passwords hashed with the framework's hasher (bcrypt, `config/hashing.php`).
+ * A password hasher on the framework's hasher (bcrypt, `config/hashing.php`).
  */
 final class FrameworkPasswordHasher implements PasswordHasher
 {
@@ -31,7 +31,7 @@ final class FrameworkPasswordHasher implements PasswordHasher
     public function __construct(private readonly Hasher $hasher) {}
 
     /**
-     * The bcrypt hash of a new password.
+     * Hashes a new password with bcrypt.
      */
     public function hash(PlainPassword $password): HashedPassword
     {

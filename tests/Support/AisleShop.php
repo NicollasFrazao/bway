@@ -29,9 +29,11 @@ use App\Domain\Store\StoreId;
 /**
  * Store 1 as one aisle, where going to the nearest sector first is not the shortest visit: the
  * entrance (sector 1) is in the middle, the bakery (2) one step below it, the dairy (3) two steps
- * above, the produce (4) four steps below. Walking a list of all three, nearest neighbour goes
- * bakery, dairy, produce (1 + 3 + 6 = 10 steps; from the bakery the dairy and the produce are both
- * 3 steps away, and the lower id wins); the shortest is dairy, bakery, produce (2 + 3 + 3 = 8).
+ * above, the produce (4) four steps below.
+ *
+ * Walking a list of all three, nearest neighbour goes bakery, dairy, produce (1 + 3 + 6 = 10 steps;
+ * from the bakery the dairy and the produce are both 3 steps away, and the lower id wins); the
+ * shortest is dairy, bakery, produce (2 + 3 + 3 = 8).
  *
  *     RRR      the floor plan, 3 x 9 pixels (portrait, so the mapper does not turn it)
  *     ROR      dairy (1, 1)
@@ -58,7 +60,7 @@ final class AisleShop
     ];
 
     /**
-     * The store.
+     * Builds the aisle shop.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws InvalidName when a name is blank, too long or not valid UTF-8.
@@ -76,7 +78,7 @@ final class AisleShop
     }
 
     /**
-     * Its floor plan, as a text file TextFloorPlanDecoder reads.
+     * Returns its floor plan, as a text file TextFloorPlanDecoder reads.
      */
     public static function floorPlan(): string
     {
@@ -84,7 +86,8 @@ final class AisleShop
     }
 
     /**
-     * What it sells: bread in the bakery, milk and cheese in the dairy, apples in the produce.
+     * Returns what it sells: bread in the bakery, milk and cheese in the dairy, apples in the
+     * produce.
      *
      * @throws ProductInSeveralSectors when a product is placed in more than one sector.
      * @throws InvalidIdentifier when an id is zero or negative.
@@ -102,7 +105,7 @@ final class AisleShop
     }
 
     /**
-     * The list of user 1 with the named products, in that order.
+     * Builds the list of user 1 with the named products, in that order.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws DuplicateListItem when a product is on the list already.
@@ -120,7 +123,7 @@ final class AisleShop
     }
 
     /**
-     * One of the products of the tests.
+     * Returns one of the products of the tests.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws InvalidName when a name is blank, too long or not valid UTF-8.
@@ -131,7 +134,7 @@ final class AisleShop
     }
 
     /**
-     * A one-cell sector on the middle column.
+     * Builds a one-cell sector on the middle column.
      *
      * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      * @throws InvalidIdentifier when an id is zero or negative.

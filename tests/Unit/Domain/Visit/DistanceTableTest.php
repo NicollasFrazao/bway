@@ -9,7 +9,7 @@ use App\Domain\Visit\DistanceTable;
 use Tests\Support\Domain\FixedRouteLengths;
 
 /**
- * Sector ids, as the strategies take them.
+ * Builds sector ids, as the strategies take them.
  *
  * @return list<SectorId>
  *

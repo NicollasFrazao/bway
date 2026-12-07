@@ -8,8 +8,8 @@ use App\Infrastructure\Persistence\Eloquent\User;
 use Illuminate\Database\Seeder;
 
 /**
- * Seeds an administrator to sign in with, `admin@example.com` (password `password`), who may open the
- * store management.
+ * The seeder of an administrator to sign in with, `admin@example.com` (password `password`), who
+ * may open the store management.
  */
 final class DemoAdministratorSeeder extends Seeder
 {

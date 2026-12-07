@@ -14,7 +14,7 @@ use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ShoppingListRepository;
 
 /**
- * Puts a product of the catalogue on a user's own list (use case).
+ * The use case that puts a product of the catalogue on a user's own list.
  */
 final readonly class AddProductToList
 {

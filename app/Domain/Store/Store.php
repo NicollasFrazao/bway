@@ -61,7 +61,7 @@ final readonly class Store
     }
 
     /**
-     * The sector every visit starts from.
+     * Returns the sector every visit starts from.
      */
     public function entrance(): Sector
     {
@@ -69,7 +69,7 @@ final readonly class Store
     }
 
     /**
-     * Every sector, the entrance included, in the order the store was assembled with.
+     * Lists every sector, the entrance included, in the order the store was assembled with.
      *
      * @return list<Sector>
      */
@@ -79,7 +79,7 @@ final readonly class Store
     }
 
     /**
-     * Every partition, in the order the store was assembled with.
+     * Lists every partition, in the order the store was assembled with.
      *
      * @return list<Partition>
      */
@@ -208,7 +208,7 @@ final readonly class Store
     }
 
     /**
-     * The area of every sector and partition, keyed by a name for messages ("sector 2").
+     * Returns the area of every sector and partition, keyed by a name for messages ("sector 2").
      *
      * @return array<string, GridArea>
      */

@@ -12,7 +12,7 @@ use Illuminate\Foundation\Http\FormRequest;
 final class AssortmentRequest extends FormRequest
 {
     /**
-     * The shape of the input.
+     * Describes the shape of the input.
      *
      * @return array<string, list<string>>
      */
@@ -25,7 +25,8 @@ final class AssortmentRequest extends FormRequest
     }
 
     /**
-     * The sector of each product placed, keyed by product id; products left empty are not sold.
+     * Returns the sector of each product placed, keyed by product id; products left empty are not
+     * sold.
      *
      * @return array<int, int>
      */

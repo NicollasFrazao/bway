@@ -7,7 +7,7 @@ namespace App\Domain\Grid;
 use App\Domain\Shared\DomainError;
 
 /**
- * A grid was built without a single cell.
+ * The error of a grid built without a single cell.
  */
 final class EmptyGrid extends DomainError
 {

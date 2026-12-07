@@ -52,7 +52,7 @@ final readonly class Route
     }
 
     /**
-     * Where the walk begins.
+     * Returns the cell where the walk begins.
      */
     public function start(): GridCoordinate
     {
@@ -60,7 +60,7 @@ final readonly class Route
     }
 
     /**
-     * Where the walk ends.
+     * Returns the cell where the walk ends.
      */
     public function target(): GridCoordinate
     {
@@ -68,7 +68,7 @@ final readonly class Route
     }
 
     /**
-     * The number of steps: one less than the cells walked, 0 when the start is the target.
+     * Counts the steps: one less than the cells walked, 0 when the start is the target.
      */
     public function length(): int
     {

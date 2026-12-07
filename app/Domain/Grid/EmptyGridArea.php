@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Grid;
 
 /**
- * A grid area was given a size that covers no cell.
+ * The error of a grid area given a size that covers no cell.
  */
 final class EmptyGridArea extends InvalidGridArea
 {

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Domain\Shared;
 
 /**
- * Runs work that changes several things as one: all of it is kept, or none (port; implemented in
- * Infrastructure on the database's transactions).
+ * A port that runs work that changes several things as one: all of it is kept, or none (implemented
+ * in Infrastructure on the database's transactions).
  */
 interface Transaction
 {

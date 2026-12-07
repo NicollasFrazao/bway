@@ -10,7 +10,7 @@ use App\Domain\FloorPlan\UnreadableFloorPlan;
 use GdImage;
 
 /**
- * Decodes floor plans with PHP's GD extension: JPEG, PNG, GIF and WebP.
+ * A floor-plan decoder on PHP's GD extension: JPEG, PNG, GIF and WebP.
  */
 final readonly class GdFloorPlanDecoder implements FloorPlanDecoder
 {

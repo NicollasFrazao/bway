@@ -32,7 +32,7 @@ beforeEach(function (): void {
 });
 
 /**
- * The names on a user's list, in the order they were added.
+ * Lists the names on a user's list, in the order they were added.
  *
  * @return list<string>
  *
@@ -57,7 +57,7 @@ function stock(User $user, int ...$products): void
 }
 
 /**
- * Two shoppers, Ana and Bia.
+ * Creates two shoppers, Ana and Bia.
  *
  * @return array{User, User}
  */

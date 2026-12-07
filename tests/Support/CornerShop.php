@@ -34,7 +34,7 @@ use App\Domain\Store\StoreId;
 final class CornerShop
 {
     /**
-     * The store.
+     * Builds the corner shop.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws InvalidName when a name is blank, too long or not valid UTF-8.
@@ -53,7 +53,7 @@ final class CornerShop
     }
 
     /**
-     * Its floor plan, as a text file TextFloorPlanDecoder reads.
+     * Returns its floor plan, as a text file TextFloorPlanDecoder reads.
      */
     public static function floorPlan(): string
     {
@@ -61,7 +61,7 @@ final class CornerShop
     }
 
     /**
-     * A one-cell sector on the middle column.
+     * Builds a one-cell sector on the middle column.
      *
      * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      * @throws InvalidIdentifier when an id is zero or negative.

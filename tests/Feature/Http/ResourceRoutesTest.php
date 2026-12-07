@@ -20,7 +20,7 @@ use function Pest\Laravel\seed;
 uses(RefreshDatabase::class);
 
 /**
- * The seeded user with the given email: the demo shopper or the demo administrator.
+ * Finds the seeded user with the given email: the demo shopper or the demo administrator.
  */
 function seededUser(string $email): User
 {

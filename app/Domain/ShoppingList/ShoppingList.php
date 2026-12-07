@@ -101,7 +101,7 @@ final class ShoppingList
     }
 
     /**
-     * The items, in the order they were added.
+     * Lists the items, in the order they were added.
      *
      * @return list<ListItem>
      */

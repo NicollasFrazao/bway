@@ -10,7 +10,7 @@ use App\Domain\Store\StoreGridRepository;
 use App\Domain\Store\StoreId;
 
 /**
- * Keeps the grids of stores in memory.
+ * A repository of the grids of stores, in memory.
  */
 final class InMemoryStoreGridRepository implements StoreGridRepository
 {
@@ -30,7 +30,7 @@ final class InMemoryStoreGridRepository implements StoreGridRepository
     }
 
     /**
-     * The store's grid.
+     * Returns the store's grid.
      *
      * @throws GridNotMapped when none was saved for the store.
      */

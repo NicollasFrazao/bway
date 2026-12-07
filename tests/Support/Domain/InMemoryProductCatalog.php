@@ -10,7 +10,7 @@ use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductNotFound;
 
 /**
- * Serves a fixed set of products from memory.
+ * A product catalogue that serves a fixed set of products from memory.
  */
 final readonly class InMemoryProductCatalog implements ProductCatalog
 {
@@ -46,7 +46,7 @@ final readonly class InMemoryProductCatalog implements ProductCatalog
     }
 
     /**
-     * The products whose name contains the term, ignoring case, ordered by name.
+     * Finds the products whose name contains the term, ignoring case, ordered by name.
      *
      * @return list<Product>
      */

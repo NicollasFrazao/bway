@@ -7,8 +7,8 @@ namespace App\Domain\Visit;
 use App\Domain\Store\SectorId;
 
 /**
- * Improves the order another strategy proposes by 2-opt: while reversing a run of consecutive stops
- * shortens the walk, reverse it.
+ * The 2-opt improvement of the order another strategy proposes: while reversing a run of
+ * consecutive stops shortens the walk, reverse it.
  *
  * The walk starts at the start and ends at the last stop, so only the stops move. Each reversal
  * makes the walk strictly shorter, so it stops; the result is never longer than the proposal, though
@@ -42,8 +42,8 @@ final readonly class TwoOptOrdering implements VisitOrderingStrategy
     }
 
     /**
-     * The order with one run of stops reversed that is shorter to walk, trying runs by where they
-     * begin and then by their length; null when no reversal helps.
+     * Finds the order with one run of stops reversed that is shorter to walk, trying runs by where
+     * they begin and then by their length; null when no reversal helps.
      *
      * @param  list<SectorId>  $order  The stops in visiting order.
      * @return list<SectorId>|null
@@ -67,7 +67,7 @@ final readonly class TwoOptOrdering implements VisitOrderingStrategy
     }
 
     /**
-     * The order with the stops from the first to the last position, both included, reversed.
+     * Reverses the stops from the first to the last position, both included.
      *
      * @param  list<SectorId>  $order  The stops in visiting order.
      * @return list<SectorId>

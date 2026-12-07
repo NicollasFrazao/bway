@@ -18,7 +18,7 @@ final readonly class QuarterTurnedImage implements FloorPlanImage
     public function __construct(private FloorPlanImage $image) {}
 
     /**
-     * The turned plan is as wide as the original is tall.
+     * Returns the original's height: the turned plan is as wide as the original is tall.
      */
     public function width(): int
     {
@@ -26,7 +26,7 @@ final readonly class QuarterTurnedImage implements FloorPlanImage
     }
 
     /**
-     * The turned plan is as tall as the original is wide.
+     * Returns the original's width: the turned plan is as tall as the original is wide.
      */
     public function height(): int
     {
@@ -34,7 +34,7 @@ final readonly class QuarterTurnedImage implements FloorPlanImage
     }
 
     /**
-     * The pixel that the turn brought to (x, y).
+     * Returns the pixel that the turn brought to (x, y).
      */
     public function colorAt(int $x, int $y): Color
     {

@@ -26,7 +26,7 @@ use Tests\Support\StoreLayout;
 uses(RefreshDatabase::class);
 
 /**
- * Store 1 of the contract: an entrance, a sales sector and a partition.
+ * Builds store 1 of the contract: an entrance, a sales sector and a partition.
  *
  * @throws InvalidIdentifier when an id is zero or negative.
  * @throws InvalidName when a name is blank, too long or not valid UTF-8.
@@ -44,7 +44,7 @@ function downtownStore(): Store
 }
 
 /**
- * Store 2 of the contract: an entrance, two sales sectors and two partitions.
+ * Builds store 2 of the contract: an entrance, two sales sectors and two partitions.
  *
  * @throws InvalidIdentifier when an id is zero or negative.
  * @throws InvalidName when a name is blank, too long or not valid UTF-8.

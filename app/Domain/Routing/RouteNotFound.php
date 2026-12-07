@@ -8,8 +8,10 @@ use App\Domain\Grid\GridCoordinate;
 use App\Domain\Shared\DomainError;
 
 /**
- * No walkway connects the start to the target. v1 answered an empty route, which its visit order
- * counted as length 0; v2 never treats a missing route as a short one.
+ * The error of a start and a target that no walkway connects.
+ *
+ * Where v1 answered an empty route, which its visit order counted as length 0, v2 never treats a
+ * missing route as a short one.
  */
 final class RouteNotFound extends DomainError
 {

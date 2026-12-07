@@ -29,7 +29,7 @@ final readonly class NewStoreController
     public function __construct(private CreateStore $create) {}
 
     /**
-     * The new-store form.
+     * Shows the new-store form.
      */
     public function create(): View
     {

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Grid;
 
 /**
- * A grid coordinate was given a negative x or y; the grid starts at (0, 0).
+ * The error of a grid coordinate given a negative x or y; the grid starts at (0, 0).
  */
 final class NegativeCoordinate extends InvalidGridArea
 {

@@ -51,7 +51,7 @@ const V1_ROUTE_DIFFERENCES = [
 const V1_SLIP = 477;
 
 /**
- * The route PHP finds on the grid it mapped, between the centres of two sectors of store 1.
+ * Returns the route PHP finds on the grid it mapped, between the centres of two sectors of store 1.
  *
  * @throws CoordinateOutsideGrid when a cell is beyond the right or the bottom edge of the grid.
  * @throws RouteNotFound when no walkway joins two sectors.
@@ -73,7 +73,7 @@ function phpRoute(int $from, int $to): Route
 }
 
 /**
- * Cells as [x, y] pairs, which read better than objects in a failed comparison.
+ * Writes cells as [x, y] pairs, which read better than objects in a failed comparison.
  *
  * @param  list<GridCoordinate>  $cells  Any cells.
  * @return list<array{int, int}>
@@ -84,7 +84,7 @@ function pairs(array $cells): array
 }
 
 /**
- * A grid of codes without v1's slipped row and column.
+ * Returns a grid of codes without v1's slipped row and column.
  *
  * @param  list<list<int>>  $codes  Rows of cell codes.
  * @return list<list<int>>
@@ -97,7 +97,7 @@ function withoutSlips(array $codes): array
 }
 
 /**
- * The ordered pairs of different sectors of store 1, with or without the listed differences.
+ * Lists the ordered pairs of different sectors of store 1, with or without the listed differences.
  *
  * @return Generator<string, array{int, int}>
  */

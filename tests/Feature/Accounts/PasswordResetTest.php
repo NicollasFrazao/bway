@@ -16,7 +16,7 @@ use function Pest\Laravel\travel;
 uses(RefreshDatabase::class);
 
 /**
- * The reset form filled in with a new password and the token given.
+ * Fills in the reset form with a new password and the token given.
  *
  * @return array<string, string>
  */
@@ -26,7 +26,7 @@ function resetForm(string $token, string $password = 'new password'): array
 }
 
 /**
- * Ana's stored password hash.
+ * Reads Ana's stored password hash.
  */
 function anaHash(User $user): string
 {

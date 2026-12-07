@@ -81,7 +81,7 @@ final class ScratchRepository
     }
 
     /**
-     * The surfaces of this repository.
+     * Lists the surfaces of this repository.
      */
     public function surfaces(): ContextSurfaces
     {

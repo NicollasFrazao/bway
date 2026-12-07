@@ -32,7 +32,7 @@ final readonly class ShowStoreLayout
     ) {}
 
     /**
-     * The store's management view.
+     * Returns the store's management view.
      *
      * @throws StoreNotFound when no store has the id.
      * @throws InvalidIdentifier when an id is zero or negative.

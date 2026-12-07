@@ -20,9 +20,10 @@ use App\Domain\Store\StoreId;
 use App\Domain\Store\StoreRepository;
 
 /**
- * Creates a store from its name, its floor plan and where its entrance is (use case). The plan is
- * mapped before anything is written, and the store and its grid are written together; v1 had no way
- * to create a store at all.
+ * The use case that creates a store from its name, its floor plan and where its entrance is.
+ *
+ * The plan is mapped before anything is written, and the store and its grid are written together;
+ * v1 had no way to create a store at all.
  */
 final readonly class CreateStore
 {

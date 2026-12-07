@@ -16,7 +16,7 @@ use App\Domain\Shared\Name;
 use App\Domain\Shared\UserId;
 
 /**
- * Ana's account with the role given.
+ * Builds Ana's account with the role given.
  *
  * @throws InvalidAccountData when the name, the email or the password is refused.
  * @throws InvalidIdentifier when an id is zero or negative.

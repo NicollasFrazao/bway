@@ -19,7 +19,8 @@ use UnexpectedValueException;
 use ValueError;
 
 /**
- * Maps a row of `users` to the domain's account and back, for {@see EloquentAccountRepository}.
+ * The mapping of a row of `users` to the domain's account and back, for {@see
+ * EloquentAccountRepository}.
  */
 final class AccountRows
 {
@@ -37,7 +38,7 @@ final class AccountRows
     }
 
     /**
-     * The domain account a row stands for.
+     * Maps a row to the domain account it stands for.
      *
      * @throws UnexpectedValueException when the row holds a value no sign-up writes.
      * @throws InvalidIdentifier when an id is zero or negative.

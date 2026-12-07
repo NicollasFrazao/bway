@@ -96,7 +96,7 @@ final readonly class EloquentRouteCache implements RouteCache
     }
 
     /**
-     * The store's pairs without a route, in the order they were found.
+     * Lists the store's pairs without a route, in the order they were found.
      *
      * @return list<array{SectorId, SectorId}>
      */
@@ -125,7 +125,7 @@ final readonly class EloquentRouteCache implements RouteCache
     }
 
     /**
-     * The values of the columns that identify the route of the pair.
+     * Returns the values of the columns that identify the route of the pair.
      *
      * @return array{store_id: int, from_sector_id: int, to_sector_id: int}
      */
@@ -135,7 +135,7 @@ final readonly class EloquentRouteCache implements RouteCache
     }
 
     /**
-     * The [x, y] pairs of a route row.
+     * Reads the [x, y] pairs of a route row.
      *
      * @return list<array{int, int}>
      *

@@ -7,7 +7,7 @@ namespace App\Domain\FloorPlan;
 use App\Domain\Shared\DomainError;
 
 /**
- * A file given as a floor plan is not an image that can be decoded.
+ * The error of a file given as a floor plan that is not an image that can be decoded.
  */
 final class UnreadableFloorPlan extends DomainError
 {

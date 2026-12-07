@@ -7,7 +7,7 @@ namespace App\Domain\FloorPlan;
 use App\Domain\Shared\DomainError;
 
 /**
- * A floor plan has no wall, so there is no outline of the store to map.
+ * The error of a floor plan with no wall, so there is no outline of the store to map.
  */
 final class WallFrameNotFound extends DomainError
 {

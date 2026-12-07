@@ -26,7 +26,7 @@ final readonly class Account
     ) {}
 
     /**
-     * The same account with a new password.
+     * Returns the same account with a new password.
      */
     public function withPassword(HashedPassword $password): self
     {

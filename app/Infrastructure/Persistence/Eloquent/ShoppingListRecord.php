@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 final class ShoppingListRecord extends Model
 {
     /**
-     * The items of the list, in the order they were added.
+     * Relates the items of the list, in the order they were added.
      *
      * @return HasMany<ShoppingListItemRecord, $this>
      */

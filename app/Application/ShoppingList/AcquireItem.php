@@ -12,8 +12,8 @@ use App\Domain\ShoppingList\ProductNotInList;
 use App\Domain\ShoppingList\ShoppingListRepository;
 
 /**
- * Marks a product of a user's own list as bought during a visit: it leaves the list, so the next
- * plan no longer stops for it (use case).
+ * The use case that marks a product of a user's own list as bought during a visit: it leaves the
+ * list, so the next plan no longer stops for it.
  */
 final readonly class AcquireItem
 {

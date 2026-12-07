@@ -13,17 +13,17 @@ namespace App\Domain\FloorPlan;
 interface FloorPlanImage
 {
     /**
-     * Pixels per row, at least 1.
+     * Counts the pixels per row, at least 1.
      */
     public function width(): int;
 
     /**
-     * Rows of pixels, at least 1.
+     * Counts the rows of pixels, at least 1.
      */
     public function height(): int;
 
     /**
-     * The color of one pixel; the caller keeps x below width() and y below height().
+     * Returns the color of one pixel; the caller keeps x below width() and y below height().
      *
      * @throws InvalidColor when a channel is outside 0 to 255.
      */

@@ -18,7 +18,7 @@ use function Pest\Laravel\post;
 uses(RefreshDatabase::class);
 
 /**
- * Ana, a shopper whose password is `correct horse`.
+ * Creates Ana, a shopper whose password is `correct horse`.
  */
 function ana(): User
 {

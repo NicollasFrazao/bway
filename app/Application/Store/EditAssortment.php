@@ -21,8 +21,8 @@ use App\Domain\Store\StoreNotFound;
 use App\Domain\Store\StoreRepository;
 
 /**
- * Places the products of the catalogue in the sectors of a store (use case); v1 had to be edited in
- * the database.
+ * The use case that places the products of the catalogue in the sectors of a store; v1 had to be
+ * edited in the database.
  */
 final readonly class EditAssortment
 {
@@ -36,7 +36,7 @@ final readonly class EditAssortment
     ) {}
 
     /**
-     * The store, every product and the current assortment.
+     * Returns the store, every product and the current assortment.
      *
      * @throws StoreNotFound when no store has the id.
      * @throws InvalidIdentifier when an id is zero or negative.

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Shared;
 
 /**
- * A name was refused because no one could read it or store it.
+ * The error of a name refused because no one could read it or store it.
  */
 final class InvalidName extends DomainError
 {

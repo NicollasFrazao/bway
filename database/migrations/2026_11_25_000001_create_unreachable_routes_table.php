@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * The ordered pairs of sectors of a store that no walkway joins, found while generating its routes
-     * (B7), so store management shows which sectors cannot be reached.
+     * Creates the table of the ordered pairs of sectors of a store that no walkway joins, found
+     * while generating its routes (B7), so store management shows which sectors cannot be reached.
      */
     public function up(): void
     {

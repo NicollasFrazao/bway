@@ -17,7 +17,7 @@ use App\Domain\Store\StoreNotFound;
 use App\Domain\Store\StoreRepository;
 
 /**
- * Adds and removes the partitions (shelves, dividers) of a store (use case).
+ * The use case that adds and removes the partitions (shelves, dividers) of a store.
  */
 final readonly class EditPartitions
 {

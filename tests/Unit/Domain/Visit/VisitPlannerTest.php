@@ -21,8 +21,8 @@ use Tests\Support\AisleShop;
 use Tests\Support\Domain\FixedRouteLengths;
 
 /**
- * The steps between the sectors of the aisle shop, as its floor plan has them: they sit on one
- * walkway at y = 3 (entrance 1), 4 (bakery 2), 1 (dairy 3) and 7 (produce 4).
+ * Returns the steps between the sectors of the aisle shop, as its floor plan has them: they sit on
+ * one walkway at y = 3 (entrance 1), 4 (bakery 2), 1 (dairy 3) and 7 (produce 4).
  */
 function aisleLengths(): FixedRouteLengths
 {
@@ -50,7 +50,7 @@ function aislePlan(VisitOrderingStrategy $strategy, string ...$products): VisitP
 }
 
 /**
- * Each stop as its sector's name and the names of its items.
+ * Lists each stop as its sector's name and the names of its items.
  *
  * @return array<string, list<string>>
  */
@@ -66,7 +66,7 @@ function stopsOf(VisitPlan $plan): array
 }
 
 /**
- * A strategy that returns a fixed order, whatever it is asked.
+ * Builds a strategy that returns a fixed order, whatever it is asked.
  *
  * @param  list<int>  $ids  The sector ids to return.
  */
@@ -82,7 +82,7 @@ function fixedOrder(array $ids): VisitOrderingStrategy
         public function __construct(private array $ids) {}
 
         /**
-         * The fixed order.
+         * Returns the fixed order.
          *
          * @param  list<SectorId>  $stops  The sectors to visit, ignored.
          * @return list<SectorId>

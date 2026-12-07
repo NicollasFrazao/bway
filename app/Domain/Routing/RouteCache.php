@@ -9,8 +9,8 @@ use App\Domain\Store\SectorId;
 use App\Domain\Store\StoreId;
 
 /**
- * Keeps the route between each ordered pair of sectors of a store once it has been found, so the
- * search runs once per pair (port; implemented in Infrastructure).
+ * A port that keeps the route between each ordered pair of sectors of a store once it has been
+ * found, so the search runs once per pair (implemented in Infrastructure).
  *
  * The cache is only as good as the grid and the layout the routes were found on: mapping a store's
  * floor plan again, or changing its layout, forgets the store's routes. It also keeps the pairs found
@@ -19,7 +19,7 @@ use App\Domain\Store\StoreId;
 interface RouteCache
 {
     /**
-     * The route kept for the pair, or null when none has been kept.
+     * Finds the route kept for the pair, or null when none has been kept.
      *
      * @throws BrokenRoute when there is no cell, or two consecutive cells are not one step apart.
      * @throws NegativeCoordinate when a cell has a negative x or y.
@@ -42,12 +42,12 @@ interface RouteCache
     public function isUnreachable(StoreId $storeId, SectorId $from, SectorId $to): bool;
 
     /**
-     * How many routes are kept for the store.
+     * Counts the routes kept for the store.
      */
     public function countFound(StoreId $storeId): int;
 
     /**
-     * The pairs of the store found to have no route.
+     * Lists the pairs of the store found to have no route.
      *
      * @return list<array{SectorId, SectorId}> From and to.
      */

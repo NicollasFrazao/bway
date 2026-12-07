@@ -7,7 +7,7 @@ use App\Domain\Visit\DistanceTable;
 use App\Domain\Visit\NearestNeighbourOrdering;
 
 /**
- * The ids of the sectors, in order.
+ * Lists the ids of the sectors, in order.
  *
  * @param  list<SectorId>  $sectors  Any sectors.
  * @return list<int>
@@ -18,7 +18,7 @@ function idsOf(array $sectors): array
 }
 
 /**
- * A symmetric table from the distance of each unordered pair of sectors.
+ * Builds a symmetric table from the distance of each unordered pair of sectors.
  *
  * @param  list<array{int, int, int}>  $pairs  Two sector ids and the steps between them, either way.
  */

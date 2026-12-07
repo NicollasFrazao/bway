@@ -53,7 +53,7 @@ final readonly class EloquentStoreGridRepository implements StoreGridRepository
     }
 
     /**
-     * The encoded rows of a grid row, `width` codes each.
+     * Splits the codes of a grid row into its rows, `width` codes each.
      *
      * @return list<string>
      *

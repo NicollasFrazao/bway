@@ -8,7 +8,8 @@ use App\Domain\Grid\GridCoordinate;
 use App\Domain\Shared\DomainError;
 
 /**
- * A route was laid out with no cell, or with a jump between two cells that are not neighbours.
+ * The error of a route laid out with no cell, or with a jump between two cells that are not
+ * neighbours.
  */
 final class BrokenRoute extends DomainError
 {

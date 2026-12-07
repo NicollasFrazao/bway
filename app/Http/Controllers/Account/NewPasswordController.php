@@ -30,7 +30,7 @@ final readonly class NewPasswordController
     public function __construct(private ResetPassword $reset) {}
 
     /**
-     * The form a link opens.
+     * Shows the form a reset link opens.
      */
     public function create(Request $request, string $token): View
     {

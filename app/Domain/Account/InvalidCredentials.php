@@ -7,13 +7,15 @@ namespace App\Domain\Account;
 use App\Domain\Shared\DomainError;
 
 /**
- * A sign-in failed. The same error for an unknown email and a wrong password, so the answer does not
- * tell which emails have an account.
+ * The error of a failed sign-in.
+ *
+ * The same error for an unknown email and a wrong password, so the answer does not tell which
+ * emails have an account.
  */
 final class InvalidCredentials extends DomainError
 {
     /**
-     * The error, without saying which of the two was wrong.
+     * Creates the error, without saying which of the two was wrong.
      */
     public static function create(): self
     {

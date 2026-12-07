@@ -29,7 +29,7 @@ final readonly class VisitController
     public function __construct(private PlanVisit $plan) {}
 
     /**
-     * The visit, or why the store cannot be visited yet.
+     * Shows the visit, or why the store cannot be visited yet.
      *
      * @throws AuthenticationException when nobody is signed in.
      * @throws NotFoundHttpException when no store has the id.

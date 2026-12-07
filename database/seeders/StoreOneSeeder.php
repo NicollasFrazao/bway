@@ -25,8 +25,9 @@ use Illuminate\Database\Seeder;
 use LogicException;
 
 /**
- * Seeds store 1 as v1 left it, which v1 never seeded: its layout (StoreOneLayout), what each sector
- * sells, and its floor plan, v1's, mapped to the store's grid by the MapFloorPlan use case.
+ * The seeder of store 1 as v1 left it, which v1 never seeded: its layout (StoreOneLayout), what
+ * each sector sells, and its floor plan, v1's, mapped to the store's grid by the MapFloorPlan use
+ * case.
  */
 final class StoreOneSeeder extends Seeder
 {
@@ -60,7 +61,7 @@ final class StoreOneSeeder extends Seeder
     }
 
     /**
-     * Every product of every sales sector's department, in that sector.
+     * Places every product of every sales sector's department in that sector.
      *
      * @return list<SectorProduct>
      *
@@ -81,7 +82,7 @@ final class StoreOneSeeder extends Seeder
     }
 
     /**
-     * The ids of the products of a department of the catalogue.
+     * Returns the ids of the products of a department of the catalogue.
      *
      * @return list<int>
      *

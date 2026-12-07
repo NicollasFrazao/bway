@@ -7,12 +7,12 @@ namespace App\Domain\Account;
 use App\Domain\Shared\DomainError;
 
 /**
- * A sign-up used an email address another account already has.
+ * The error of a sign-up with an email address another account already has.
  */
 final class EmailAlreadyRegistered extends DomainError
 {
     /**
-     * The error for the address; the message leaves the address out of the log.
+     * Creates the error for the address; the message leaves the address out of the log.
      */
     public static function create(): self
     {
