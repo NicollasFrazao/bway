@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Account;
 use App\Application\Account\RegisterAccount;
 use App\Domain\Account\EmailAlreadyRegistered;
 use App\Domain\Account\InvalidAccountData;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Http\Requests\Account\RegisterRequest;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -35,6 +36,7 @@ final readonly class RegistrationController
      * Registers the account, signs it in and opens its shopping list.
      *
      * @throws ValidationException when a value is refused or the email address is taken.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function store(RegisterRequest $request): RedirectResponse
     {

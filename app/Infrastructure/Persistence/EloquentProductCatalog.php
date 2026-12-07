@@ -9,6 +9,8 @@ use App\Domain\Catalog\ProductCatalog;
 use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductName;
 use App\Domain\Catalog\ProductNotFound;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Infrastructure\Persistence\Eloquent\ProductRecord;
 
 /**
@@ -20,6 +22,8 @@ final readonly class EloquentProductCatalog implements ProductCatalog
      * Loads the product with that id.
      *
      * @throws ProductNotFound when no row has that id.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
      */
     public function get(ProductId $id): Product
     {
@@ -51,6 +55,9 @@ final readonly class EloquentProductCatalog implements ProductCatalog
 
     /**
      * The domain product a row stands for.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
      */
     private function product(ProductRecord $record): Product
     {

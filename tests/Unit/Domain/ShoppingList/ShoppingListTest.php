@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Domain\Catalog\Product;
 use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductName;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\UserId;
 use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ListItem;
@@ -13,6 +15,9 @@ use App\Domain\ShoppingList\ShoppingList;
 
 /**
  * A product of the catalogue with the given id and name.
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
  */
 function product(int $id, string $name): Product
 {

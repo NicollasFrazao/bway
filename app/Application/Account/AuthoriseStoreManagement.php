@@ -6,6 +6,7 @@ namespace App\Application\Account;
 
 use App\Domain\Account\AccountNotFound;
 use App\Domain\Account\AccountRepository;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 
 /**
@@ -22,6 +23,7 @@ final readonly class AuthoriseStoreManagement
      * Tells whether the account is an administrator.
      *
      * @throws AccountNotFound when no account has the id.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function handle(UserId $id): bool
     {

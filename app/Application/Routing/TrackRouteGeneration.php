@@ -6,6 +6,9 @@ namespace App\Application\Routing;
 
 use App\Domain\Routing\RouteCache;
 use App\Domain\Routing\RouteGenerationQueue;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
+use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\SectorNotInStore;
 use App\Domain\Store\StoreId;
 use App\Domain\Store\StoreNotFound;
@@ -30,6 +33,9 @@ final readonly class TrackRouteGeneration
      * Queues the generation.
      *
      * @throws StoreNotFound when no store has the id.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
      */
     public function start(StoreId $storeId): void
     {
@@ -41,6 +47,9 @@ final readonly class TrackRouteGeneration
      * The progress, with the sectors of each pair without a route.
      *
      * @throws StoreNotFound when no store has the id.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
      */
     public function progress(StoreId $storeId): RouteGenerationView
     {

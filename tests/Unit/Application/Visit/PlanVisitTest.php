@@ -8,15 +8,28 @@ use App\Application\Routing\FindRouteBetweenSectors;
 use App\Application\Routing\RouteLengthsBetweenSectors;
 use App\Application\Visit\PlanVisit;
 use App\Domain\FloorPlan\FloorPlanMapper;
+use App\Domain\FloorPlan\InvalidColor;
 use App\Domain\FloorPlan\LegendColorClassifier;
+use App\Domain\FloorPlan\UnreadableFloorPlan;
+use App\Domain\FloorPlan\WallFrameNotFound;
+use App\Domain\Grid\EmptyGrid;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\RaggedGrid;
 use App\Domain\Routing\AStarPathfinder;
 use App\Domain\Routing\ManhattanDistance;
 use App\Domain\Routing\Route;
 use App\Domain\Routing\RouteNotFound;
+use App\Domain\Shared\DomainError;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\UserId;
+use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\Store\Assortment;
 use App\Domain\Store\GridNotMapped;
+use App\Domain\Store\LayoutRefused;
+use App\Domain\Store\ProductInSeveralSectors;
 use App\Domain\Store\SectorId;
+use App\Domain\Store\SectorNotInStore;
 use App\Domain\Store\SectorProduct;
 use App\Domain\Store\Store;
 use App\Domain\Store\StoreId;
@@ -42,6 +55,17 @@ use Tests\Support\TextFloorPlanDecoder;
  * the routes come from A* on the mapped plan. The plan is not mapped when it is null.
  *
  * @return array{PlanVisit, InMemoryRouteCache, InMemoryShoppingListRepository}
+ *
+ * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
+ * @throws WallFrameNotFound when no pixel of the plan is a wall.
+ * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+ * @throws StoreNotFound when no store has the id.
+ * @throws EmptyGrid when there is no row, or the first row has no cell.
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+ * @throws RaggedGrid when a row is longer or shorter than the first.
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+ * @throws InvalidColor when a channel is outside 0 to 255.
  */
 function visitPlanning(Store $store, Assortment $assortment, ?string $floorPlan, VisitOrderingStrategy $strategy): array
 {
@@ -65,6 +89,20 @@ function visitPlanning(Store $store, Assortment $assortment, ?string $floorPlan,
  * Plans the aisle shop's visit for user 1, whose list holds the named products.
  *
  * @return array{VisitPlan, InMemoryRouteCache}
+ *
+ * @throws RouteNotFound when no walkway joins two sectors.
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws GridNotMapped when the store's floor plan has not been mapped.
+ * @throws SectorNotInStore when a sector is not the store's.
+ * @throws StoreNotFound when no store has the id.
+ * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
+ * @throws WallFrameNotFound when no pixel of the plan is a wall.
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+ * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+ * @throws ProductInSeveralSectors when a product is placed in more than one sector.
+ * @throws DuplicateListItem when a product is on the list already.
+ * @throws DomainError when the store, a sector or the store's grid cannot be found.
  */
 function aisleVisit(VisitOrderingStrategy $strategy, string ...$products): array
 {

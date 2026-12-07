@@ -6,13 +6,25 @@ use App\Application\Visit\PlanVisit;
 use App\Domain\Catalog\Product;
 use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductName;
+use App\Domain\FloorPlan\InvalidColor;
+use App\Domain\FloorPlan\UnreadableFloorPlan;
+use App\Domain\FloorPlan\WallFrameNotFound;
+use App\Domain\Grid\EmptyGrid;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\NegativeCoordinate;
+use App\Domain\Grid\RaggedGrid;
 use App\Domain\Routing\RouteCache;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\UserId;
+use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ListItem;
 use App\Domain\ShoppingList\ShoppingList;
 use App\Domain\ShoppingList\ShoppingListRepository;
 use App\Domain\Store\Assortment;
 use App\Domain\Store\AssortmentRepository;
+use App\Domain\Store\LayoutRefused;
+use App\Domain\Store\ProductInSeveralSectors;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\SectorProduct;
 use App\Domain\Store\StoreGridRepository;
@@ -59,6 +71,18 @@ const V1_VISIT_ORDER = [3, 6, 5, 10, 11];
  * Wires the use case in the container: store 1 with its PHP-mapped grid, the sample assortment,
  * user 1's sample list and the routes, all in memory (the seeded database runs the same visit in
  * tests/Feature/Database/SeedersTest.php).
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+ * @throws DuplicateListItem when a product is on the list already.
+ * @throws ProductInSeveralSectors when a product is placed in more than one sector.
+ * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
+ * @throws WallFrameNotFound when no pixel of the plan is a wall.
+ * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+ * @throws EmptyGrid when there is no row, or the first row has no cell.
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+ * @throws RaggedGrid when a row is longer or shorter than the first.
+ * @throws InvalidColor when a channel is outside 0 to 255.
  */
 function bindStoreOneVisit(): void
 {
@@ -135,6 +159,8 @@ function permutationsOf(array $values): array
 
 /**
  * The route lengths of store 1 as v1 stored them: its files hold steps + 1 entries.
+ *
+ * @throws NegativeCoordinate when a cell has a negative x or y.
  */
 function v1Lengths(): DistanceTable
 {

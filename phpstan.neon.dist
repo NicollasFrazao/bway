@@ -31,6 +31,17 @@ parameters:
             identifier: staticMethod.dynamicCall
             message: '#^Dynamic call to static method Illuminate\\Database\\Eloquent\\Builder<[^>]+>::\w+\(\)\.$#'
 
+    # The exceptions the application defines are checked: a method that throws one, or lets one
+    # escape, declares it with @throws, and a declaration wider than what is thrown fails too. A
+    # caller sees every failure a use case or a port can raise without reading its implementation.
+    # Exceptions from PHP and the framework stay unchecked.
+    exceptions:
+        checkedExceptionRegexes:
+            - '#^App\\#'
+        check:
+            missingCheckedExceptionInThrows: true
+            tooWideThrowType: true
+
     # tomasvotruba/cognitive-complexity: the Sonar limit of 15 per method.
     cognitive_complexity:
         function: 15

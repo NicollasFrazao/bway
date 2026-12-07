@@ -3,8 +3,12 @@
 declare(strict_types=1);
 
 use App\Domain\Grid\CoordinateOutsideGrid;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\NegativeCoordinate;
+use App\Domain\Grid\RaggedGrid;
 use App\Domain\Routing\AStarPathfinder;
+use App\Domain\Routing\BrokenRoute;
 use App\Domain\Routing\Heuristic;
 use App\Domain\Routing\ManhattanDistance;
 use App\Domain\Routing\Route;
@@ -16,6 +20,13 @@ use Tests\Support\GridDrawing;
  *
  * @param  list<string>  $picture  Rows of GridDrawing's legend.
  * @return list<string>
+ *
+ * @throws CoordinateOutsideGrid when a cell is beyond the right or the bottom edge of the grid.
+ * @throws RouteNotFound when no walkway joins two sectors.
+ * @throws EmptyGrid when there is no row, or the first row has no cell.
+ * @throws NegativeCoordinate when a cell has a negative x or y.
+ * @throws BrokenRoute when there is no cell, or two consecutive cells are not one step apart.
+ * @throws RaggedGrid when a row is longer or shorter than the first.
  */
 function traceRoute(array $picture, ?Heuristic $heuristic = null): array
 {
@@ -26,6 +37,13 @@ function traceRoute(array $picture, ?Heuristic $heuristic = null): array
  * Finds the route from A to B on the picture.
  *
  * @param  list<string>  $picture  Rows of GridDrawing's legend.
+ *
+ * @throws CoordinateOutsideGrid when a cell is beyond the right or the bottom edge of the grid.
+ * @throws RouteNotFound when no walkway joins two sectors.
+ * @throws NegativeCoordinate when a cell has a negative x or y.
+ * @throws BrokenRoute when there is no cell, or two consecutive cells are not one step apart.
+ * @throws EmptyGrid when there is no row, or the first row has no cell.
+ * @throws RaggedGrid when a row is longer or shorter than the first.
  */
 function routeOn(array $picture, ?Heuristic $heuristic = null): Route
 {

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Application\Store;
 
+use App\Domain\Grid\EmptyGrid;
+use App\Domain\Grid\RaggedGrid;
 use App\Domain\Routing\RouteCache;
 use App\Domain\Shared\Transaction;
 use App\Domain\Store\GridNotMapped;
@@ -40,6 +42,8 @@ final readonly class LayoutWriter
      * @throws LayoutRefused when the parts overlap, leave the grid, or leave the store without one
      *                       entrance.
      * @throws StoreNotFound when the store no longer exists.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public function write(Store $store, array $sectors, array $partitions): void
     {

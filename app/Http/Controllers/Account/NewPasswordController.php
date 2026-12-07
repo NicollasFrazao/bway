@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Account;
 use App\Application\Account\ResetPassword;
 use App\Domain\Account\AccountNotFound;
 use App\Domain\Account\InvalidAccountData;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 use App\Http\Requests\Account\ResetPasswordRequest;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -72,6 +73,7 @@ final readonly class NewPasswordController
      * @throws InvalidAccountData when the new password is refused.
      * @throws AccountNotFound when the account is gone.
      * @throws UnexpectedValueException when the broker hands over a user without an integer id.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     private function resetFor(Authenticatable $user, string $password): void
     {

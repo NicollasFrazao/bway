@@ -13,6 +13,8 @@ interface ShoppingListRepository
 {
     /**
      * Loads the list of a user; a user who has never added anything gets an empty list.
+     *
+     * @throws DuplicateListItem when a product is on the list already.
      */
     public function forOwner(UserId $owner): ShoppingList;
 

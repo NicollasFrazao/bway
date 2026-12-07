@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Tests\Support\Domain;
 
 use App\Domain\Grid\GridArea;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
+use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\Partition;
 use App\Domain\Store\PartitionId;
 use App\Domain\Store\Sector;
@@ -60,6 +63,10 @@ final class InMemoryStoreRepository implements StoreRepository
 
     /**
      * Adds a store with its entrance under the next ids.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
      */
     public function add(Name $name, GridArea $entrance): Store
     {
@@ -86,6 +93,8 @@ final class InMemoryStoreRepository implements StoreRepository
 
     /**
      * One more than the largest sector id of any store.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function nextSectorId(): SectorId
     {
@@ -102,6 +111,8 @@ final class InMemoryStoreRepository implements StoreRepository
 
     /**
      * One more than the largest partition id of any store.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function nextPartitionId(): PartitionId
     {

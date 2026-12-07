@@ -7,6 +7,8 @@ namespace App\Http\Controllers;
 use App\Application\ShoppingList\ClearShoppingList;
 use App\Application\ShoppingList\SearchProducts;
 use App\Application\ShoppingList\ShowShoppingList;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\ShoppingList\DuplicateListItem;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -31,6 +33,8 @@ final readonly class ShoppingListController
      * The list, and the products that match the search term, if one was typed.
      *
      * @throws AuthenticationException when nobody is signed in.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws DuplicateListItem when a product is on the list already.
      */
     public function show(Request $request): View
     {
@@ -47,6 +51,8 @@ final readonly class ShoppingListController
      * Empties the list: its items go, the list itself, one per user, stays.
      *
      * @throws AuthenticationException when nobody is signed in.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws DuplicateListItem when a product is on the list already.
      */
     public function clear(Request $request): RedirectResponse
     {

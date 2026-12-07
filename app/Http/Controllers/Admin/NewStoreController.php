@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Application\Store\CreateStore;
+use App\Domain\FloorPlan\InvalidColor;
 use App\Domain\FloorPlan\UnreadableFloorPlan;
 use App\Domain\FloorPlan\WallFrameNotFound;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\RaggedGrid;
 use App\Domain\Shared\InvalidName;
 use App\Domain\Store\LayoutRefused;
 use App\Http\Requests\Admin\CreateStoreRequest;
@@ -37,6 +40,9 @@ final readonly class NewStoreController
      * Creates the store from its plan and opens its layout page.
      *
      * @throws ValidationException when the name, the entrance or the plan is refused.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     public function store(CreateStoreRequest $request): RedirectResponse
     {

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Domain\Routing;
 
+use App\Domain\Grid\CoordinateOutsideGrid;
 use App\Domain\Grid\Grid;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\NegativeCoordinate;
 use SplMinHeap;
 
 /**
@@ -69,6 +71,9 @@ final class AStarSearch
      * Runs the search from the start.
      *
      * @throws RouteNotFound when no walkable path joins the start to the target.
+     * @throws BrokenRoute when there is no cell, or two consecutive cells are not one step apart.
+     * @throws NegativeCoordinate when a cell has a negative x or y.
+     * @throws CoordinateOutsideGrid when a cell is beyond the right or the bottom edge of the grid.
      */
     public function from(GridCoordinate $start): Route
     {
@@ -89,6 +94,9 @@ final class AStarSearch
 
     /**
      * Queues the walkable neighbours of a cell that this cell reaches in fewer steps than before.
+     *
+     * @throws NegativeCoordinate when a cell has a negative x or y.
+     * @throws CoordinateOutsideGrid when a cell is beyond the right or the bottom edge of the grid.
      */
     private function expand(GridCoordinate $cell, int $steps): void
     {
@@ -111,6 +119,8 @@ final class AStarSearch
 
     /**
      * Tells whether a neighbour may be entered and is reached in fewer steps than before.
+     *
+     * @throws CoordinateOutsideGrid when a cell is beyond the right or the bottom edge of the grid.
      */
     private function isWorthQueueing(GridCoordinate $cell, int $steps): bool
     {
@@ -140,6 +150,8 @@ final class AStarSearch
 
     /**
      * Walks back from the target to the start along the cells each was entered from.
+     *
+     * @throws BrokenRoute when there is no cell, or two consecutive cells are not one step apart.
      */
     private function routeTo(GridCoordinate $target): Route
     {

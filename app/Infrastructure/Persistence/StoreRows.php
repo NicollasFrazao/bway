@@ -6,7 +6,11 @@ namespace App\Infrastructure\Persistence;
 
 use App\Domain\Grid\GridArea;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
+use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\Partition;
 use App\Domain\Store\PartitionId;
 use App\Domain\Store\Sector;
@@ -80,6 +84,10 @@ final class StoreRows
 
     /**
      * The aggregate a row and its layout stand for.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
      */
     public static function toStore(StoreRecord $record): Store
     {
@@ -111,6 +119,8 @@ final class StoreRows
 
     /**
      * The rectangle of the columns.
+     *
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */
     private static function toArea(int $x, int $y, int $width, int $height): GridArea
     {

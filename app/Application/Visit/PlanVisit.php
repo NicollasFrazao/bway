@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\Visit;
 
 use App\Domain\Routing\RouteNotFound;
+use App\Domain\Shared\DomainError;
 use App\Domain\Shared\UserId;
 use App\Domain\ShoppingList\ShoppingListRepository;
 use App\Domain\Store\AssortmentRepository;
@@ -40,6 +41,7 @@ final readonly class PlanVisit
      *                          does not have.
      * @throws GridNotMapped when the store's floor plan has not been mapped.
      * @throws RouteNotFound when a sector to visit cannot be reached on the walkways.
+     * @throws DomainError when the store, a sector or the store's grid cannot be found.
      */
     public function handle(UserId $shopper, StoreId $storeId): VisitPlan
     {

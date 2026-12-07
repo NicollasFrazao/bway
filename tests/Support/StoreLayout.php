@@ -6,6 +6,9 @@ namespace Tests\Support;
 
 use App\Domain\Grid\GridArea;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
 use App\Domain\Store\Partition;
 use App\Domain\Store\PartitionId;
@@ -23,6 +26,10 @@ final class StoreLayout
 {
     /**
      * A sales sector with the given id, on a 2 x 2 area.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */
     public static function sector(int $id): Sector
     {
@@ -31,6 +38,10 @@ final class StoreLayout
 
     /**
      * An entrance sector with the given id, on a 2 x 2 area.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */
     public static function entrance(int $id): Sector
     {
@@ -39,6 +50,9 @@ final class StoreLayout
 
     /**
      * A partition with the given id, on a 2 x 2 area.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */
     public static function partition(int $id): Partition
     {
@@ -47,6 +61,8 @@ final class StoreLayout
 
     /**
      * A 2 x 2 area with its top-left cell at (x, y).
+     *
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */
     private static function area(int $x, int $y): GridArea
     {

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Infrastructure\Persistence;
 
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\NegativeCoordinate;
+use App\Domain\Routing\BrokenRoute;
 use App\Domain\Routing\Route;
 use App\Domain\Routing\RouteCache;
 use App\Domain\Store\SectorId;
@@ -35,6 +37,8 @@ final readonly class EloquentRouteCache implements RouteCache
      * Reads the route kept for the pair, if any.
      *
      * @throws UnexpectedValueException when the row does not hold a route this class wrote.
+     * @throws BrokenRoute when there is no cell, or two consecutive cells are not one step apart.
+     * @throws NegativeCoordinate when a cell has a negative x or y.
      */
     public function find(StoreId $storeId, SectorId $from, SectorId $to): ?Route
     {

@@ -6,9 +6,12 @@ namespace App\Application\Store;
 
 use App\Application\FloorPlan\StoreGridWriter;
 use App\Domain\FloorPlan\FloorPlanMapper;
+use App\Domain\FloorPlan\InvalidColor;
 use App\Domain\FloorPlan\UnreadableFloorPlan;
 use App\Domain\FloorPlan\WallFrameNotFound;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\RaggedGrid;
 use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
 use App\Domain\Shared\Transaction;
@@ -43,6 +46,9 @@ final readonly class CreateStore
      * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
      * @throws WallFrameNotFound when the plan has no wall to frame the store.
      * @throws LayoutRefused when the entrance reaches beyond the mapped grid; nothing is written.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     public function handle(string $name, AreaInput $entrance, string $floorPlan): StoreId
     {

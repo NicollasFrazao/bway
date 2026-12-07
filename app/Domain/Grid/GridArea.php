@@ -38,6 +38,8 @@ final readonly class GridArea
     /**
      * The middle cell, where routes to and from the area start and end; on an even side, the
      * cell just past the middle (v1's rounding: origin plus half the side, rounded down).
+     *
+     * @throws NegativeCoordinate when a cell has a negative x or y.
      */
     public function center(): GridCoordinate
     {

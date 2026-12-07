@@ -8,9 +8,13 @@ use App\Domain\FloorPlan\FloorPlanMapper;
 use App\Domain\FloorPlan\LegendColorClassifier;
 use App\Domain\Grid\Grid;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
 use App\Domain\Routing\Route;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Store\GridNotMapped;
 use App\Domain\Store\LayoutOutsideGrid;
+use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\StoreId;
 use App\Domain\Store\StoreNotFound;
@@ -26,6 +30,11 @@ use Tests\Support\TextFloorPlanDecoder;
  * The use case over the corner shop, with the grids and routes it keeps.
  *
  * @return array{MapFloorPlan, InMemoryStoreGridRepository, InMemoryRouteCache}
+ *
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+ * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
  */
 function floorPlanMapping(): array
 {

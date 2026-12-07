@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Infrastructure\Persistence;
 
 use App\Domain\Grid\GridArea;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
+use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\PartitionId;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\Store;
@@ -37,6 +40,9 @@ final readonly class EloquentStoreRepository implements StoreRepository
      * Loads one store with its sectors and partitions, each in the order of their ids.
      *
      * @throws StoreNotFound when no row has that id.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
      */
     public function get(StoreId $id): Store
     {
@@ -59,6 +65,11 @@ final readonly class EloquentStoreRepository implements StoreRepository
 
     /**
      * Writes the store row and its entrance in one transaction, then loads the aggregate.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws StoreNotFound when no store has the id.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
      */
     public function add(Name $name, GridArea $entrance): Store
     {
@@ -82,6 +93,8 @@ final readonly class EloquentStoreRepository implements StoreRepository
 
     /**
      * One more than the largest sector id.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function nextSectorId(): SectorId
     {
@@ -92,6 +105,8 @@ final readonly class EloquentStoreRepository implements StoreRepository
 
     /**
      * One more than the largest partition id.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function nextPartitionId(): PartitionId
     {

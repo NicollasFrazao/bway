@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\ShoppingList;
 
 use App\Domain\Catalog\ProductId;
+use App\Domain\Shared\InvalidIdentifier;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -27,6 +28,8 @@ final class AddProductRequest extends FormRequest
 
     /**
      * The product chosen.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function productId(): ProductId
     {

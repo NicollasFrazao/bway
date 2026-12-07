@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Routing;
 
+use App\Domain\Grid\NegativeCoordinate;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\StoreId;
 
@@ -19,6 +20,9 @@ interface RouteCache
 {
     /**
      * The route kept for the pair, or null when none has been kept.
+     *
+     * @throws BrokenRoute when there is no cell, or two consecutive cells are not one step apart.
+     * @throws NegativeCoordinate when a cell has a negative x or y.
      */
     public function find(StoreId $storeId, SectorId $from, SectorId $to): ?Route;
 

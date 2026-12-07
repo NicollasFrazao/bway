@@ -9,8 +9,10 @@ use App\Domain\Account\Credentials;
 use App\Domain\Account\EmailAddress;
 use App\Domain\Account\EmailAlreadyRegistered;
 use App\Domain\Account\HashedPassword;
+use App\Domain\Account\InvalidAccountData;
 use App\Domain\Account\NewAccount;
 use App\Domain\Account\Role;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
 use App\Domain\Shared\UserId;
 use App\Infrastructure\Persistence\EloquentAccountRepository;
@@ -44,6 +46,9 @@ function bcryptOf(string $text): HashedPassword
 
 /**
  * Ana's sign-up, with the hash of her password.
+ *
+ * @throws InvalidAccountData when the name, the email or the password is refused.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
  */
 function anaSignUp(string $email = 'ana@example.com'): NewAccount
 {

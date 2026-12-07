@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
+use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ListItem;
 use App\Domain\ShoppingList\ShoppingListRepository;
 use App\Infrastructure\Persistence\Eloquent\ProductRecord;
@@ -33,6 +35,9 @@ beforeEach(function (): void {
  * The names on a user's list, in the order they were added.
  *
  * @return list<string>
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws DuplicateListItem when a product is on the list already.
  */
 function listOf(User $user): array
 {

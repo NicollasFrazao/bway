@@ -31,7 +31,16 @@
     <rule ref="rulesets/design.xml/EvalExpression"/>
     <rule ref="rulesets/design.xml/GotoStatement"/>
     <rule ref="rulesets/design.xml/DevelopmentCodeFragment"/>
-    <rule ref="rulesets/design.xml/CouplingBetweenObjects"/>
+    <!--
+        PDepend counts every type a doc comment names, so each @throws the checked exceptions of
+        PHPStan require (phpstan.neon.dist) adds to a class's coupling, and PHPMD has no option to
+        leave annotations out. The limit is the default 13 plus room for those exception types.
+    -->
+    <rule ref="rulesets/design.xml/CouplingBetweenObjects">
+        <properties>
+            <property name="maximum" value="21"/>
+        </properties>
+    </rule>
     <rule ref="rulesets/design.xml/DepthOfInheritance"/>
     <rule ref="rulesets/design.xml/EmptyCatchBlock"/>
     <rule ref="rulesets/cleancode.xml/BooleanArgumentFlag"/>

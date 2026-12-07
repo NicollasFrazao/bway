@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Application\Store\EditPartitions;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\RaggedGrid;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\PartitionId;
 use App\Domain\Store\StoreId;
@@ -30,6 +34,10 @@ final readonly class PartitionController
      *
      * @throws ValidationException when the rectangle is refused.
      * @throws NotFoundHttpException when no store has the id.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public function store(AreaRequest $request, int $store): RedirectResponse
     {
@@ -49,6 +57,10 @@ final readonly class PartitionController
      *
      * @throws ValidationException never in practice: removing a partition cannot break a layout.
      * @throws NotFoundHttpException when no store has the id.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public function destroy(int $store, int $partition): RedirectResponse
     {

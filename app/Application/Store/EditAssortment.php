@@ -7,8 +7,12 @@ namespace App\Application\Store;
 use App\Domain\Catalog\ProductCatalog;
 use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductNotFound;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Store\Assortment;
 use App\Domain\Store\AssortmentRepository;
+use App\Domain\Store\LayoutRefused;
+use App\Domain\Store\ProductInSeveralSectors;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\SectorNotInStore;
 use App\Domain\Store\SectorProduct;
@@ -35,6 +39,10 @@ final readonly class EditAssortment
      * The store, every product and the current assortment.
      *
      * @throws StoreNotFound when no store has the id.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+     * @throws ProductInSeveralSectors when a product is placed in more than one sector.
      */
     public function show(StoreId $storeId): AssortmentView
     {
@@ -53,6 +61,9 @@ final readonly class EditAssortment
      * @throws StoreNotFound when no store has the id.
      * @throws SectorNotInStore when a sector is not the store's.
      * @throws ProductNotFound when a product is not in the catalogue.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
      */
     public function save(StoreId $storeId, array $placements): void
     {

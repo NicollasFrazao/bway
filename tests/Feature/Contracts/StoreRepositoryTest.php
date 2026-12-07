@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 use App\Domain\Grid\GridArea;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
+use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\Sector;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\SectorKind;
@@ -23,6 +27,11 @@ uses(RefreshDatabase::class);
 
 /**
  * Store 1 of the contract: an entrance, a sales sector and a partition.
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+ * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
  */
 function downtownStore(): Store
 {
@@ -36,6 +45,11 @@ function downtownStore(): Store
 
 /**
  * Store 2 of the contract: an entrance, two sales sectors and two partitions.
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+ * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
  */
 function harbourStore(): Store
 {

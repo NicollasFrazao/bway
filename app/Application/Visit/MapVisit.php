@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Application\Visit;
 
 use App\Application\Routing\FindRouteBetweenSectors;
+use App\Domain\Grid\CoordinateOutsideGrid;
 use App\Domain\Grid\GridCoordinate;
 use App\Domain\Routing\RouteNotFound;
+use App\Domain\Shared\DomainError;
 use App\Domain\Shared\UserId;
 use App\Domain\Store\GridNotMapped;
 use App\Domain\Store\SectorNotInStore;
@@ -39,6 +41,8 @@ final readonly class MapVisit
      *                          does not have.
      * @throws GridNotMapped when the store's floor plan has not been mapped.
      * @throws RouteNotFound when a sector to visit cannot be reached on the walkways.
+     * @throws DomainError when the store, a sector or the store's grid cannot be found.
+     * @throws CoordinateOutsideGrid when a cell is beyond the right or the bottom edge of the grid.
      */
     public function handle(UserId $shopper, StoreId $storeId): VisitMap
     {

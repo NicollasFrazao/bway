@@ -11,6 +11,7 @@ use App\Domain\Account\EmailAddress;
 use App\Domain\Account\EmailAlreadyRegistered;
 use App\Domain\Account\NewAccount;
 use App\Domain\Account\Role;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 use App\Infrastructure\Persistence\Eloquent\User;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -33,6 +34,7 @@ final readonly class EloquentAccountRepository implements AccountRepository
      *
      * @throws EmailAlreadyRegistered when the unique index finds the address taken (a sign-up that
      *                                raced another one with the same address).
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function register(NewAccount $account): UserId
     {
@@ -53,6 +55,7 @@ final readonly class EloquentAccountRepository implements AccountRepository
      *
      * @throws AccountNotFound when there is none.
      * @throws UnexpectedValueException when its row holds a value no sign-up writes.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function get(UserId $id): Account
     {
@@ -63,6 +66,7 @@ final readonly class EloquentAccountRepository implements AccountRepository
      * Finds the account of that email address, if any.
      *
      * @throws UnexpectedValueException when its row holds a value no sign-up writes.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function findByEmail(EmailAddress $email): ?Account
     {

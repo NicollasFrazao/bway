@@ -8,6 +8,8 @@ use App\Application\ShoppingList\AddProductToList;
 use App\Application\ShoppingList\RemoveProductFromList;
 use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductNotFound;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ProductNotInList;
 use App\Http\Requests\ShoppingList\AddProductRequest;
@@ -35,6 +37,8 @@ final readonly class ShoppingListItemController
      *
      * @throws AuthenticationException when nobody is signed in.
      * @throws ValidationException when the product does not exist or is on the list already.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
      */
     public function store(AddProductRequest $request): RedirectResponse
     {
@@ -54,6 +58,8 @@ final readonly class ShoppingListItemController
      *
      * @throws AuthenticationException when nobody is signed in.
      * @throws NotFoundHttpException when the product is not on the list.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws DuplicateListItem when a product is on the list already.
      */
     public function destroy(Request $request, int $product): RedirectResponse
     {

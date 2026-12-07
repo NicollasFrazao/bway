@@ -14,12 +14,17 @@ use App\Domain\Account\EmailAlreadyRegistered;
 use App\Domain\Account\InvalidAccountData;
 use App\Domain\Account\InvalidCredentials;
 use App\Domain\Account\Role;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 use Tests\Support\Domain\InMemoryAccountRepository;
 use Tests\Support\Domain\PrefixHasher;
 
 /**
  * Registers Ana (password `correct horse`) and gives back her id.
+ *
+ * @throws EmailAlreadyRegistered when another account has the email address.
+ * @throws InvalidAccountData when the name, the email or the password is refused.
+ * @throws InvalidIdentifier when an id is zero or negative.
  */
 function registerAna(InMemoryAccountRepository $accounts): UserId
 {

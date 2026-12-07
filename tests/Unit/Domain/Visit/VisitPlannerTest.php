@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Domain\Catalog\ProductId;
+use App\Domain\Shared\DomainError;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\ShoppingList\ListItem;
 use App\Domain\Store\Assortment;
 use App\Domain\Store\SectorId;
@@ -38,6 +40,8 @@ function aisleLengths(): FixedRouteLengths
 
 /**
  * Plans the aisle shop's visit for the named products with the strategy.
+ *
+ * @throws DomainError when the store, a sector or the store's grid cannot be found.
  */
 function aislePlan(VisitOrderingStrategy $strategy, string ...$products): VisitPlan
 {
@@ -82,6 +86,8 @@ function fixedOrder(array $ids): VisitOrderingStrategy
          *
          * @param  list<SectorId>  $stops  The sectors to visit, ignored.
          * @return list<SectorId>
+         *
+         * @throws InvalidIdentifier when an id is zero or negative.
          */
         public function order(SectorId $start, array $stops, DistanceTable $distances): array
         {

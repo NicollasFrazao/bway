@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 use App\Domain\Grid\GridArea;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
 use App\Domain\Store\DuplicatePartition;
 use App\Domain\Store\DuplicateSector;
 use App\Domain\Store\LayoutOutsideGrid;
+use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\OverlappingLayout;
 use App\Domain\Store\Partition;
 use App\Domain\Store\PartitionId;
@@ -27,6 +30,10 @@ use Tests\Support\StoreLayout;
  *
  * @param  list<Sector>  $sectors  The entrance included, when the test wants one.
  * @param  list<Partition>  $partitions  None by default.
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+ * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
  */
 function store(array $sectors, array $partitions = []): Store
 {

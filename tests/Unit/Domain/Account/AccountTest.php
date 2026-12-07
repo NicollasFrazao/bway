@@ -10,11 +10,17 @@ use App\Domain\Account\HashedPassword;
 use App\Domain\Account\InvalidAccountData;
 use App\Domain\Account\PlainPassword;
 use App\Domain\Account\Role;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
 use App\Domain\Shared\UserId;
 
 /**
  * Ana's account with the role given.
+ *
+ * @throws InvalidAccountData when the name, the email or the password is refused.
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
  */
 function anaWithRole(Role $role): Account
 {

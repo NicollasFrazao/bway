@@ -6,6 +6,8 @@ namespace App\Http\Controllers;
 
 use App\Application\Visit\PlanVisit;
 use App\Domain\Routing\RouteNotFound;
+use App\Domain\Shared\DomainError;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Store\GridNotMapped;
 use App\Domain\Store\SectorNotInStore;
 use App\Domain\Store\StoreId;
@@ -31,6 +33,8 @@ final readonly class VisitController
      *
      * @throws AuthenticationException when nobody is signed in.
      * @throws NotFoundHttpException when no store has the id.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws DomainError when the store, a sector or the store's grid cannot be found.
      */
     public function show(Request $request, int $store): View
     {

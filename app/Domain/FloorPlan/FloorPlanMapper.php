@@ -5,9 +5,14 @@ declare(strict_types=1);
 namespace App\Domain\FloorPlan;
 
 use App\Domain\Grid\CellKind;
+use App\Domain\Grid\EmptyGrid;
+use App\Domain\Grid\EmptyGridArea;
 use App\Domain\Grid\Grid;
 use App\Domain\Grid\GridArea;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\NegativeCoordinate;
+use App\Domain\Grid\RaggedGrid;
 
 /**
  * Turns a floor-plan picture into the grid of the store it shows (domain service).
@@ -36,6 +41,10 @@ final readonly class FloorPlanMapper
      *
      * @throws UnreadableFloorPlan when the bytes are not an image the decoder reads.
      * @throws WallFrameNotFound when no pixel of the plan is a wall.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     public function mapFile(string $contents): Grid
     {
@@ -46,6 +55,10 @@ final readonly class FloorPlanMapper
      * Maps the plan to a grid of the size of its wall frame.
      *
      * @throws WallFrameNotFound when no pixel of the plan is a wall.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     public function map(FloorPlanImage $floorPlan): Grid
     {
@@ -58,6 +71,9 @@ final readonly class FloorPlanMapper
 
     /**
      * Measures the rectangle the outer wall encloses, from its top-left pixel.
+     *
+     * @throws EmptyGridArea when an area has no width or height.
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     private function frame(FloorPlanImage $image, GridCoordinate $corner): GridArea
     {
@@ -79,6 +95,9 @@ final readonly class FloorPlanMapper
     /**
      * The first wall pixel, reading rows from the top and each row from the left; null when there is
      * none.
+     *
+     * @throws NegativeCoordinate when a cell has a negative x or y.
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     private function firstWallPixel(FloorPlanImage $image): ?GridCoordinate
     {
@@ -95,6 +114,8 @@ final readonly class FloorPlanMapper
 
     /**
      * Tells whether the pixel lies on the plan and is drawn as a wall.
+     *
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     private function isWall(FloorPlanImage $image, int $x, int $y): bool
     {
@@ -107,6 +128,8 @@ final readonly class FloorPlanMapper
      * Classifies every pixel inside the frame, the frame included.
      *
      * @return list<list<CellKind>> Rows from the top of the frame, each from its left.
+     *
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     private function cellsWithin(FloorPlanImage $image, GridArea $frame): array
     {

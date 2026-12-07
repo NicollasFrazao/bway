@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Application\Store;
 
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\RaggedGrid;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
 use App\Domain\Store\LayoutRefused;
@@ -37,6 +40,9 @@ final readonly class EditSectors
      * @throws InvalidName when the name is blank or too long.
      * @throws InvalidGridArea when the area starts at a negative cell or has no width or height.
      * @throws LayoutRefused when it overlaps another part or reaches beyond the grid.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public function add(StoreId $storeId, string $name, AreaInput $area): SectorId
     {
@@ -55,6 +61,9 @@ final readonly class EditSectors
      * @throws InvalidName when the name is blank or too long.
      * @throws InvalidGridArea when the area starts at a negative cell or has no width or height.
      * @throws LayoutRefused when it overlaps another part or reaches beyond the grid.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public function update(StoreId $storeId, SectorId $sectorId, string $name, AreaInput $area): void
     {
@@ -74,6 +83,10 @@ final readonly class EditSectors
      * @throws StoreNotFound when no store has the id.
      * @throws SectorNotInStore when the sector is not the store's.
      * @throws LayoutRefused when the sector is the entrance.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public function remove(StoreId $storeId, SectorId $sectorId): void
     {
