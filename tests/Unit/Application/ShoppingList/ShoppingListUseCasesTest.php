@@ -12,6 +12,8 @@ use App\Domain\Catalog\Product;
 use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductName;
 use App\Domain\Catalog\ProductNotFound;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\UserId;
 use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ListItem;
@@ -21,6 +23,9 @@ use Tests\Support\Domain\InMemoryShoppingListRepository;
 
 /**
  * A catalogue of rice (1), beans (2) and bananas (3).
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
  */
 function pantry(): InMemoryProductCatalog
 {
@@ -35,6 +40,9 @@ function pantry(): InMemoryProductCatalog
  * The names of the items the use case shows to the owner.
  *
  * @return list<string>
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws DuplicateListItem when a product is on the list already.
  */
 function shownNames(InMemoryShoppingListRepository $lists, int $owner): array
 {

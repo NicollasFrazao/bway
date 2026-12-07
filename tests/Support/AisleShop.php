@@ -9,10 +9,16 @@ use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductName;
 use App\Domain\Grid\GridArea;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
 use App\Domain\Shared\UserId;
+use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ShoppingList;
 use App\Domain\Store\Assortment;
+use App\Domain\Store\LayoutRefused;
+use App\Domain\Store\ProductInSeveralSectors;
 use App\Domain\Store\Sector;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\SectorKind;
@@ -53,6 +59,11 @@ final class AisleShop
 
     /**
      * The store.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */
     public static function store(): Store
     {
@@ -74,6 +85,10 @@ final class AisleShop
 
     /**
      * What it sells: bread in the bakery, milk and cheese in the dairy, apples in the produce.
+     *
+     * @throws ProductInSeveralSectors when a product is placed in more than one sector.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
      */
     public static function assortment(): Assortment
     {
@@ -88,6 +103,10 @@ final class AisleShop
 
     /**
      * The list of user 1 with the named products, in that order.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws DuplicateListItem when a product is on the list already.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
      */
     public static function listOf(string ...$names): ShoppingList
     {
@@ -102,6 +121,9 @@ final class AisleShop
 
     /**
      * One of the products of the tests.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
      */
     public static function product(string $name): Product
     {
@@ -110,6 +132,10 @@ final class AisleShop
 
     /**
      * A one-cell sector on the middle column.
+     *
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
      */
     private static function sector(int $id, string $name, int $y, SectorKind $kind): Sector
     {

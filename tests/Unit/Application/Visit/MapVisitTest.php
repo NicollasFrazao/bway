@@ -12,21 +12,35 @@ use App\Application\Visit\VisitLeg;
 use App\Application\Visit\VisitMap;
 use App\Domain\FloorPlan\FloorPlanMapper;
 use App\Domain\FloorPlan\LegendColorClassifier;
+use App\Domain\FloorPlan\UnreadableFloorPlan;
+use App\Domain\FloorPlan\WallFrameNotFound;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\GridArea;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\RaggedGrid;
 use App\Domain\Routing\AStarPathfinder;
 use App\Domain\Routing\ManhattanDistance;
+use App\Domain\Routing\RouteNotFound;
+use App\Domain\Shared\DomainError;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
 use App\Domain\Shared\UserId;
+use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ShoppingList;
 use App\Domain\Store\Assortment;
 use App\Domain\Store\GridNotMapped;
+use App\Domain\Store\LayoutRefused;
+use App\Domain\Store\ProductInSeveralSectors;
 use App\Domain\Store\Sector;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\SectorKind;
+use App\Domain\Store\SectorNotInStore;
 use App\Domain\Store\SectorProduct;
 use App\Domain\Store\Store;
 use App\Domain\Store\StoreId;
+use App\Domain\Store\StoreNotFound;
 use App\Domain\Visit\NearestNeighbourOrdering;
 use App\Domain\Visit\TwoOptOrdering;
 use App\Domain\Visit\VisitPlanner;
@@ -41,6 +55,20 @@ use Tests\Support\TextFloorPlanDecoder;
 
 /**
  * The map of a store's visit for user 1 with the list given; the plan is not mapped when it is null.
+ *
+ * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
+ * @throws WallFrameNotFound when no pixel of the plan is a wall.
+ * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+ * @throws StoreNotFound when no store has the id.
+ * @throws RouteNotFound when no walkway joins two sectors.
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws GridNotMapped when the store's floor plan has not been mapped.
+ * @throws SectorNotInStore when a sector is not the store's.
+ * @throws DuplicateListItem when a product is on the list already.
+ * @throws EmptyGrid when there is no row, or the first row has no cell.
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+ * @throws RaggedGrid when a row is longer or shorter than the first.
+ * @throws DomainError when the store, a sector or the store's grid cannot be found.
  */
 function visitMapOf(Store $store, ?string $floorPlan, Assortment $assortment, ShoppingList $list): VisitMap
 {
@@ -68,6 +96,17 @@ function visitMapOf(Store $store, ?string $floorPlan, Assortment $assortment, Sh
 
 /**
  * The map of the aisle shop's visit for the named products.
+ *
+ * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
+ * @throws WallFrameNotFound when no pixel of the plan is a wall.
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+ * @throws RouteNotFound when no walkway joins two sectors.
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+ * @throws DomainError when the store, a sector or the store's grid cannot be found.
+ * @throws DuplicateListItem when a product is on the list already.
+ * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+ * @throws ProductInSeveralSectors when a product is placed in more than one sector.
  */
 function aisleMap(bool $mapped, string ...$products): VisitMap
 {

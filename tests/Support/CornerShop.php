@@ -6,7 +6,11 @@ namespace Tests\Support;
 
 use App\Domain\Grid\GridArea;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
+use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\Partition;
 use App\Domain\Store\PartitionId;
 use App\Domain\Store\Sector;
@@ -31,6 +35,11 @@ final class CornerShop
 {
     /**
      * The store.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
      */
     public static function store(): Store
     {
@@ -53,6 +62,10 @@ final class CornerShop
 
     /**
      * A one-cell sector on the middle column.
+     *
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
      */
     private static function sector(int $id, string $name, int $y, SectorKind $kind): Sector
     {

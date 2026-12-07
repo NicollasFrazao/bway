@@ -5,11 +5,21 @@ declare(strict_types=1);
 namespace Tests\Support;
 
 use App\Domain\FloorPlan\FloorPlanMapper;
+use App\Domain\FloorPlan\InvalidColor;
 use App\Domain\FloorPlan\LegendColorClassifier;
+use App\Domain\FloorPlan\UnreadableFloorPlan;
+use App\Domain\FloorPlan\WallFrameNotFound;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\Grid;
 use App\Domain\Grid\GridArea;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\NegativeCoordinate;
+use App\Domain\Grid\RaggedGrid;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
+use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\Partition;
 use App\Domain\Store\PartitionId;
 use App\Domain\Store\Sector;
@@ -69,6 +79,13 @@ final class V1StoreOne
 
     /**
      * The grid PHP maps from v1's floor plan, decoded with GD.
+     *
+     * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
+     * @throws WallFrameNotFound when no pixel of the plan is a wall.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     public static function mappedByPhp(): Grid
     {
@@ -100,6 +117,8 @@ final class V1StoreOne
      * The area of each sector v1's mapping found, keyed by sector id.
      *
      * @return array<int, GridArea>
+     *
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */
     public static function sectorAreas(): array
     {
@@ -110,6 +129,7 @@ final class V1StoreOne
      * The area of one sector.
      *
      * @throws LogicException when store 1 has no such sector.
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */
     public static function sectorArea(int $sectorId): GridArea
     {
@@ -120,6 +140,11 @@ final class V1StoreOne
      * Store 1 with v1's sectors and partitions.
      *
      * Sector 2 is made the entrance: v1's database held the flag, and no route depends on it.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */
     public static function store(): Store
     {
@@ -147,6 +172,8 @@ final class V1StoreOne
      * cell is the `parent` of the last entry ("186x46"). This undoes all three.
      *
      * @return list<GridCoordinate>
+     *
+     * @throws NegativeCoordinate when a cell has a negative x or y.
      */
     public static function route(int $from, int $to): array
     {
@@ -172,6 +199,8 @@ final class V1StoreOne
 
     /**
      * The cell of a `parent` reference, written "<x>x<y>".
+     *
+     * @throws NegativeCoordinate when a cell has a negative x or y.
      */
     private static function parentCell(string $parent): GridCoordinate
     {
@@ -204,6 +233,8 @@ final class V1StoreOne
      * An area as v1's mapping wrote it.
      *
      * @param  V1Area  $area  Top-left cell, width (`largura`) and height (`comprimento`).
+     *
+     * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */
     private static function area(array $area): GridArea
     {

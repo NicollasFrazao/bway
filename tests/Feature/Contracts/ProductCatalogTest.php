@@ -7,6 +7,8 @@ use App\Domain\Catalog\ProductCatalog;
 use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductName;
 use App\Domain\Catalog\ProductNotFound;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Infrastructure\Persistence\Eloquent\ProductRecord;
 use App\Infrastructure\Persistence\EloquentProductCatalog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -18,6 +20,9 @@ uses(RefreshDatabase::class);
  * The four products every catalogue of the contract holds.
  *
  * @return list<Product>
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
  */
 function catalogueOfFour(): array
 {

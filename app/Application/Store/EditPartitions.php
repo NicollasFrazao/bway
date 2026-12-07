@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace App\Application\Store;
 
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\RaggedGrid;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\Partition;
 use App\Domain\Store\PartitionId;
@@ -31,6 +35,10 @@ final readonly class EditPartitions
      * @throws StoreNotFound when no store has the id.
      * @throws InvalidGridArea when the area starts at a negative cell or has no width or height.
      * @throws LayoutRefused when it overlaps another part or reaches beyond the grid.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public function add(StoreId $storeId, AreaInput $area): PartitionId
     {
@@ -46,6 +54,10 @@ final readonly class EditPartitions
      *
      * @throws StoreNotFound when no store has the id.
      * @throws LayoutRefused never in practice: removing a partition cannot break a valid layout.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public function remove(StoreId $storeId, PartitionId $partitionId): void
     {

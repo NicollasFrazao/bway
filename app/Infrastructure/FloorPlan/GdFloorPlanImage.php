@@ -6,6 +6,7 @@ namespace App\Infrastructure\FloorPlan;
 
 use App\Domain\FloorPlan\Color;
 use App\Domain\FloorPlan\FloorPlanImage;
+use App\Domain\FloorPlan\InvalidColor;
 use GdImage;
 
 /**
@@ -51,6 +52,8 @@ final readonly class GdFloorPlanImage implements FloorPlanImage
 
     /**
      * The color of one pixel; the alpha channel is ignored, as v1 did.
+     *
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     public function colorAt(int $x, int $y): Color
     {

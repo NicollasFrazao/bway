@@ -6,7 +6,10 @@ namespace App\Infrastructure\Persistence;
 
 use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductName;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\UserId;
+use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ListItem;
 use App\Domain\ShoppingList\ShoppingList;
 use App\Domain\ShoppingList\ShoppingListRepository;
@@ -27,6 +30,8 @@ final readonly class EloquentShoppingListRepository implements ShoppingListRepos
 
     /**
      * Loads the owner's list with its items in order, or an empty list when none was saved.
+     *
+     * @throws DuplicateListItem when a product is on the list already.
      */
     public function forOwner(UserId $owner): ShoppingList
     {
@@ -62,6 +67,9 @@ final readonly class EloquentShoppingListRepository implements ShoppingListRepos
 
     /**
      * The domain item a row stands for.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
      */
     private function item(ShoppingListItemRecord $record): ListItem
     {

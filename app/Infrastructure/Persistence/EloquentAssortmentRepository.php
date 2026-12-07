@@ -7,6 +7,7 @@ namespace App\Infrastructure\Persistence;
 use App\Domain\Catalog\ProductId;
 use App\Domain\Store\Assortment;
 use App\Domain\Store\AssortmentRepository;
+use App\Domain\Store\ProductInSeveralSectors;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\SectorProduct;
 use App\Domain\Store\StoreId;
@@ -25,6 +26,8 @@ final readonly class EloquentAssortmentRepository implements AssortmentRepositor
 
     /**
      * Loads what the store sells and where; no row for the store is an empty assortment.
+     *
+     * @throws ProductInSeveralSectors when a product is placed in more than one sector.
      */
     public function forStore(StoreId $storeId): Assortment
     {

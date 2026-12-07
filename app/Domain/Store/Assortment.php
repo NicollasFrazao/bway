@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Store;
 
 use App\Domain\Catalog\ProductId;
+use App\Domain\Shared\InvalidIdentifier;
 use LogicException;
 
 /**
@@ -78,6 +79,8 @@ final readonly class Assortment
      * Every product the store sells with its sector, by product id.
      *
      * @return list<SectorProduct>
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function sectorProducts(): array
     {

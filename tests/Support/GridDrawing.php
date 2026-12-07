@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace Tests\Support;
 
 use App\Domain\Grid\CellKind;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\Grid;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\NegativeCoordinate;
+use App\Domain\Grid\RaggedGrid;
 use LogicException;
 
 /**
@@ -35,6 +38,8 @@ final class GridDrawing
      * @param  list<string>  $picture  Rows of the legend, all of the same length.
      *
      * @throws LogicException when a character is not in the legend.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public static function grid(array $picture): Grid
     {
@@ -54,6 +59,7 @@ final class GridDrawing
      * @param  list<string>  $picture  Rows of the legend.
      *
      * @throws LogicException when the picture has no such marker.
+     * @throws NegativeCoordinate when a cell has a negative x or y.
      */
     public static function find(array $picture, string $marker): GridCoordinate
     {

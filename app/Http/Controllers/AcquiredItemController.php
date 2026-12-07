@@ -6,6 +6,8 @@ namespace App\Http\Controllers;
 
 use App\Application\ShoppingList\AcquireItem;
 use App\Domain\Catalog\ProductId;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ProductNotInList;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\RedirectResponse;
@@ -28,6 +30,8 @@ final readonly class AcquiredItemController
      * request, from a resent form or a double tap, ends on the visit too instead of failing.
      *
      * @throws AuthenticationException when nobody is signed in.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws DuplicateListItem when a product is on the list already.
      */
     public function update(Request $request, int $store, int $product): RedirectResponse
     {

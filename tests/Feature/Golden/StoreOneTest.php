@@ -4,11 +4,20 @@ declare(strict_types=1);
 
 use App\Application\FloorPlan\MapFloorPlan;
 use App\Application\Routing\FindRouteBetweenSectors;
+use App\Domain\FloorPlan\InvalidColor;
+use App\Domain\FloorPlan\UnreadableFloorPlan;
+use App\Domain\FloorPlan\WallFrameNotFound;
 use App\Domain\Grid\CellKind;
+use App\Domain\Grid\CoordinateOutsideGrid;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\RaggedGrid;
 use App\Domain\Routing\AStarPathfinder;
+use App\Domain\Routing\BrokenRoute;
 use App\Domain\Routing\ManhattanDistance;
 use App\Domain\Routing\Route;
+use App\Domain\Routing\RouteNotFound;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\StoreId;
 use Database\Seeders\StoreWriter;
@@ -43,6 +52,16 @@ const V1_SLIP = 477;
 
 /**
  * The route PHP finds on the grid it mapped, between the centres of two sectors of store 1.
+ *
+ * @throws CoordinateOutsideGrid when a cell is beyond the right or the bottom edge of the grid.
+ * @throws RouteNotFound when no walkway joins two sectors.
+ * @throws BrokenRoute when there is no cell, or two consecutive cells are not one step apart.
+ * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
+ * @throws WallFrameNotFound when no pixel of the plan is a wall.
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+ * @throws EmptyGrid when there is no row, or the first row has no cell.
+ * @throws RaggedGrid when a row is longer or shorter than the first.
+ * @throws InvalidColor when a channel is outside 0 to 255.
  */
 function phpRoute(int $from, int $to): Route
 {

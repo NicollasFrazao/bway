@@ -11,6 +11,7 @@ use App\Domain\Account\EmailAddress;
 use App\Domain\Account\EmailAlreadyRegistered;
 use App\Domain\Account\NewAccount;
 use App\Domain\Account\Role;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 
 /**
@@ -29,6 +30,7 @@ final class InMemoryAccountRepository implements AccountRepository
      * Stores the account as a shopper's under the next id.
      *
      * @throws EmailAlreadyRegistered when another account has the email address.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function register(NewAccount $account): UserId
     {

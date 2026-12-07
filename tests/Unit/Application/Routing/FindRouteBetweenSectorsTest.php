@@ -6,16 +6,26 @@ use App\Application\FloorPlan\MapFloorPlan;
 use App\Application\FloorPlan\StoreGridWriter;
 use App\Application\Routing\FindRouteBetweenSectors;
 use App\Domain\FloorPlan\FloorPlanMapper;
+use App\Domain\FloorPlan\InvalidColor;
 use App\Domain\FloorPlan\LegendColorClassifier;
+use App\Domain\FloorPlan\UnreadableFloorPlan;
+use App\Domain\FloorPlan\WallFrameNotFound;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\GridCoordinate;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\RaggedGrid;
 use App\Domain\Routing\AStarPathfinder;
 use App\Domain\Routing\ManhattanDistance;
 use App\Domain\Routing\Route;
 use App\Domain\Routing\RouteNotFound;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Store\GridNotMapped;
+use App\Domain\Store\LayoutRefused;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\SectorNotInStore;
 use App\Domain\Store\StoreId;
+use App\Domain\Store\StoreNotFound;
 use Tests\Support\CornerShop;
 use Tests\Support\Domain\ImmediateTransaction;
 use Tests\Support\Domain\InMemoryRouteCache;
@@ -28,6 +38,17 @@ use Tests\Support\TextFloorPlanDecoder;
  * unless the test says otherwise.
  *
  * @return array{FindRouteBetweenSectors, InMemoryRouteCache}
+ *
+ * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
+ * @throws WallFrameNotFound when no pixel of the plan is a wall.
+ * @throws LayoutRefused when the layout breaks a rule of the Store aggregate.
+ * @throws StoreNotFound when no store has the id.
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+ * @throws InvalidName when a name is blank, too long or not valid UTF-8.
+ * @throws EmptyGrid when there is no row, or the first row has no cell.
+ * @throws RaggedGrid when a row is longer or shorter than the first.
+ * @throws InvalidColor when a channel is outside 0 to 255.
  */
 function cornerShopRouting(bool $mapped = true): array
 {

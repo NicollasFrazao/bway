@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Domain\Catalog\ProductId;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\Name;
 use App\Domain\Store\Assortment;
 use App\Domain\Store\AssortmentRepository;
@@ -24,6 +25,8 @@ uses(RefreshDatabase::class);
  * What store 1 of the contract sells: product 7 in sector 2, product 8 in sector 3.
  *
  * @return list<SectorProduct>
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
  */
 function storeOneSells(): array
 {

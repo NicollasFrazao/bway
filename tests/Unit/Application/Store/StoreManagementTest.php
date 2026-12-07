@@ -18,6 +18,7 @@ use App\Domain\Store\Sector;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\SectorNotInStore;
 use App\Domain\Store\StoreId;
+use App\Domain\Store\StoreNotFound;
 use App\Domain\Store\StoreWithoutEntrance;
 use Tests\Support\Domain\InMemoryAssortmentRepository;
 use Tests\Support\Domain\InMemoryProductCatalog;
@@ -27,6 +28,8 @@ use Tests\Support\StoreKit;
  * The names of the store's sectors.
  *
  * @return list<string>
+ *
+ * @throws StoreNotFound when no store has the id.
  */
 function sectorsOf(StoreKit $kit, StoreId $id): array
 {

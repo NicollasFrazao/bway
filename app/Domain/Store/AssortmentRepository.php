@@ -11,6 +11,8 @@ interface AssortmentRepository
 {
     /**
      * Loads what a store sells and where; a store with nothing recorded gets an empty assortment.
+     *
+     * @throws ProductInSeveralSectors when a product is placed in more than one sector.
      */
     public function forStore(StoreId $storeId): Assortment;
 

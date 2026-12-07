@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Account;
 
 use App\Application\Account\SignIn;
 use App\Domain\Account\InvalidCredentials;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Http\Requests\Account\SignInRequest;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -46,6 +47,7 @@ final readonly class SessionController
      * Signs in, renews the session id and opens the page the guest was sent away from.
      *
      * @throws ValidationException when the attempts are used up or the email or password is wrong.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function store(SignInRequest $request): RedirectResponse
     {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Account;
 
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 
 /**
@@ -15,6 +16,7 @@ interface AccountRepository
      * Stores a new shopper's account and gives it its id.
      *
      * @throws EmailAlreadyRegistered when another account has the email address.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function register(NewAccount $account): UserId;
 
@@ -22,6 +24,7 @@ interface AccountRepository
      * Loads one account.
      *
      * @throws AccountNotFound when no account has that id.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function get(UserId $id): Account;
 
@@ -29,6 +32,8 @@ interface AccountRepository
      * Finds the account of an email address.
      *
      * @return Account|null Null when no account has the address.
+     *
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function findByEmail(EmailAddress $email): ?Account;
 

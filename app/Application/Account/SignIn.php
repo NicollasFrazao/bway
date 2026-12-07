@@ -10,6 +10,7 @@ use App\Domain\Account\EmailAddress;
 use App\Domain\Account\InvalidAccountData;
 use App\Domain\Account\InvalidCredentials;
 use App\Domain\Account\PasswordHasher;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 use SensitiveParameter;
 
@@ -33,6 +34,7 @@ final readonly class SignIn
      * The account the email and the password open.
      *
      * @throws InvalidCredentials when no account has the email or the password is not its password.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function handle(string $email, #[SensitiveParameter] string $password): UserId
     {

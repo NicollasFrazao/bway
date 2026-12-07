@@ -6,6 +6,7 @@ namespace Tests\Support;
 
 use App\Domain\FloorPlan\Color;
 use App\Domain\FloorPlan\FloorPlanImage;
+use App\Domain\FloorPlan\InvalidColor;
 use LogicException;
 
 /**
@@ -52,6 +53,7 @@ final readonly class DrawnFloorPlan implements FloorPlanImage
      * The color drawn at (x, y).
      *
      * @throws LogicException when the character there is not in the palette.
+     * @throws InvalidColor when a channel is outside 0 to 255.
      */
     public function colorAt(int $x, int $y): Color
     {

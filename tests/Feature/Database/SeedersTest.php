@@ -9,13 +9,19 @@ use App\Domain\Catalog\Product;
 use App\Domain\Catalog\ProductCatalog;
 use App\Domain\Catalog\ProductId;
 use App\Domain\Grid\GridArea;
+use App\Domain\Routing\RouteNotFound;
+use App\Domain\Shared\DomainError;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 use App\Domain\ShoppingList\ListItem;
 use App\Domain\ShoppingList\ShoppingListRepository;
+use App\Domain\Store\GridNotMapped;
 use App\Domain\Store\Partition;
 use App\Domain\Store\Sector;
+use App\Domain\Store\SectorNotInStore;
 use App\Domain\Store\StoreGridRepository;
 use App\Domain\Store\StoreId;
+use App\Domain\Store\StoreNotFound;
 use App\Domain\Store\StoreRepository;
 use App\Domain\Visit\VisitPlan;
 use App\Domain\Visit\VisitStop;
@@ -41,6 +47,13 @@ uses(RefreshDatabase::class);
 
 /**
  * The plan of the demo user's visit of store 1, through the use case.
+ *
+ * @throws RouteNotFound when no walkway joins two sectors.
+ * @throws InvalidIdentifier when an id is zero or negative.
+ * @throws GridNotMapped when the store's floor plan has not been mapped.
+ * @throws SectorNotInStore when a sector is not the store's.
+ * @throws StoreNotFound when no store has the id.
+ * @throws DomainError when the store, a sector or the store's grid cannot be found.
  */
 function demoVisit(): VisitPlan
 {

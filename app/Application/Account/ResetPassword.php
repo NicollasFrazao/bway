@@ -9,6 +9,7 @@ use App\Domain\Account\AccountRepository;
 use App\Domain\Account\InvalidAccountData;
 use App\Domain\Account\PasswordHasher;
 use App\Domain\Account\PlainPassword;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 use SensitiveParameter;
 
@@ -30,6 +31,7 @@ final readonly class ResetPassword
      *
      * @throws InvalidAccountData when the new password is refused.
      * @throws AccountNotFound when no account has the id.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function handle(UserId $id, #[SensitiveParameter] string $password): void
     {

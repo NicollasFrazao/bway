@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Store\SectorId;
 use App\Domain\Store\StoreId;
 use App\Domain\Visit\DistanceTable;
@@ -11,6 +12,8 @@ use Tests\Support\Domain\FixedRouteLengths;
  * Sector ids, as the strategies take them.
  *
  * @return list<SectorId>
+ *
+ * @throws InvalidIdentifier when an id is zero or negative.
  */
 function sectorIds(int ...$ids): array
 {

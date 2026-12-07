@@ -97,6 +97,8 @@ final readonly class Grid
 
     /**
      * Tells whether a route may step onto the cell; a cell off the grid is not walkable.
+     *
+     * @throws CoordinateOutsideGrid when a cell is beyond the right or the bottom edge of the grid.
      */
     public function isWalkable(GridCoordinate $cell): bool
     {
@@ -109,6 +111,8 @@ final readonly class Grid
      * decides between routes of equal length).
      *
      * @return list<GridCoordinate> Two to four cells; fewer on an edge or a one-cell-wide grid.
+     *
+     * @throws NegativeCoordinate when a cell has a negative x or y.
      */
     public function neighboursOf(GridCoordinate $cell): array
     {

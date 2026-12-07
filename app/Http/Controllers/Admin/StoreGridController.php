@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Application\Store\ShowStoreGrid;
+use App\Domain\Grid\EmptyGrid;
+use App\Domain\Grid\RaggedGrid;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Store\GridNotMapped;
 use App\Domain\Store\StoreId;
 use Illuminate\Http\Response;
@@ -24,6 +27,9 @@ final readonly class StoreGridController
      * The mapped grid as a PNG image, one pixel per cell.
      *
      * @throws NotFoundHttpException when the store has no grid.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public function show(int $store): Response
     {

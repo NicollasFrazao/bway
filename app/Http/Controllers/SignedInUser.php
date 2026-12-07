@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
@@ -18,6 +19,7 @@ final class SignedInUser
      * The signed-in user's id.
      *
      * @throws AuthenticationException when nobody is signed in (a route outside `auth`).
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public static function id(Request $request): UserId
     {

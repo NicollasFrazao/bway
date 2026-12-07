@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Infrastructure\Persistence;
 
 use App\Domain\Grid\CellKind;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\Grid;
+use App\Domain\Grid\RaggedGrid;
 use App\Domain\Store\GridNotMapped;
 use App\Domain\Store\StoreGridRepository;
 use App\Domain\Store\StoreId;
@@ -39,6 +41,8 @@ final readonly class EloquentStoreGridRepository implements StoreGridRepository
      *
      * @throws GridNotMapped when the store has no grid row.
      * @throws UnexpectedValueException when the row is not a grid this class wrote.
+     * @throws EmptyGrid when there is no row, or the first row has no cell.
+     * @throws RaggedGrid when a row is longer or shorter than the first.
      */
     public function forStore(StoreId $storeId): Grid
     {

@@ -14,6 +14,7 @@ use App\Domain\Account\InvalidAccountData;
 use App\Domain\Account\NewAccount;
 use App\Domain\Account\PasswordHasher;
 use App\Domain\Account\PlainPassword;
+use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 
 /**
@@ -34,6 +35,7 @@ final readonly class RegisterAccount
      *
      * @throws InvalidAccountData when the name, the email or the password is refused.
      * @throws EmailAlreadyRegistered when another account has the email address.
+     * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function handle(RegistrationInput $input): UserId
     {

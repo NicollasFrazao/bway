@@ -6,6 +6,7 @@ namespace Tests\Support\Domain;
 
 use App\Domain\Store\Assortment;
 use App\Domain\Store\AssortmentRepository;
+use App\Domain\Store\ProductInSeveralSectors;
 use App\Domain\Store\StoreId;
 
 /**
@@ -36,6 +37,8 @@ final class InMemoryAssortmentRepository implements AssortmentRepository
 
     /**
      * The store's assortment, or an empty one.
+     *
+     * @throws ProductInSeveralSectors when a product is placed in more than one sector.
      */
     public function forStore(StoreId $storeId): Assortment
     {

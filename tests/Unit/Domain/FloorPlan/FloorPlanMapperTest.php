@@ -3,9 +3,13 @@
 declare(strict_types=1);
 
 use App\Domain\FloorPlan\FloorPlanMapper;
+use App\Domain\FloorPlan\InvalidColor;
 use App\Domain\FloorPlan\LegendColorClassifier;
 use App\Domain\FloorPlan\WallFrameNotFound;
+use App\Domain\Grid\EmptyGrid;
 use App\Domain\Grid\Grid;
+use App\Domain\Grid\InvalidGridArea;
+use App\Domain\Grid\RaggedGrid;
 use Tests\Support\DrawnFloorPlan;
 use Tests\Support\GridDrawing;
 use Tests\Support\TextFloorPlanDecoder;
@@ -22,6 +26,12 @@ function textMapper(): FloorPlanMapper
  * Maps a drawn floor plan with v1's legend.
  *
  * @param  list<string>  $picture  Rows of DrawnFloorPlan's legend.
+ *
+ * @throws WallFrameNotFound when no pixel of the plan is a wall.
+ * @throws EmptyGrid when there is no row, or the first row has no cell.
+ * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
+ * @throws RaggedGrid when a row is longer or shorter than the first.
+ * @throws InvalidColor when a channel is outside 0 to 255.
  */
 function mapPlan(array $picture): Grid
 {

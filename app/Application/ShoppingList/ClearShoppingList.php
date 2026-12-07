@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\ShoppingList;
 
 use App\Domain\Shared\UserId;
+use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ShoppingListRepository;
 
 /**
@@ -19,6 +20,8 @@ final readonly class ClearShoppingList
 
     /**
      * Removes every item and stores the empty list.
+     *
+     * @throws DuplicateListItem when a product is on the list already.
      */
     public function handle(UserId $owner): void
     {

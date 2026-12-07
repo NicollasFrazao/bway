@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\ShoppingList;
 
 use App\Domain\Shared\UserId;
+use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ListItem;
 use App\Domain\ShoppingList\ShoppingListRepository;
 
@@ -22,6 +23,8 @@ final readonly class ShowShoppingList
      * The owner's items, ordered by product name, ignoring case.
      *
      * @return list<ListItem>
+     *
+     * @throws DuplicateListItem when a product is on the list already.
      */
     public function handle(UserId $owner): array
     {

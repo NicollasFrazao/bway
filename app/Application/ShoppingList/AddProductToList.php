@@ -7,6 +7,8 @@ namespace App\Application\ShoppingList;
 use App\Domain\Catalog\ProductCatalog;
 use App\Domain\Catalog\ProductId;
 use App\Domain\Catalog\ProductNotFound;
+use App\Domain\Shared\InvalidIdentifier;
+use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\UserId;
 use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ShoppingListRepository;
@@ -29,6 +31,8 @@ final readonly class AddProductToList
      *
      * @throws ProductNotFound when the catalogue has no product with that id.
      * @throws DuplicateListItem when the product is on the list already.
+     * @throws InvalidIdentifier when an id is zero or negative.
+     * @throws InvalidName when a name is blank, too long or not valid UTF-8.
      */
     public function handle(UserId $owner, ProductId $productId): void
     {
