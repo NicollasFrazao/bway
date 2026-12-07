@@ -16,7 +16,7 @@ scaffoldVersion: "2.0.0"
 | --- | --- | --- |
 | `lint` | `lint:pint` + `lint:phpcs` | |
 | `lint:pint` | `pint --test` | `pint.json` (Laravel preset + `declare_strict_types`, `strict_comparison`, `strict_param`, `void_return`) |
-| `lint:phpcs` | `phpcs` | `phpcs.xml.dist` (PEAR/Generic/Squiz comment sniffs, Slevomat) |
+| `lint:phpcs` | `phpcs` | `phpcs.xml.dist` (PEAR/Generic/Squiz comment sniffs, Slevomat, the local `Bway` sniffs) |
 | `analyse` | the four below | |
 | `analyse:phpstan` | `phpstan analyse` | `phpstan.neon.dist` (Larastan `max`, strict rules, cognitive complexity 15, dead code) |
 | `analyse:phpmd` | `phpmd analyze --ruleset=phpmd.xml app database routes` | `phpmd.xml` (unused code, code size, selected design and clean-code rules) |
@@ -33,6 +33,18 @@ scaffoldVersion: "2.0.0"
 PHPStan's extensions (Larastan, strict rules, cognitive complexity, dead code detector) are
 registered by `phpstan/extension-installer`; Slevomat's sniffs by the PHP_CodeSniffer installer
 plugin. Caches go to `storage/framework/cache/` (git-ignored).
+
+The doc-comment checks of PHP_CodeSniffer beyond the PEAR and Generic sniffs:
+
+- `Bway.Commenting.SummarySentence` (local, `phpcs/Bway/`): the summary of a doc comment, the text
+  before the first tag up to the first blank line, ends with a full stop. A comment made only of
+  tags (`/** @var list<int> */`) is skipped.
+- `Bway.Commenting.TodoWithIssue` (local): a `TODO` or `FIXME` is written `TODO(#12): ...`.
+- `SlevomatCodingStandard.Commenting.ForbiddenAnnotations`: no `@author`, `@category`,
+  `@copyright`, `@license`, `@package`, `@subpackage` or `@version`.
+
+The local sniffs are tested by `tests/Unit/CodingStandardTest.php` against the fixtures in
+`phpcs/tests/fixtures/`, which the repository run excludes.
 
 ## npm scripts (run on the host)
 

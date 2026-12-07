@@ -32,8 +32,11 @@ scaffoldVersion: "2.0.0"
    `[y][x]`. A golden test against the v1 routes is the only proof (B2).
 5. **Route length 0 for a missing route.** v1's bug; a missing route must be an explicit case.
 6. **Silent drops.** Products not sold in the chosen store must be reported, not filtered away (B3).
-7. **Doc comments that repeat the signature.** The summary says what the method does for the caller;
-   `@param`/`@return` only add what the type does not say.
+7. **Doc comments that repeat the signature.** The summary says what the code does for the caller,
+   starting with a verb in the third person, and does not restate the name; parameter and return
+   tags only add what the type does not say. The lint catches a summary made only of the name's
+   words, not one that paraphrases it. In a published package, an export without `@example` or a
+   `@deprecated` without its replacement.
 8. **An edited migration.** Once merged, a migration is never edited; a change is a new file.
 
 ## Tests to ask for
