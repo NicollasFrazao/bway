@@ -8,12 +8,12 @@ use App\Domain\Shared\DomainError;
 use App\Domain\Shared\UserId;
 
 /**
- * No account has the id asked for.
+ * The error of an account id no account has.
  */
 final class AccountNotFound extends DomainError
 {
     /**
-     * The error for the id.
+     * Creates the error for the id.
      */
     public static function withId(UserId $id): self
     {

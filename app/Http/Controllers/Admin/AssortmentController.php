@@ -30,7 +30,7 @@ final readonly class AssortmentController
     public function __construct(private EditAssortment $assortment) {}
 
     /**
-     * The form: every product with a choice of the store's sectors.
+     * Shows the assortment form: every product with a choice of the store's sectors.
      *
      * @throws NotFoundHttpException when no store has the id.
      * @throws InvalidIdentifier when an id is zero or negative.

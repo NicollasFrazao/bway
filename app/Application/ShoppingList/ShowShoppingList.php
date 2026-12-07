@@ -20,7 +20,7 @@ final readonly class ShowShoppingList
     public function __construct(private ShoppingListRepository $lists) {}
 
     /**
-     * The owner's items, ordered by product name, ignoring case.
+     * Returns the owner's items, ordered by product name, ignoring case.
      *
      * @return list<ListItem>
      *

@@ -10,8 +10,10 @@ use App\Domain\Shared\InvalidName;
 use App\Domain\Shared\Name;
 
 /**
- * Where stores and their layouts are kept (port; implemented in Infrastructure). Store management
- * (B7) creates stores and saves their layouts through it; the aggregate checks every layout first.
+ * Where stores and their layouts are kept (port; implemented in Infrastructure).
+ *
+ * Store management (B7) creates stores and saves their layouts through it; the aggregate checks
+ * every layout first.
  */
 interface StoreRepository
 {
@@ -51,14 +53,14 @@ interface StoreRepository
     public function save(Store $store): void;
 
     /**
-     * An id no sector has yet, for a sector about to be added.
+     * Returns an id no sector has yet, for a sector about to be added.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      */
     public function nextSectorId(): SectorId;
 
     /**
-     * An id no partition has yet, for a partition about to be added.
+     * Returns an id no partition has yet, for a partition about to be added.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      */

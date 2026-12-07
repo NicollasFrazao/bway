@@ -13,7 +13,7 @@ use App\Domain\Grid\GridCoordinate;
 final readonly class ManhattanDistance implements Heuristic
 {
     /**
-     * The columns plus the rows between the two cells.
+     * Adds the columns and the rows between the two cells.
      */
     public function estimate(GridCoordinate $from, GridCoordinate $to): int
     {

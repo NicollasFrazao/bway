@@ -7,8 +7,8 @@ namespace App\Domain\FloorPlan;
 use App\Domain\Grid\CellKind;
 
 /**
- * Reads the legend v1's floor plans were drawn with: red walls, blue sector outlines, green
- * partitions, orange walkways, anything else free floor.
+ * The classifier of the legend v1's floor plans were drawn with: red walls, blue sector outlines,
+ * green partitions, orange walkways, anything else free floor.
  *
  * The thresholds are v1's, so a plan exported with slightly off colors (JPEG noise) maps the same.
  */
@@ -35,7 +35,7 @@ final readonly class LegendColorClassifier implements ColorClassifier
     private const int ORANGE_GREEN_TO = 110;
 
     /**
-     * The kind of cell drawn in this color.
+     * Tells the kind of cell drawn in this color.
      */
     public function classify(Color $color): CellKind
     {

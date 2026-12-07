@@ -18,7 +18,8 @@ final readonly class SearchProducts
     public function __construct(private ProductCatalog $catalog) {}
 
     /**
-     * The matching products by name; nothing for a blank term, rather than the whole catalogue.
+     * Returns the products whose name matches the term; nothing for a blank term, rather than the
+     * whole catalogue.
      *
      * @return list<Product>
      */

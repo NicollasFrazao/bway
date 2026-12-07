@@ -53,7 +53,7 @@ final class V1StoreOne
     public const array SECTOR_IDS = [2, 3, 5, 6, 10, 11];
 
     /**
-     * Where the fixtures are.
+     * The directory of v1's store 1 fixtures.
      */
     private const string FIXTURES = __DIR__.'/../Fixtures/v1/store-1';
 
@@ -70,7 +70,7 @@ final class V1StoreOne
     private static ?array $mapping = null;
 
     /**
-     * The bytes of the floor plan v1 mapped.
+     * Reads the bytes of the floor plan v1 mapped.
      */
     public static function floorPlan(): string
     {
@@ -78,7 +78,7 @@ final class V1StoreOne
     }
 
     /**
-     * The grid PHP maps from v1's floor plan, decoded with GD.
+     * Maps v1's floor plan to a grid with PHP, decoded with GD.
      *
      * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
      * @throws WallFrameNotFound when no pixel of the plan is a wall.
@@ -94,7 +94,8 @@ final class V1StoreOne
     }
 
     /**
-     * The grid v1 mapped, as the codes it wrote (0 floor, 1 wall, 2 sector, 3 partition, 4 walkway).
+     * Returns the grid v1 mapped, as the codes it wrote (0 floor, 1 wall, 2 sector, 3 partition, 4
+     * walkway).
      *
      * @return list<list<int>>
      */
@@ -104,7 +105,7 @@ final class V1StoreOne
     }
 
     /**
-     * The code v1's grid holds for a cell.
+     * Returns the code v1's grid holds for a cell.
      *
      * @throws LogicException when the cell is not on the grid.
      */
@@ -114,7 +115,7 @@ final class V1StoreOne
     }
 
     /**
-     * The area of each sector v1's mapping found, keyed by sector id.
+     * Returns the area of each sector v1's mapping found, keyed by sector id.
      *
      * @return array<int, GridArea>
      *
@@ -126,7 +127,7 @@ final class V1StoreOne
     }
 
     /**
-     * The area of one sector.
+     * Returns the area of one sector.
      *
      * @throws LogicException when store 1 has no such sector.
      * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
@@ -137,7 +138,7 @@ final class V1StoreOne
     }
 
     /**
-     * Store 1 with v1's sectors and partitions.
+     * Builds store 1 with v1's sectors and partitions.
      *
      * Sector 2 is made the entrance: v1's database held the flag, and no route depends on it.
      *
@@ -165,8 +166,8 @@ final class V1StoreOne
     }
 
     /**
-     * The route v1 stored for the pair, as cells from the start to the target; empty when v1 stored
-     * none (the same sector).
+     * Returns the route v1 stored for the pair, as cells from the start to the target; empty when
+     * v1 stored none (the same sector).
      *
      * The file lists the route target first, with the target twice and without the start, whose
      * cell is the `parent` of the last entry ("186x46"). This undoes all three.
@@ -198,7 +199,7 @@ final class V1StoreOne
     }
 
     /**
-     * The cell of a `parent` reference, written "<x>x<y>".
+     * Reads the cell of a `parent` reference, written "<x>x<y>".
      *
      * @throws NegativeCoordinate when a cell has a negative x or y.
      */
@@ -210,7 +211,7 @@ final class V1StoreOne
     }
 
     /**
-     * The decoded mapping file.
+     * Decodes the mapping file.
      *
      * @return V1Mapping
      */
@@ -230,7 +231,7 @@ final class V1StoreOne
     }
 
     /**
-     * An area as v1's mapping wrote it.
+     * Reads an area as v1's mapping wrote it.
      *
      * @param  V1Area  $area  Top-left cell, width (`largura`) and height (`comprimento`).
      *
@@ -242,7 +243,7 @@ final class V1StoreOne
     }
 
     /**
-     * A decoded fixture file.
+     * Decodes a fixture file.
      */
     private static function json(string $file): mixed
     {

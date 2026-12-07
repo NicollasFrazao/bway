@@ -18,7 +18,7 @@ use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 
 /**
- * Signs a person up as a shopper, with the password hashed (use case).
+ * The use case that signs a person up as a shopper, with the password hashed.
  */
 final readonly class RegisterAccount
 {

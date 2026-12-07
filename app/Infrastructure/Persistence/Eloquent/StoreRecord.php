@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 final class StoreRecord extends Model
 {
     /**
-     * The sectors of the store, entrance included, in the order of their ids.
+     * Relates the sectors of the store, entrance included, in the order of their ids.
      *
      * @return HasMany<SectorRecord, $this>
      */
@@ -28,7 +28,7 @@ final class StoreRecord extends Model
     }
 
     /**
-     * The partitions of the store, in the order of their ids.
+     * Relates the partitions of the store, in the order of their ids.
      *
      * @return HasMany<PartitionRecord, $this>
      */

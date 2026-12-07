@@ -16,7 +16,9 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Signing in and out. Failed sign-ins are limited per email and address; v1 had no limit.
+ * The pages that sign a person in and out.
+ *
+ * Failed sign-ins are limited per email and address; v1 had no limit.
  */
 final readonly class SessionController
 {
@@ -36,7 +38,7 @@ final readonly class SessionController
     public function __construct(private SignIn $signIn) {}
 
     /**
-     * The sign-in form.
+     * Shows the sign-in form.
      */
     public function create(): View
     {

@@ -7,7 +7,7 @@ namespace App\Domain\Grid;
 use App\Domain\Shared\DomainError;
 
 /**
- * A cell was looked up beyond the right or the bottom edge of a grid.
+ * The error of a cell looked up beyond the right or the bottom edge of a grid.
  */
 final class CoordinateOutsideGrid extends DomainError
 {

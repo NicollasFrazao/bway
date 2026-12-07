@@ -38,22 +38,22 @@ use Tests\Support\Domain\RecordingRouteGenerationQueue;
 final readonly class StoreKit
 {
     /**
-     * The stores.
+     * The store repository the use cases of the kit share.
      */
     public InMemoryStoreRepository $stores;
 
     /**
-     * Their grids.
+     * The grids of the kit's stores.
      */
     public InMemoryStoreGridRepository $grids;
 
     /**
-     * Their routes and pairs without one.
+     * The routes of the kit's stores, and their pairs without one.
      */
     public InMemoryRouteCache $routes;
 
     /**
-     * The queue of route generations.
+     * The queue that records the route generations the kit asks for.
      */
     public RecordingRouteGenerationQueue $queue;
 
@@ -69,7 +69,7 @@ final readonly class StoreKit
     }
 
     /**
-     * The U shop's floor plan, as text for TextFloorPlanDecoder.
+     * Returns the U shop's floor plan, as text for TextFloorPlanDecoder.
      */
     public static function plan(): string
     {
@@ -99,7 +99,7 @@ final readonly class StoreKit
     }
 
     /**
-     * The sectors use case.
+     * Builds the sectors use case.
      */
     public function sectors(): EditSectors
     {
@@ -107,7 +107,7 @@ final readonly class StoreKit
     }
 
     /**
-     * The partitions use case.
+     * Builds the partitions use case.
      */
     public function partitions(): EditPartitions
     {
@@ -115,7 +115,7 @@ final readonly class StoreKit
     }
 
     /**
-     * The writer of layouts.
+     * Builds the writer of layouts.
      */
     private function writer(): LayoutWriter
     {
@@ -123,7 +123,7 @@ final readonly class StoreKit
     }
 
     /**
-     * The route search, with A*.
+     * Builds the route search, with A*.
      */
     public function find(): FindRouteBetweenSectors
     {
@@ -131,7 +131,7 @@ final readonly class StoreKit
     }
 
     /**
-     * The tracking of route generation, pushing to the recording queue.
+     * Builds the tracking of route generation, pushing to the recording queue.
      */
     public function tracking(): TrackRouteGeneration
     {

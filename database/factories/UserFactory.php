@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * Builds verified shoppers with fake names and e-mails and the password `password`.
+ * The factory of verified shoppers with fake names and e-mails and the password `password`.
  *
  * @extends Factory<User>
  */
@@ -24,7 +24,7 @@ final class UserFactory extends Factory
     private static ?string $passwordHash = null;
 
     /**
-     * The attributes of a new user.
+     * Defines the attributes of a new user.
      *
      * @return array<string, mixed>
      */
@@ -41,7 +41,7 @@ final class UserFactory extends Factory
     }
 
     /**
-     * A user who may manage the stores.
+     * Turns the user into one who may manage the stores.
      */
     public function administrator(): self
     {

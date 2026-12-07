@@ -16,7 +16,7 @@ use Illuminate\Http\Request;
 final class SignedInUser
 {
     /**
-     * The signed-in user's id.
+     * Returns the signed-in user's id.
      *
      * @throws AuthenticationException when nobody is signed in (a route outside `auth`).
      * @throws InvalidIdentifier when an id is zero or negative.

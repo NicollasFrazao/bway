@@ -7,13 +7,13 @@ namespace App\Domain\Account;
 use SensitiveParameter;
 
 /**
- * Hashes passwords and checks a typed password against a hash (port; implemented in
+ * A port that hashes passwords and checks a typed password against a hash (implemented in
  * Infrastructure).
  */
 interface PasswordHasher
 {
     /**
-     * The hash of a new password.
+     * Hashes a new password.
      */
     public function hash(PlainPassword $password): HashedPassword;
 

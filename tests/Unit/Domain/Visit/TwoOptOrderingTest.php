@@ -9,14 +9,14 @@ use App\Domain\Visit\TwoOptOrdering;
 use App\Domain\Visit\VisitOrderingStrategy;
 
 /**
- * A strategy that always proposes the stops in the order given, by ascending id.
+ * Builds a strategy that always proposes the stops in the order given, by ascending id.
  */
 function asListed(): VisitOrderingStrategy
 {
     return new class implements VisitOrderingStrategy
     {
         /**
-         * The stops as they came.
+         * Returns the stops as they came.
          *
          * @param  list<SectorId>  $stops  The sectors to visit.
          * @return list<SectorId>
@@ -29,7 +29,8 @@ function asListed(): VisitOrderingStrategy
 }
 
 /**
- * Sectors on a line, keyed by id: the distance between two is the difference of their positions.
+ * Builds a table of sectors on a line, keyed by id: the distance between two is the difference of
+ * their positions.
  *
  * @param  array<int, int>  $positions  The position of each sector.
  */

@@ -18,7 +18,7 @@ final readonly class Credentials
     ) {}
 
     /**
-     * The same address with a new password.
+     * Returns the same address with a new password.
      */
     public function withPassword(HashedPassword $password): self
     {

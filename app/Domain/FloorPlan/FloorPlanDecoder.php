@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Domain\FloorPlan;
 
 /**
- * Turns the bytes of an image file into a floor plan the mapper can read (port; implemented in
- * Infrastructure).
+ * A port that turns the bytes of an image file into a floor plan the mapper can read (implemented
+ * in Infrastructure).
  */
 interface FloorPlanDecoder
 {

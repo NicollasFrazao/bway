@@ -20,8 +20,10 @@ use App\Domain\Store\StoreNotFound;
 use App\Domain\Store\StoreRepository;
 
 /**
- * Adds, changes and removes the sectors of a store (use case). Each change builds the new Store
- * aggregate first, so a layout the domain refuses is never written.
+ * The use case that adds, changes and removes the sectors of a store.
+ *
+ * Each change builds the new Store aggregate first, so a layout the domain refuses is never
+ * written.
  */
 final readonly class EditSectors
 {

@@ -46,6 +46,7 @@ final class StoreRows
 
     /**
      * Rewrites the store's name, sectors and partitions; parts the store no longer has are deleted.
+     *
      * Sales sectors are written before the entrance, so moving the entrance never leaves two for a
      * moment (the table allows one).
      */
@@ -83,7 +84,7 @@ final class StoreRows
     }
 
     /**
-     * The aggregate a row and its layout stand for.
+     * Maps a row and its layout to the aggregate they stand for.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws InvalidName when a name is blank, too long or not valid UTF-8.
@@ -108,7 +109,7 @@ final class StoreRows
     }
 
     /**
-     * The columns of a rectangle.
+     * Writes a rectangle as its columns.
      *
      * @return array{x: int, y: int, width: int, height: int}
      */
@@ -118,7 +119,7 @@ final class StoreRows
     }
 
     /**
-     * The rectangle of the columns.
+     * Reads the rectangle of the columns.
      *
      * @throws InvalidGridArea when an area starts at a negative cell or has no width or height.
      */

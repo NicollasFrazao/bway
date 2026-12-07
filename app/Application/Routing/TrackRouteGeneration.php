@@ -16,7 +16,8 @@ use App\Domain\Store\StoreRepository;
 use LogicException;
 
 /**
- * Starts the finding of a store's routes on the queue, and tells how far it has come (use case).
+ * The use case that starts the finding of a store's routes on the queue, and tells how far it has
+ * come.
  */
 final readonly class TrackRouteGeneration
 {
@@ -44,7 +45,7 @@ final readonly class TrackRouteGeneration
     }
 
     /**
-     * The progress, with the sectors of each pair without a route.
+     * Reports the progress, with the sectors of each pair without a route.
      *
      * @throws StoreNotFound when no store has the id.
      * @throws InvalidIdentifier when an id is zero or negative.

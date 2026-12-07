@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Store;
 
 /**
- * Two parts of a store's layout (sectors or partitions) were placed on a shared cell.
+ * The error of two parts of a store's layout (sectors or partitions) placed on a shared cell.
  */
 final class OverlappingLayout extends LayoutRefused
 {

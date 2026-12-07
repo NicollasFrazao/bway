@@ -51,8 +51,10 @@ use Tests\Support\Domain\InMemoryStoreRepository;
 use Tests\Support\TextFloorPlanDecoder;
 
 /**
- * The use case over one store drawn as text, with the route cache it fills and the lists it reads;
- * the routes come from A* on the mapped plan. The plan is not mapped when it is null.
+ * Builds the use case over one store drawn as text, with the route cache it fills and the lists it
+ * reads; the routes come from A* on the mapped plan.
+ *
+ * The plan is not mapped when it is null.
  *
  * @return array{PlanVisit, InMemoryRouteCache, InMemoryShoppingListRepository}
  *
@@ -113,7 +115,7 @@ function aisleVisit(VisitOrderingStrategy $strategy, string ...$products): array
 }
 
 /**
- * The names of the sectors of the plan, in visiting order.
+ * Lists the names of the sectors of the plan, in visiting order.
  *
  * @return list<string>
  */

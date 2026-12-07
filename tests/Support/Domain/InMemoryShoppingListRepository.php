@@ -10,7 +10,8 @@ use App\Domain\ShoppingList\ShoppingList;
 use App\Domain\ShoppingList\ShoppingListRepository;
 
 /**
- * Keeps shopping lists in memory, as copies, so a change is stored only when it is saved.
+ * A shopping list repository in memory, keeping copies, so a change is stored only when it is
+ * saved.
  */
 final class InMemoryShoppingListRepository implements ShoppingListRepository
 {
@@ -48,7 +49,7 @@ final class InMemoryShoppingListRepository implements ShoppingListRepository
     }
 
     /**
-     * A list with the same owner and items that shares no state with the original.
+     * Copies a list into one with the same owner and items that shares no state with the original.
      *
      * @throws DuplicateListItem when a product is on the list already.
      */

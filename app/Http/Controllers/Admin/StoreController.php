@@ -31,7 +31,7 @@ final readonly class StoreController
     ) {}
 
     /**
-     * Every store.
+     * Lists every store.
      */
     public function index(): View
     {
@@ -39,8 +39,8 @@ final readonly class StoreController
     }
 
     /**
-     * The layout page: the mapped grid with the sectors and partitions over it, their forms, and the
-     * progress of the routes.
+     * Shows the layout page: the mapped grid with the sectors and partitions over it, their forms,
+     * and the progress of the routes.
      *
      * @throws NotFoundHttpException when no store has the id.
      * @throws InvalidIdentifier when an id is zero or negative.

@@ -52,7 +52,7 @@ final readonly class EloquentStoreRepository implements StoreRepository
     }
 
     /**
-     * Every store, in the order of their ids.
+     * Loads every store, in the order of their ids.
      *
      * @return list<Store>
      */
@@ -92,7 +92,7 @@ final readonly class EloquentStoreRepository implements StoreRepository
     }
 
     /**
-     * One more than the largest sector id.
+     * Returns one more than the largest sector id.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      */
@@ -104,7 +104,7 @@ final readonly class EloquentStoreRepository implements StoreRepository
     }
 
     /**
-     * One more than the largest partition id.
+     * Returns one more than the largest partition id.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      */

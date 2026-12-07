@@ -24,7 +24,7 @@ final readonly class StoreGridController
     public function __construct(private ShowStoreGrid $grid) {}
 
     /**
-     * The mapped grid as a PNG image, one pixel per cell.
+     * Answers with the mapped grid as a PNG image, one pixel per cell.
      *
      * @throws NotFoundHttpException when the store has no grid.
      * @throws InvalidIdentifier when an id is zero or negative.

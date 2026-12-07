@@ -18,7 +18,7 @@ final readonly class StoreSelectionController
     public function __construct(private ListStores $stores) {}
 
     /**
-     * Every store, to choose one.
+     * Lists every store, to choose one.
      */
     public function index(): View
     {

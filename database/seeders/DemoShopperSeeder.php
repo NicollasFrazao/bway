@@ -18,8 +18,8 @@ use App\Infrastructure\Persistence\Eloquent\User;
 use Illuminate\Database\Seeder;
 
 /**
- * Seeds a user to sign in with, `test@example.com` (password `password`), and a shopping list that
- * needs every sales sector of store 1 and one product store 1 does not sell.
+ * The seeder of a user to sign in with, `test@example.com` (password `password`), and a shopping
+ * list that needs every sales sector of store 1 and one product store 1 does not sell.
  */
 final class DemoShopperSeeder extends Seeder
 {

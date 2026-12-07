@@ -10,7 +10,7 @@ use App\Domain\Store\ProductInSeveralSectors;
 use App\Domain\Store\StoreId;
 
 /**
- * Serves a fixed set of assortments from memory.
+ * An assortment repository that serves a fixed set of assortments from memory.
  */
 final class InMemoryAssortmentRepository implements AssortmentRepository
 {
@@ -36,7 +36,7 @@ final class InMemoryAssortmentRepository implements AssortmentRepository
     }
 
     /**
-     * The store's assortment, or an empty one.
+     * Returns the store's assortment, or an empty one.
      *
      * @throws ProductInSeveralSectors when a product is placed in more than one sector.
      */

@@ -22,7 +22,7 @@ use Tests\Support\StoreLayout;
 uses(RefreshDatabase::class);
 
 /**
- * What store 1 of the contract sells: product 7 in sector 2, product 8 in sector 3.
+ * Returns what store 1 of the contract sells: product 7 in sector 2, product 8 in sector 3.
  *
  * @return list<SectorProduct>
  *

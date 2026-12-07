@@ -16,7 +16,7 @@ use function Pest\Laravel\post;
 uses(RefreshDatabase::class);
 
 /**
- * The sign-up form filled in for Ana, with any field replaced.
+ * Fills in the sign-up form for Ana, with any field replaced.
  *
  * @param  array<string, string>  $changes  The fields to replace.
  * @return array<string, string>

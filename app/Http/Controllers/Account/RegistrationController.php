@@ -25,7 +25,7 @@ final readonly class RegistrationController
     public function __construct(private RegisterAccount $register) {}
 
     /**
-     * The empty form.
+     * Shows the empty sign-up form.
      */
     public function create(): View
     {

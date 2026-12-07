@@ -23,7 +23,7 @@ final class AreaRequest extends FormRequest
     private const int MAX_CELLS = 100_000;
 
     /**
-     * The shape of the input.
+     * Describes the shape of the input.
      *
      * @return array<string, list<string>>
      */
@@ -41,7 +41,7 @@ final class AreaRequest extends FormRequest
     }
 
     /**
-     * The rectangle typed.
+     * Returns the rectangle typed.
      */
     public function area(): AreaInput
     {

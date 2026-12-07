@@ -33,8 +33,8 @@ final readonly class EloquentProductCatalog implements ProductCatalog
     }
 
     /**
-     * The products whose name contains the term, ignoring case (the column's collation), ordered by
-     * name; `%`, `_` and `\` in the term are matched as themselves.
+     * Finds the products whose name contains the term, ignoring case (the column's collation),
+     * ordered by name; `%`, `_` and `\` in the term are matched as themselves.
      *
      * @return list<Product>
      */
@@ -54,7 +54,7 @@ final readonly class EloquentProductCatalog implements ProductCatalog
     }
 
     /**
-     * The domain product a row stands for.
+     * Maps a row to the domain product it stands for.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws InvalidName when a name is blank, too long or not valid UTF-8.

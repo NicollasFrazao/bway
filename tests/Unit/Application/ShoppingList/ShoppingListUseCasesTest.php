@@ -22,7 +22,7 @@ use Tests\Support\Domain\InMemoryProductCatalog;
 use Tests\Support\Domain\InMemoryShoppingListRepository;
 
 /**
- * A catalogue of rice (1), beans (2) and bananas (3).
+ * Builds a catalogue of rice (1), beans (2) and bananas (3).
  *
  * @throws InvalidIdentifier when an id is zero or negative.
  * @throws InvalidName when a name is blank, too long or not valid UTF-8.
@@ -37,7 +37,7 @@ function pantry(): InMemoryProductCatalog
 }
 
 /**
- * The names of the items the use case shows to the owner.
+ * Lists the names of the items the use case shows to the owner.
  *
  * @return list<string>
  *

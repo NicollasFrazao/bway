@@ -15,7 +15,7 @@ use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 
 /**
- * Keeps accounts in memory, numbered from 1 in the order they register.
+ * An account repository in memory, numbering accounts from 1 in the order they register.
  */
 final class InMemoryAccountRepository implements AccountRepository
 {

@@ -22,8 +22,10 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 
 /**
- * Finds every route of a store not kept yet, on a queue worker; one job per store at a time. The
- * worker of docker-compose.yml allows it ten minutes (`--timeout=600`): a large store has many pairs.
+ * The queued job that finds every route of a store not kept yet; one job per store at a time.
+ *
+ * The worker of docker-compose.yml allows it ten minutes (`--timeout=600`): a large store has many
+ * pairs.
  */
 final class GenerateStoreRoutesJob implements ShouldBeUnique, ShouldQueue
 {
@@ -36,7 +38,7 @@ final class GenerateStoreRoutesJob implements ShouldBeUnique, ShouldQueue
     public function __construct(public readonly int $storeId) {}
 
     /**
-     * The key that keeps two jobs of the same store from being queued together.
+     * Returns the key that keeps two jobs of the same store from being queued together.
      */
     public function uniqueId(): string
     {

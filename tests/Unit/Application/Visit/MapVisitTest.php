@@ -54,7 +54,7 @@ use Tests\Support\Domain\InMemoryStoreRepository;
 use Tests\Support\TextFloorPlanDecoder;
 
 /**
- * The map of a store's visit for user 1 with the list given; the plan is not mapped when it is null.
+ * Maps a store's visit for user 1 with the list given; the plan is not mapped when it is null.
  *
  * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
  * @throws WallFrameNotFound when no pixel of the plan is a wall.
@@ -95,7 +95,7 @@ function visitMapOf(Store $store, ?string $floorPlan, Assortment $assortment, Sh
 }
 
 /**
- * The map of the aisle shop's visit for the named products.
+ * Maps the aisle shop's visit for the named products.
  *
  * @throws UnreadableFloorPlan when the file is not an image that can be decoded.
  * @throws WallFrameNotFound when no pixel of the plan is a wall.

@@ -10,7 +10,7 @@ use App\Domain\Grid\GridCoordinate;
 use App\Domain\Grid\NegativeCoordinate;
 
 /**
- * Finds a route between two cells of a grid (domain service).
+ * The domain service that finds a route between two cells of a grid.
  *
  * A route enters only walkable cells (walkways); the start may be any cell on the grid, since the
  * shopper is already standing there.

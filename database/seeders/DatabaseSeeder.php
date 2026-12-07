@@ -9,8 +9,9 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 /**
- * Seeds a fresh database so the whole flow works: the catalogue, store 1 with its layout, assortment
- * and mapped floor plan, a demo user with a shopping list and a demo administrator.
+ * The seeder that fills a fresh database so the whole flow works: the catalogue, store 1 with its
+ * layout, assortment and mapped floor plan, a demo user with a shopping list and a demo
+ * administrator.
  *
  * The app container runs it on every start (`migrate --seed`), so it does nothing once store 1 exists.
  */

@@ -14,12 +14,13 @@ use App\Domain\Store\StoreWithoutEntrance;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Turns the errors a store form can cause into a validation error on the field they concern.
+ * The translation of the errors a store form can cause into a validation error on the field they
+ * concern.
  */
 final class LayoutErrors
 {
     /**
-     * The validation error for the domain error.
+     * Builds the validation error for the domain error.
      */
     public static function toValidation(
         InvalidName|InvalidGridArea|LayoutRefused|UnreadableFloorPlan|WallFrameNotFound $error,

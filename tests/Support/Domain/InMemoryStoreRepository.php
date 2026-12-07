@@ -20,7 +20,7 @@ use App\Domain\Store\StoreNotFound;
 use App\Domain\Store\StoreRepository;
 
 /**
- * Keeps stores in memory, keyed by id, in the order they were given or added.
+ * A store repository in memory, keyed by id, in the order the stores were given or added.
  */
 final class InMemoryStoreRepository implements StoreRepository
 {
@@ -52,7 +52,7 @@ final class InMemoryStoreRepository implements StoreRepository
     }
 
     /**
-     * Every store, in the order given.
+     * Lists every store, in the order given.
      *
      * @return list<Store>
      */
@@ -92,7 +92,7 @@ final class InMemoryStoreRepository implements StoreRepository
     }
 
     /**
-     * One more than the largest sector id of any store.
+     * Returns one more than the largest sector id of any store.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      */
@@ -110,7 +110,7 @@ final class InMemoryStoreRepository implements StoreRepository
     }
 
     /**
-     * One more than the largest partition id of any store.
+     * Returns one more than the largest partition id of any store.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      */

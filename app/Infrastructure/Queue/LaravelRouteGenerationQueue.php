@@ -8,7 +8,7 @@ use App\Domain\Routing\RouteGenerationQueue;
 use App\Domain\Store\StoreId;
 
 /**
- * Queues the generation of a store's routes as a Laravel job.
+ * A route generation queue that queues the generation of a store's routes as a Laravel job.
  */
 final readonly class LaravelRouteGenerationQueue implements RouteGenerationQueue
 {

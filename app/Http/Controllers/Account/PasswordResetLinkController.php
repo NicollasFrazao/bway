@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Password;
 final readonly class PasswordResetLinkController
 {
     /**
-     * The form that asks for a link.
+     * Shows the form that asks for a reset link.
      */
     public function create(): View
     {

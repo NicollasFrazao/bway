@@ -31,7 +31,7 @@ final class FixedRouteLengths implements RouteLengths
     public function __construct(private readonly array $lengths) {}
 
     /**
-     * The length the table holds for the pair.
+     * Returns the length the table holds for the pair.
      *
      * @throws LogicException when the table has no length for the pair.
      */

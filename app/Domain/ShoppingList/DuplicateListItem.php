@@ -8,7 +8,7 @@ use App\Domain\Catalog\ProductId;
 use App\Domain\Shared\DomainError;
 
 /**
- * A product was put on a shopping list that already has it.
+ * The error of a product put on a shopping list that already has it.
  */
 final class DuplicateListItem extends DomainError
 {

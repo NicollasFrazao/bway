@@ -10,7 +10,7 @@ use App\Domain\Store\SectorId;
 use App\Domain\Store\StoreId;
 
 /**
- * Keeps routes in memory, by store and ordered pair of sectors.
+ * A route cache in memory, by store and ordered pair of sectors.
  */
 final class InMemoryRouteCache implements RouteCache
 {
@@ -29,7 +29,7 @@ final class InMemoryRouteCache implements RouteCache
     private array $unreachable = [];
 
     /**
-     * The route kept for the pair, if any.
+     * Finds the route kept for the pair, if any.
      */
     public function find(StoreId $storeId, SectorId $from, SectorId $to): ?Route
     {
@@ -71,7 +71,7 @@ final class InMemoryRouteCache implements RouteCache
     }
 
     /**
-     * The store's pairs without a route.
+     * Lists the store's pairs without a route.
      *
      * @return list<array{SectorId, SectorId}>
      */

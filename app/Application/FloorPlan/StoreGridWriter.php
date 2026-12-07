@@ -11,8 +11,8 @@ use App\Domain\Store\StoreGridRepository;
 use App\Domain\Store\StoreId;
 
 /**
- * Keeps a store's new grid and forgets the routes found on the old one, in one transaction, so a
- * route of the old grid is never served with the new (TD-13).
+ * A writer that keeps a store's new grid and forgets the routes found on the old one, in one
+ * transaction, so a route of the old grid is never served with the new (TD-13).
  */
 final readonly class StoreGridWriter
 {

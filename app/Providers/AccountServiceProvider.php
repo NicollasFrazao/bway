@@ -46,7 +46,7 @@ final class AccountServiceProvider extends ServiceProvider
     }
 
     /**
-     * The integer id the session guard keeps for the signed-in user.
+     * Returns the integer id the session guard keeps for the signed-in user.
      *
      * @throws \UnexpectedValueException when the guard's user has no integer id.
      */

@@ -15,7 +15,7 @@ use Tests\Support\GridDrawing;
 use Tests\Support\TextFloorPlanDecoder;
 
 /**
- * The mapper with v1's legend, reading text files.
+ * Builds the mapper with v1's legend, reading text files.
  */
 function textMapper(): FloorPlanMapper
 {

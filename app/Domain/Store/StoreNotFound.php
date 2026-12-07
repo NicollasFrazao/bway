@@ -7,7 +7,7 @@ namespace App\Domain\Store;
 use App\Domain\Shared\DomainError;
 
 /**
- * No store has the requested identity.
+ * The error of a store identity no store has.
  */
 final class StoreNotFound extends DomainError
 {

@@ -15,7 +15,7 @@ use App\Domain\Shared\UserId;
 use SensitiveParameter;
 
 /**
- * Checks an email address and a password and says whose account they open (use case).
+ * The use case that checks an email address and a password and says whose account they open.
  *
  * The 2020 version compared the password in plain text in the query; here the hash is checked, and an unknown
  * email costs one hash check too, so the time taken does not tell which emails have an account.
@@ -31,7 +31,7 @@ final readonly class SignIn
     ) {}
 
     /**
-     * The account the email and the password open.
+     * Returns the account the email and the password open.
      *
      * @throws InvalidCredentials when no account has the email or the password is not its password.
      * @throws InvalidIdentifier when an id is zero or negative.

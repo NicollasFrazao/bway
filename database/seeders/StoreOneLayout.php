@@ -31,7 +31,7 @@ use App\Domain\Store\StoreId;
 final class StoreOneLayout
 {
     /**
-     * The id of the store.
+     * Store 1's id, as v1 numbered it.
      */
     public const int STORE_ID = 1;
 
@@ -41,8 +41,9 @@ final class StoreOneLayout
     private const array ENTRANCE = [2, [2, 2, 368, 88]];
 
     /**
-     * The sales sectors: v1's id => [name, [x, y, width, height]]. Each sells the catalogue
-     * department of its name (ProductCatalogSeeder::DEPARTMENTS).
+     * The sales sectors: v1's id => [name, [x, y, width, height]].
+     *
+     * Each sells the catalogue department of its name (ProductCatalogSeeder::DEPARTMENTS).
      */
     private const array SALES_SECTORS = [
         3 => ['Bakery and breakfast', [139, 92, 124, 79]],
@@ -63,7 +64,7 @@ final class StoreOneLayout
     ];
 
     /**
-     * The store as a domain aggregate, which checks the layout: one entrance, no overlap.
+     * Builds the store as a domain aggregate, which checks the layout: one entrance, no overlap.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws InvalidName when a name is blank, too long or not valid UTF-8.
@@ -89,7 +90,7 @@ final class StoreOneLayout
     }
 
     /**
-     * The catalogue department each sales sector sells.
+     * Returns the catalogue department each sales sector sells.
      *
      * @return array<int, string> Department names, keyed by sector id.
      */
@@ -99,7 +100,7 @@ final class StoreOneLayout
     }
 
     /**
-     * An area from [x, y, width, height].
+     * Builds an area from [x, y, width, height].
      *
      * @param  array{int, int, int, int}  $area  The top-left cell, the width and the height.
      *

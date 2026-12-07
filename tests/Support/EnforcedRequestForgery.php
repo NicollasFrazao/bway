@@ -13,7 +13,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 final class EnforcedRequestForgery extends PreventRequestForgery
 {
     /**
-     * Never skip the check, even under the test runner.
+     * Tells the middleware never to skip the check, even under the test runner.
      */
     protected function runningUnitTests(): bool
     {

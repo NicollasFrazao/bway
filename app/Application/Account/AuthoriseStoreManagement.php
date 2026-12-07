@@ -10,7 +10,8 @@ use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\Shared\UserId;
 
 /**
- * Says whether an account may create and change stores (use case behind the `manage-stores` gate).
+ * The use case behind the `manage-stores` gate, which says whether an account may create and change
+ * stores.
  */
 final readonly class AuthoriseStoreManagement
 {

@@ -7,7 +7,7 @@ namespace App\Domain\Store;
 use App\Domain\Shared\DomainError;
 
 /**
- * A store's grid was requested before its floor plan was mapped.
+ * The error of a store's grid requested before its floor plan was mapped.
  */
 final class GridNotMapped extends DomainError
 {

@@ -84,7 +84,7 @@ final readonly class Grid
     }
 
     /**
-     * What the cell is.
+     * Returns the kind of the cell.
      *
      * @throws CoordinateOutsideGrid when the cell is beyond the right or the bottom edge.
      */
@@ -107,8 +107,8 @@ final readonly class Grid
     }
 
     /**
-     * The cells one step away, on the grid, in the order right, left, down, up (v1's order, which
-     * decides between routes of equal length).
+     * Lists the cells one step away, on the grid, in the order right, left, down, up (v1's order,
+     * which decides between routes of equal length).
      *
      * @return list<GridCoordinate> Two to four cells; fewer on an edge or a one-cell-wide grid.
      *
@@ -136,7 +136,7 @@ final readonly class Grid
     }
 
     /**
-     * Every cell, row by row from the top, each row left to right.
+     * Lists every cell, row by row from the top, each row left to right.
      *
      * @return list<list<CellKind>>
      */

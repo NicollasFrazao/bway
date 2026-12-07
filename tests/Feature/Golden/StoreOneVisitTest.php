@@ -111,7 +111,7 @@ function bindStoreOneVisit(): void
 }
 
 /**
- * The sector ids of the plan, in visiting order.
+ * Lists the sector ids of the plan, in visiting order.
  *
  * @return list<int>
  */
@@ -121,7 +121,7 @@ function visitedSectors(VisitPlan $plan): array
 }
 
 /**
- * The product names of the items, in order.
+ * Lists the product names of the items, in order.
  *
  * @param  list<ListItem>  $items  Any items.
  * @return list<string>
@@ -132,7 +132,7 @@ function itemNames(array $items): array
 }
 
 /**
- * Every order of the given values.
+ * Lists every order of the given values.
  *
  * @param  list<int>  $values  Distinct values.
  * @return list<list<int>>
@@ -158,7 +158,7 @@ function permutationsOf(array $values): array
 }
 
 /**
- * The route lengths of store 1 as v1 stored them: its files hold steps + 1 entries.
+ * Returns the route lengths of store 1 as v1 stored them: its files hold steps + 1 entries.
  *
  * @throws NegativeCoordinate when a cell has a negative x or y.
  */

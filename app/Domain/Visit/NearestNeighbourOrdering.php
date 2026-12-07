@@ -7,7 +7,7 @@ namespace App\Domain\Visit;
 use App\Domain\Store\SectorId;
 
 /**
- * Orders a visit greedily: from the start, always the nearest stop not visited yet (v1's ordering).
+ * The greedy ordering of a visit (v1's): from the start, always the nearest stop not visited yet.
  *
  * A tie goes to the stop listed first, the lower sector id. Fast and usually good, but not always
  * the shortest walk: going to the nearest stop first can leave a long walk back for the last ones.
@@ -39,7 +39,7 @@ final readonly class NearestNeighbourOrdering implements VisitOrderingStrategy
     }
 
     /**
-     * The candidate the shortest route from the sector leads to; the first listed on a tie.
+     * Picks the candidate the shortest route from the sector leads to; the first listed on a tie.
      *
      * @param  non-empty-list<SectorId>  $candidates  The stops not visited yet.
      */

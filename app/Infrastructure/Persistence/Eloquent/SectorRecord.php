@@ -19,7 +19,7 @@ use UnexpectedValueException;
 final class SectorRecord extends Model
 {
     /**
-     * The kind as the domain's SectorKind, stored as `entrance` or `sales`.
+     * Casts the kind to the domain's SectorKind, stored as `entrance` or `sales`.
      *
      * SectorKind has no backing values, so the domain does not depend on how the column spells them.
      *

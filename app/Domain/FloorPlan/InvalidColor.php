@@ -7,7 +7,7 @@ namespace App\Domain\FloorPlan;
 use App\Domain\Shared\DomainError;
 
 /**
- * A color was given a channel outside 0 to 255.
+ * The error of a color given a channel outside 0 to 255.
  */
 final class InvalidColor extends DomainError
 {

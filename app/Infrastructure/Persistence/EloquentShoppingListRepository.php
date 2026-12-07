@@ -66,7 +66,7 @@ final readonly class EloquentShoppingListRepository implements ShoppingListRepos
     }
 
     /**
-     * The domain item a row stands for.
+     * Maps a row to the domain item it stands for.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      * @throws InvalidName when a name is blank, too long or not valid UTF-8.

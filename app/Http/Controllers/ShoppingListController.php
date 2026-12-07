@@ -15,8 +15,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 /**
- * The signed-in user's own shopping list. No route names a user or a list: the list is always the
- * session's, so there is no other user's list to reach.
+ * The signed-in user's own shopping list.
+ *
+ * No route names a user or a list: the list is always the session's, so there is no other user's
+ * list to reach.
  */
 final readonly class ShoppingListController
 {
@@ -30,7 +32,7 @@ final readonly class ShoppingListController
     ) {}
 
     /**
-     * The list, and the products that match the search term, if one was typed.
+     * Shows the list, and the products that match the search term, if one was typed.
      *
      * @throws AuthenticationException when nobody is signed in.
      * @throws InvalidIdentifier when an id is zero or negative.

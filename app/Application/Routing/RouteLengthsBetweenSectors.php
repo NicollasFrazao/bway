@@ -32,7 +32,7 @@ final readonly class RouteLengthsBetweenSectors implements RouteLengths
     public function __construct(private FindRouteBetweenSectors $routes) {}
 
     /**
-     * The steps of the route between the centres of the two sectors.
+     * Returns the steps of the route between the centres of the two sectors.
      *
      * @throws StoreNotFound when no store has that id.
      * @throws SectorNotInStore when either sector is not one of the store's.

@@ -168,7 +168,7 @@ final class AStarSearch
     }
 
     /**
-     * The index of a cell on the grid.
+     * Returns the index of a cell on the grid.
      */
     private function key(GridCoordinate $cell): int
     {

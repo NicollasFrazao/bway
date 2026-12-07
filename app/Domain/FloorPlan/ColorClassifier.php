@@ -7,12 +7,12 @@ namespace App\Domain\FloorPlan;
 use App\Domain\Grid\CellKind;
 
 /**
- * Decides which kind of cell a pixel of a floor plan stands for (the mapper's strategy).
+ * The mapper's strategy that decides which kind of cell a pixel of a floor plan stands for.
  */
 interface ColorClassifier
 {
     /**
-     * The kind of cell drawn in this color.
+     * Tells the kind of cell drawn in this color.
      */
     public function classify(Color $color): CellKind;
 }

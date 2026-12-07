@@ -13,7 +13,7 @@ use App\Domain\Grid\RaggedGrid;
 use LogicException;
 
 /**
- * Builds grids from text pictures, one string per row: `.` floor, `#` wall, `S` sector, `P`
+ * The builder of grids from text pictures, one string per row: `.` floor, `#` wall, `S` sector, `P`
  * partition, `o` walkway, and `A` and `B` walkway cells the test wants to find (usually the start
  * and the target).
  */
@@ -33,7 +33,7 @@ final class GridDrawing
     ];
 
     /**
-     * The grid the picture draws.
+     * Builds the grid the picture draws.
      *
      * @param  list<string>  $picture  Rows of the legend, all of the same length.
      *
@@ -54,7 +54,7 @@ final class GridDrawing
     }
 
     /**
-     * The cell where the marker appears first, reading rows from the top.
+     * Finds the cell where the marker appears first, reading rows from the top.
      *
      * @param  list<string>  $picture  Rows of the legend.
      *

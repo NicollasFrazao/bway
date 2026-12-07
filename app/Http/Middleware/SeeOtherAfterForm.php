@@ -9,7 +9,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Answers a form with `303 See Other` where Laravel redirects with `302 Found` (post/redirect/get).
+ * A middleware that answers a form with `303 See Other` where Laravel redirects with `302 Found`
+ * (post/redirect/get).
  *
  * A 303 tells the browser to follow with a `GET` whatever the form's method was, so reloading the
  * page it lands on never sends the form again. Doing it here, once for every route, keeps the

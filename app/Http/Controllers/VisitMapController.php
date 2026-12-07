@@ -29,7 +29,7 @@ final readonly class VisitMapController
     public function __construct(private MapVisit $map) {}
 
     /**
-     * The map with one walk highlighted (`?leg=N`, from 1; the first by default).
+     * Shows the map with one walk highlighted (`?leg=N`, from 1; the first by default).
      *
      * @throws AuthenticationException when nobody is signed in.
      * @throws NotFoundHttpException when no store has the id.

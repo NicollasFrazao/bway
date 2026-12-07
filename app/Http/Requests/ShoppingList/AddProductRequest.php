@@ -9,13 +9,15 @@ use App\Domain\Shared\InvalidIdentifier;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * The product to add to the signed-in user's list. Only the product is read: a `user_id` sent with
- * it is ignored, since the list is always the session's.
+ * The product to add to the signed-in user's list.
+ *
+ * Only the product is read: a `user_id` sent with it is ignored, since the list is always the
+ * session's.
  */
 final class AddProductRequest extends FormRequest
 {
     /**
-     * The shape of the input.
+     * Describes the shape of the input.
      *
      * @return array<string, list<string>>
      */
@@ -27,7 +29,7 @@ final class AddProductRequest extends FormRequest
     }
 
     /**
-     * The product chosen.
+     * Returns the product chosen.
      *
      * @throws InvalidIdentifier when an id is zero or negative.
      */

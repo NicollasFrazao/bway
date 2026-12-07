@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Store;
 
 /**
- * A store was assembled with two partitions that share an id.
+ * The error of a store assembled with two partitions that share an id.
  */
 final class DuplicatePartition extends LayoutRefused
 {

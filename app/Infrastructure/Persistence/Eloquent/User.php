@@ -25,7 +25,7 @@ use Illuminate\Notifications\Notifiable;
 final class User extends Authenticatable
 {
     /**
-     * Builds users for tests and seeders through {@see UserFactory}.
+     * The factory trait that builds users for tests and seeders through {@see UserFactory}.
      *
      * @use HasFactory<UserFactory>
      */

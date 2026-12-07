@@ -25,7 +25,7 @@ use Tests\Support\Domain\InMemoryProductCatalog;
 use Tests\Support\StoreKit;
 
 /**
- * The names of the store's sectors.
+ * Lists the names of the store's sectors.
  *
  * @return list<string>
  *

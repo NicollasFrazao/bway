@@ -19,7 +19,7 @@ final class FloorPlanRequest extends FormRequest
     private const int MAX_PLAN_KILOBYTES = 10_240;
 
     /**
-     * The shape of the input.
+     * Describes the shape of the input.
      *
      * @return array<string, list<string>>
      */
@@ -29,7 +29,7 @@ final class FloorPlanRequest extends FormRequest
     }
 
     /**
-     * The bytes of the uploaded plan.
+     * Reads the bytes of the uploaded plan.
      *
      * @throws UnexpectedValueException when the validated file is missing.
      */

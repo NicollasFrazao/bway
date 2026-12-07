@@ -15,9 +15,9 @@ use App\Domain\Store\Store;
 use LogicException;
 
 /**
- * Turns a shopping list into a visit through a store (domain service): groups the items by the
- * sector that sells them, reports the ones the store does not sell, and orders the sectors from the
- * entrance with the injected strategy, on real route lengths.
+ * The domain service that turns a shopping list into a visit through a store: it groups the items
+ * by the sector that sells them, reports the ones the store does not sell, and orders the sectors
+ * from the entrance with the injected strategy, on real route lengths.
  */
 final readonly class VisitPlanner
 {
@@ -62,7 +62,8 @@ final readonly class VisitPlanner
     }
 
     /**
-     * The items keyed by the id of the sector selling them, by ascending id, and the unsold items.
+     * Groups the items by the id of the sector selling them, by ascending id, and sets the unsold
+     * items apart.
      *
      * @return array{array<int, non-empty-list<ListItem>>, list<ListItem>}
      */
@@ -89,8 +90,8 @@ final readonly class VisitPlanner
     }
 
     /**
-     * The stops in the order the strategy chose, refusing an order that drops, repeats or invents
-     * a stop.
+     * Puts the stops in the order the strategy chose, refusing an order that drops, repeats or
+     * invents a stop.
      *
      * @param  array<int, VisitStop>  $pending  The stops, keyed by sector id.
      * @param  list<SectorId>  $order  What the strategy returned.

@@ -18,8 +18,10 @@ use App\Domain\Store\StoreNotFound;
 use App\Domain\Store\StoreRepository;
 
 /**
- * The visit of a store for a user's list, with the walks between its sectors to draw on a map
- * (use case). It replaces v1's static map image.
+ * The visit of a store for a user's list, with the walks between its sectors to draw on a map (use
+ * case).
+ *
+ * It replaces v1's static map image.
  */
 final readonly class MapVisit
 {
@@ -61,7 +63,7 @@ final readonly class MapVisit
     }
 
     /**
-     * The cells where a walk starts, changes direction and ends.
+     * Returns the cells where a walk starts, changes direction and ends.
      *
      * @param  non-empty-list<GridCoordinate>  $cells
      * @return non-empty-list<GridCoordinate>

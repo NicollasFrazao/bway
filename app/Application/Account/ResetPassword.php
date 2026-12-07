@@ -14,7 +14,7 @@ use App\Domain\Shared\UserId;
 use SensitiveParameter;
 
 /**
- * Gives an account a new password, once the edge has checked the reset link (use case).
+ * The use case that gives an account a new password, once the edge has checked the reset link.
  */
 final readonly class ResetPassword
 {

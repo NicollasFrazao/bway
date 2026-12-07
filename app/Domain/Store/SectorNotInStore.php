@@ -7,7 +7,7 @@ namespace App\Domain\Store;
 use App\Domain\Shared\DomainError;
 
 /**
- * A sector was requested from a store that does not have it.
+ * The error of a sector requested from a store that does not have it.
  */
 final class SectorNotInStore extends DomainError
 {

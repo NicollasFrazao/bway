@@ -11,7 +11,7 @@ use App\Domain\Grid\GridPainter;
 use RuntimeException;
 
 /**
- * Draws a grid with GD, one pixel per cell, in the colours of the legend a floor plan is drawn in:
+ * A grid painter on GD, one pixel per cell, in the colours of the legend a floor plan is drawn in:
  * red walls, blue sector outlines, green partitions, orange walkways, white floor.
  */
 final readonly class GdGridPainter implements GridPainter
@@ -52,7 +52,7 @@ final readonly class GdGridPainter implements GridPainter
     private const string WALKWAY = '#f97316';
 
     /**
-     * The grid as a PNG image of its size.
+     * Draws the grid as a PNG image of its size.
      *
      * @throws RuntimeException when GD cannot make the image.
      */
@@ -84,7 +84,7 @@ final readonly class GdGridPainter implements GridPainter
     }
 
     /**
-     * The colour of a kind of cell, as red, green and blue.
+     * Returns the colour of a kind of cell, as red, green and blue.
      *
      * @return array{int<0, 255>, int<0, 255>, int<0, 255>}
      */

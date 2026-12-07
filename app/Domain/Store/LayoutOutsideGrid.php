@@ -7,7 +7,8 @@ namespace App\Domain\Store;
 use App\Domain\Grid\Grid;
 
 /**
- * A sector or partition of a store reaches beyond the grid its floor plan was mapped to.
+ * The error of a sector or partition of a store that reaches beyond the grid its floor plan was
+ * mapped to.
  */
 final class LayoutOutsideGrid extends LayoutRefused
 {

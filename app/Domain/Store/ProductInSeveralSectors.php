@@ -8,7 +8,7 @@ use App\Domain\Catalog\ProductId;
 use App\Domain\Shared\DomainError;
 
 /**
- * An assortment placed one product in more than one sector of a store.
+ * The error of an assortment that places one product in more than one sector of a store.
  */
 final class ProductInSeveralSectors extends DomainError
 {

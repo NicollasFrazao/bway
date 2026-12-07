@@ -24,7 +24,7 @@ final readonly class AreaInput
     ) {}
 
     /**
-     * The rectangle the numbers describe.
+     * Returns the rectangle the numbers describe.
      *
      * @throws InvalidGridArea when x or y is negative, or the width or the height is below one.
      */

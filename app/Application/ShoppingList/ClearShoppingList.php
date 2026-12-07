@@ -9,7 +9,7 @@ use App\Domain\ShoppingList\DuplicateListItem;
 use App\Domain\ShoppingList\ShoppingListRepository;
 
 /**
- * Empties a user's own list (use case).
+ * The use case that empties a user's own list.
  */
 final readonly class ClearShoppingList
 {

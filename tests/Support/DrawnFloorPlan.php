@@ -34,7 +34,7 @@ final readonly class DrawnFloorPlan implements FloorPlanImage
     public function __construct(private array $rows) {}
 
     /**
-     * Characters per row.
+     * Counts the characters per row.
      */
     public function width(): int
     {
@@ -42,7 +42,7 @@ final readonly class DrawnFloorPlan implements FloorPlanImage
     }
 
     /**
-     * Rows of the picture.
+     * Counts the rows of the picture.
      */
     public function height(): int
     {
@@ -50,7 +50,7 @@ final readonly class DrawnFloorPlan implements FloorPlanImage
     }
 
     /**
-     * The color drawn at (x, y).
+     * Returns the color drawn at (x, y).
      *
      * @throws LogicException when the character there is not in the palette.
      * @throws InvalidColor when a channel is outside 0 to 255.

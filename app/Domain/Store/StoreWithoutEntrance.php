@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Store;
 
 /**
- * A store was assembled with no entrance sector, so a visit would have nowhere to start.
+ * The error of a store assembled with no entrance sector, so a visit would have nowhere to start.
  */
 final class StoreWithoutEntrance extends LayoutRefused
 {

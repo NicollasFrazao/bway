@@ -10,12 +10,13 @@ use App\Domain\Account\InvalidAccountData;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Turns the account errors a form can cause into a validation error on the field they concern.
+ * The translation of the account errors a form can cause into a validation error on the field they
+ * concern.
  */
 final class AccountErrors
 {
     /**
-     * The validation error for a refused value or a taken email address.
+     * Builds the validation error for a refused value or a taken email address.
      */
     public static function toValidation(InvalidAccountData|EmailAlreadyRegistered $error): ValidationException
     {

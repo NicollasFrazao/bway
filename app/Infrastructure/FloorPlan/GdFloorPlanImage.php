@@ -25,7 +25,7 @@ final readonly class GdFloorPlanImage implements FloorPlanImage
     private const int GREEN_SHIFT = 8;
 
     /**
-     * Keeps one 8-bit channel of a shifted pixel.
+     * The mask that keeps one 8-bit channel of a shifted pixel.
      */
     private const int CHANNEL_MASK = 0xFF;
 
@@ -35,7 +35,7 @@ final readonly class GdFloorPlanImage implements FloorPlanImage
     public function __construct(private GdImage $image) {}
 
     /**
-     * Pixels per row.
+     * Counts the pixels per row.
      */
     public function width(): int
     {
@@ -43,7 +43,7 @@ final readonly class GdFloorPlanImage implements FloorPlanImage
     }
 
     /**
-     * Rows of pixels.
+     * Counts the rows of pixels.
      */
     public function height(): int
     {
@@ -51,7 +51,7 @@ final readonly class GdFloorPlanImage implements FloorPlanImage
     }
 
     /**
-     * The color of one pixel; the alpha channel is ignored, as v1 did.
+     * Returns the color of one pixel; the alpha channel is ignored, as v1 did.
      *
      * @throws InvalidColor when a channel is outside 0 to 255.
      */

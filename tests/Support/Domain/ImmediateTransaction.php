@@ -7,7 +7,7 @@ namespace Tests\Support\Domain;
 use App\Domain\Shared\Transaction;
 
 /**
- * Runs the work at once: in memory there is nothing to commit or roll back.
+ * A transaction that runs the work at once: in memory there is nothing to commit or roll back.
  */
 final readonly class ImmediateTransaction implements Transaction
 {

@@ -22,8 +22,10 @@ use App\Domain\Store\StoreRepository;
 use LogicException;
 
 /**
- * Finds the route of every ordered pair of a store's sectors not kept yet, and keeps the pairs that
- * have none (use case; run by a queued job). Afterwards every visit of the store reads its routes.
+ * The use case, run by a queued job, that finds the route of every ordered pair of a store's
+ * sectors not kept yet, and keeps the pairs that have none.
+ *
+ * Afterwards every visit of the store reads its routes.
  */
 final readonly class GenerateStoreRoutes
 {
