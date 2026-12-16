@@ -13,8 +13,10 @@
         header .brand { font-weight: 700; margin-right: auto; color: var(--ink); text-decoration: none; }
         header form { margin: 0; }
         a { color: var(--link); }
-        a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
         label { display: block; margin-top: .75rem; }
+        textarea { display: block; width: 100%; max-width: 24rem; padding: .5rem; margin-top: .25rem; font: inherit; }
+        fieldset { border: 1px solid #cbd5e1; margin: .75rem 0; }
         input { display: block; width: 100%; max-width: 24rem; padding: .5rem; margin-top: .25rem; font-size: 1rem; }
         input[type=checkbox] { display: inline; width: auto; }
         button { margin-top: .5rem; padding: .5rem 1rem; font-size: 1rem; min-height: 2.75rem; cursor: pointer; }

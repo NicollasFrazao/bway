@@ -25,6 +25,10 @@ Use the English term in code, tests, logs and docs, with this meaning. The v1 co
 | **catalogue** | Every product a user can add to a list (`ProductCatalog` is its repository). | — |
 | **shopping list** | The products a user intends to buy; no product appears twice (`DuplicateListItem`). Aggregate root; a user has one, identified by its owner. | `ListaCompras`, `tb_lista_compras` |
 | **list item** | One product in a shopping list: its id and the name it had when added. | row of `tb_lista_compras` |
+| **typed list** | A shopping list as a shopper writes it, free text of at most 1,000 characters, read into products to confirm; never stored ([ADR 0010](adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md)). | — |
+| **item phrase** | One product named in a typed list: a normalised name to look up and the fragment it came from; no quantity (`ItemPhrase`). Must be an English product name, as the catalogue is. | — |
+| **list parser** | What reads a typed list into item phrases (`ListTextParser`); it fails with a reason (`ListTextUnreadable`, `UnreadableReason`). | — |
+| **suggestion** | A product of the catalogue offered for an item phrase (`ProductCandidate`), ticked only when it is the exact or the only match; it reaches the list only when the shopper confirms it. | — |
 | **acquire** | Mark a list item as bought during a visit; it leaves the list. | `adquirir`, `ic_adquirido` |
 | **store** | A supermarket with a floor plan, sectors and partitions. | `Estabelecimento`, `tb_estabelecimento` |
 | **floor plan** | The image of a store's layout that the mapping reads (JPEG, PNG, GIF or WebP), drawn in the legend. | `planta` |
@@ -68,10 +72,10 @@ Use the English term in code, tests, logs and docs, with this meaning. The v1 co
 | **name** | Text people read: trimmed, single-spaced, 1 to 100 characters (`Name`, and `ProductName` for products). |
 | **domain error** | An exception for a broken domain rule; every one extends `DomainError` and is named for what went wrong. |
 | **contract test** | A test of a port that every adapter of it must pass; the in-memory adapters in `tests/Support/Domain/` are the reference. |
-| **port** | An interface declared in `Domain` (usually a repository) and implemented in `Infrastructure`. |
+| **port** | An interface declared in `Domain` (usually a repository), or in `Application` for an outside service a use case calls (`ListTextParser`), and implemented in `Infrastructure`. |
 | **adapter** | An implementation of a port. |
 | **use case** | One operation of the application, a class in `app/Application/`. |
-| **composition root** | The providers in `app/Providers/` (`AppServiceProvider`, `VisitServiceProvider`), the only place that binds ports to adapters. |
+| **composition root** | The providers in `app/Providers/` (`AppServiceProvider`, `ListParsingServiceProvider`, `VisitServiceProvider`...), the only place that binds ports to adapters. |
 | **context index** | `.context/docs/README.md`, the source of the agent surfaces. |
 | **agent surface** | `AGENTS.md`, `.claude/CLAUDE.md`, `.github/copilot-instructions.md`: copies of the context index. |
 | **gate** | The set of checks in [development-conventions.md](development-conventions.md); every one is a CI job. |

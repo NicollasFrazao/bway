@@ -20,7 +20,8 @@ and [Case](#case) (a path is kebab-case, plural nouns, no verb and no extension)
 problem details, pagination, idempotency keys and the OpenAPI contract apply the day a JSON API is
 added. Every route is listed in [architecture.md](architecture.md), "Route map".
 
-The resources are the signed-in user's `shopping-list` and its `items`, the `stores` with their
+The resources are the signed-in user's `shopping-list` with its `items`, `item-suggestions` and
+`item-batches`, the `stores` with their
 `visit` (its `acquired-items`) and `map`, and, under `/admin`, the `stores` with their `grid`,
 `floor-plan`, `sectors`, `partitions`, `assortment` and `routes`.
 
@@ -28,7 +29,10 @@ Exceptions, each with its ADR:
 
 - the authentication routes (`/register`, `/login`, `/logout`, `/forgot-password`,
   `/reset-password`) keep the paths and names of Laravel's scaffolding:
-  [ADR 0009](adr/0009-resource-routes-for-the-html-application.md).
+  [ADR 0009](adr/0009-resource-routes-for-the-html-application.md);
+- `POST /shopping-list/item-suggestions` answers 200 with the suggestions of a typed list instead of
+  a 303: it stores nothing, and a redirect would need the text kept until the next page
+  ([ADR 0010](adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md)).
 
 ## Resources and URLs
 

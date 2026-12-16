@@ -44,4 +44,17 @@
             </li>
         @endforeach
     </ul>
+
+    @if ($listReading)
+        <form method="POST" action="{{ route('shopping-list.item-suggestions.store') }}">
+            @csrf
+            <label for="list_text">{{ __('shopping-list.reading.label') }}</label>
+            <p id="list_text_hint" class="muted">{{ __('shopping-list.reading.hint') }}</p>
+            <textarea id="list_text" name="list_text" rows="5" maxlength="{{ config('services.list_parser.max_length') }}" aria-describedby="list_text_hint" required></textarea>
+            <button type="submit">{{ __('shopping-list.reading.read') }}</button>
+        </form>
+        @error('list_text')
+            <p class="error" role="alert">{{ $message }}</p>
+        @enderror
+    @endif
 </x-layouts.app>
