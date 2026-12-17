@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Application\ShoppingList\ListTextParser;
+use App\Infrastructure\ListParsing\BedrockNovaListParser;
 use App\Infrastructure\ListParsing\NoListParser;
 use App\Infrastructure\ListParsing\SplittingListParser;
+use Aws\BedrockRuntime\BedrockRuntimeClient;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
@@ -26,7 +28,7 @@ final class ListParsingServiceProvider extends ServiceProvider
 
     /**
      * Binds the parser of the configured driver, read when the parser is resolved: `fake` splits the
-     * text, anything else reads nothing. A driver added here goes in `ListReadingEnabled::DRIVERS`
+     * text, `bedrock` asks Amazon Nova on Bedrock, anything else reads nothing. A driver added here goes in `ListReadingEnabled::DRIVERS`
      * too, which turns the feature on.
      */
     public function register(): void
@@ -35,8 +37,30 @@ final class ListParsingServiceProvider extends ServiceProvider
             ListTextParser::class,
             static fn (): ListTextParser => match (Config::string('services.list_parser.driver')) {
                 'fake' => new SplittingListParser,
+                'bedrock' => self::bedrock(),
                 default => new NoListParser,
             },
+        );
+    }
+
+    /**
+     * Builds the Bedrock parser from `services.list_parser.bedrock`. The client takes its credentials
+     * from the SDK's default chain and keeps the SDK's default retries; nothing is sent until a list
+     * is read.
+     */
+    private static function bedrock(): BedrockNovaListParser
+    {
+        return new BedrockNovaListParser(
+            new BedrockRuntimeClient([
+                'version' => 'latest',
+                'region' => Config::string('services.list_parser.bedrock.region'),
+                'http' => [
+                    'timeout' => Config::integer('services.list_parser.bedrock.timeout'),
+                    'connect_timeout' => Config::integer('services.list_parser.bedrock.connect_timeout'),
+                ],
+            ]),
+            Config::string('services.list_parser.bedrock.model'),
+            Config::integer('services.list_parser.bedrock.max_tokens'),
         );
     }
 

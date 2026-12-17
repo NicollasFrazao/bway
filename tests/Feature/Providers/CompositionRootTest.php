@@ -24,6 +24,7 @@ use App\Domain\Visit\TwoOptOrdering;
 use App\Domain\Visit\VisitOrderingStrategy;
 use App\Http\Middleware\ListReadingEnabled;
 use App\Infrastructure\FloorPlan\GdFloorPlanDecoder;
+use App\Infrastructure\ListParsing\BedrockNovaListParser;
 use App\Infrastructure\ListParsing\NoListParser;
 use App\Infrastructure\ListParsing\SplittingListParser;
 use App\Infrastructure\Persistence\EloquentAssortmentRepository;
@@ -68,8 +69,9 @@ it('binds the list parser of the configured driver, none by default', function (
 })->with([
     'none' => ['none', NoListParser::class],
     'fake' => ['fake', SplittingListParser::class],
+    'bedrock' => ['bedrock', BedrockNovaListParser::class],
     'a typo' => ['Fake', NoListParser::class],
-    'an unknown driver' => ['bedrock', NoListParser::class],
+    'an unknown driver' => ['openai', NoListParser::class],
 ]);
 
 it('turns reading a typed list on only for a driver bound to a parser that reads', function (string $driver, bool $on): void {
@@ -79,8 +81,9 @@ it('turns reading a typed list on only for a driver bound to a parser that reads
 })->with([
     'none' => ['none', false],
     'fake' => ['fake', true],
+    'bedrock' => ['bedrock', true],
     'a typo' => ['Fake', false],
-    'an unknown driver, bound to the parser that reads nothing' => ['bedrock', false],
+    'an unknown driver, bound to the parser that reads nothing' => ['openai', false],
 ]);
 
 it('binds a parser that reads for every driver that turns the feature on', function (): void {
@@ -89,6 +92,16 @@ it('binds a parser that reads for every driver that turns the feature on', funct
 
         expect(get_debug_type(app(ListTextParser::class)))->not->toBe(NoListParser::class);
     }
+});
+
+it('configures Bedrock with a Nova model, a short timeout and a small answer', function (): void {
+    expect(config('services.list_parser.bedrock'))->toBe([
+        'model' => 'amazon.nova-micro-v1:0',
+        'region' => 'us-east-1',
+        'timeout' => 5,
+        'connect_timeout' => 2,
+        'max_tokens' => 1024,
+    ]);
 });
 
 it('reads no typed list unless configured', function (): void {

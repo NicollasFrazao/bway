@@ -79,6 +79,15 @@ in [tooling.md](tooling.md).
 2. If `app/` uses it, add its namespace to the `Vendor` layer in `deptrac.yaml`.
 3. If nothing imports it by name (a framework plugin), say why in a `composer-unused.php` filter.
 
+### Read typed lists with Amazon Nova on Bedrock
+
+1. In AWS, enable Nova Micro (or Lite) in a region and create credentials allowed only
+   `bedrock:InvokeModel` on it (the README, "Reading typed lists with Amazon Nova on Bedrock").
+2. In `.env`, never committed: `LIST_PARSER=bedrock`, `LIST_PARSER_MODEL` and `LIST_PARSER_REGION`
+   (defaults `amazon.nova-micro-v1:0` and `us-east-1`), and the credentials as `AWS_ACCESS_KEY_ID`
+   and `AWS_SECRET_ACCESS_KEY` (or an `AWS_PROFILE`). The SDK reads them from its default chain.
+3. Without AWS, `LIST_PARSER=fake` reads lists with no network; the tests never call Bedrock.
+
 ### Add a domain class (from B1 on)
 
 1. Put it in `app/Domain/<Context>/` ([architecture.md](architecture.md), "Where things go").

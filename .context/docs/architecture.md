@@ -56,7 +56,7 @@ Checked by `composer check:architecture` (Deptrac, `deptrac.yaml`, run with `--f
 | Repository implementation (Eloquent adapter of a port) | `app/Infrastructure/Persistence/` | `EloquentShoppingListRepository` |
 | Eloquent model, named `*Record` (the framework's `User` aside: the guard and the password broker read it) | `app/Infrastructure/Persistence/Eloquent/` | `StoreRecord`, `SectorRecord` |
 | Floor-plan image decoder | `app/Infrastructure/FloorPlan/` | `GdFloorPlanDecoder`, behind the `FloorPlanDecoder` port |
-| List parser (adapter of `ListTextParser`) | `app/Infrastructure/ListParsing/` | `SplittingListParser`, `NoListParser` |
+| List parser (adapter of `ListTextParser`) | `app/Infrastructure/ListParsing/` | `BedrockNovaListParser`, `SplittingListParser`, `NoListParser` |
 | Controller, form request, resource | `app/Http/` | `ShoppingListController`, `SessionController` |
 | Binding of an interface to its implementation | `app/Providers/` (`AccountServiceProvider`, `AppServiceProvider`, `ListParsingServiceProvider`, `PersistenceServiceProvider`, `StoreManagementServiceProvider`, `VisitServiceProvider`) | |
 
@@ -118,7 +118,10 @@ uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `St
   ([ADR 0010](adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md)).
 - `app/Infrastructure/FloorPlan/` — `GdFloorPlanDecoder` and `GdFloorPlanImage` (GD).
 - `app/Infrastructure/ListParsing/` — #86: `SplittingListParser` (`LIST_PARSER=fake`, deterministic,
-  for development and tests) and `NoListParser` (`none`, the default: reads nothing).
+  for development and tests) and `NoListParser` (`none`, the default: reads nothing). #87:
+  `BedrockNovaListParser` (`bedrock`), one Converse request to Amazon Nova with a forced
+  `record_items` tool, through `aws/aws-sdk-php`; the provider builds its client from
+  `services.list_parser.bedrock`.
 - `app/Infrastructure/Persistence/` — B4 (#7): the Eloquent adapters of the six repository ports
   (`EloquentProductCatalog`, `EloquentShoppingListRepository`, `EloquentStoreRepository`,
   `EloquentAssortmentRepository`, `EloquentStoreGridRepository`, `EloquentRouteCache`), and in

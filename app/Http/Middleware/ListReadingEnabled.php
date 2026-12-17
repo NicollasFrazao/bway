@@ -21,7 +21,7 @@ final class ListReadingEnabled
      * The drivers `ListParsingServiceProvider` binds a parser that reads for; any other driver binds
      * the parser that reads nothing, so it leaves the feature off.
      */
-    public const array DRIVERS = ['fake'];
+    public const array DRIVERS = ['fake', 'bedrock'];
 
     /**
      * Tells whether a parser that reads is configured, so the list page offers the text box.

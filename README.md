@@ -19,7 +19,32 @@ administrators only; and the pages: choose a store, follow the visit sector by s
 off, and the route drawn on the store's layout as SVG; and store management for administrators:
 a store created from its floor plan, its layout and assortment, its routes found on a queue.
 Reading a typed list into products to confirm is behind `LIST_PARSER` (off by default; `fake` for
-local development), see [ADR 0010](.context/docs/adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md).
+local development; `bedrock` for Amazon Nova on Bedrock), see
+[ADR 0010](.context/docs/adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md).
+
+### Reading typed lists with Amazon Nova on Bedrock
+
+In AWS, the owner:
+
+1. picks a region that serves Amazon Nova (for example `us-east-1`) and, in the Bedrock console,
+   makes sure the account can invoke Nova Micro (or Lite) there;
+2. creates an IAM user or role for the app whose only permission is `bedrock:InvokeModel` on that
+   model (`arn:aws:bedrock:<region>::foundation-model/amazon.nova-micro-v1:0`, plus the inference
+   profile if the region needs one);
+3. leaves Bedrock's model invocation logging off, so the lists are not stored in the account.
+
+Then, in the app's `.env` (never committed), sets the driver and the credentials, which the AWS SDK
+reads from its default chain (these variables, a profile, or the role of the machine):
+
+```dotenv
+LIST_PARSER=bedrock
+LIST_PARSER_MODEL=amazon.nova-micro-v1:0   # or amazon.nova-lite-v1:0, or an inference profile id
+LIST_PARSER_REGION=us-east-1
+AWS_ACCESS_KEY_ID=...
+AWS_SECRET_ACCESS_KEY=...
+```
+
+A call costs about $0.00013 with Nova Micro; ADR 0010 has the estimate.
 
 ## Running locally
 

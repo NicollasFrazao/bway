@@ -32,12 +32,21 @@ return [
 
     // Reading a typed list into products to confirm (.context/docs/adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md).
     // `none` turns the feature off: no text box, and its routes answer 404. `fake` splits the text
-    // on lines and commas, for local development and tests.
+    // on lines and commas, for local development and tests. `bedrock` asks Amazon Nova on Bedrock,
+    // with the credentials of the AWS SDK's default chain (environment, profile or role).
     'list_parser' => [
         'driver' => env('LIST_PARSER', 'none'),
         'max_length' => 1000,
         'per_minute' => 5,
         'per_day' => 50,
+        'bedrock' => [
+            'model' => env('LIST_PARSER_MODEL', 'amazon.nova-micro-v1:0'),
+            'region' => env('LIST_PARSER_REGION', 'us-east-1'),
+            // Seconds. The SDK's default retries apply on top of these.
+            'timeout' => 5,
+            'connect_timeout' => 2,
+            'max_tokens' => 1024,
+        ],
     ],
 
     'slack' => [
