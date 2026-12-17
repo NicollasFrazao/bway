@@ -42,7 +42,7 @@ deptrac:
         - name: Vendor
           collectors:
               - type: classLike
-                value: ^(Illuminate|Laravel|Symfony|Psr|Carbon|Doctrine|GuzzleHttp|League|Monolog)\\.*
+                value: ^(Illuminate|Laravel|Symfony|Psr|Carbon|Doctrine|GuzzleHttp|League|Monolog|Aws)\\.*
               - type: classLike
                 value: ^(Pest|PHPUnit|Mockery|Faker)\\.*
     ruleset:

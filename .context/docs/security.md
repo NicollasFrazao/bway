@@ -45,6 +45,11 @@ fixed by a phase of the rewrite:
   characters, and each user may send 5 a minute and 50 a day (`429` beyond). Reading it is off
   unless `LIST_PARSER` names a parser, and its routes answer 404 meanwhile
   ([ADR 0010](adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md)).
+- With `LIST_PARSER=bedrock`, the text goes to Amazon Bedrock, in the configured region, and nowhere
+  else; the request carries the text and the prompt only, no user id or name. The adapter's errors
+  name a reason, never the text. The AWS credentials come from the SDK's default chain on the
+  machine that runs the app (the owner's `.env`, a profile or a role): none is in the repository,
+  and the IAM policy needs only `bedrock:InvokeModel` on the one model.
 - Nothing reaches a list from a typed list without the shopper ticking it, and only products the
   catalogue returns are offered or added.
 
