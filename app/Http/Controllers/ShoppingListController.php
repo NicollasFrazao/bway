@@ -9,6 +9,7 @@ use App\Application\ShoppingList\SearchProducts;
 use App\Application\ShoppingList\ShowShoppingList;
 use App\Domain\Shared\InvalidIdentifier;
 use App\Domain\ShoppingList\DuplicateListItem;
+use App\Http\Middleware\ListReadingEnabled;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -32,7 +33,8 @@ final readonly class ShoppingListController
     ) {}
 
     /**
-     * Shows the list, and the products that match the search term, if one was typed.
+     * Shows the list, the products that match the search term, if one was typed, and the box to
+     * type a whole list when a list parser is configured.
      *
      * @throws AuthenticationException when nobody is signed in.
      * @throws InvalidIdentifier when an id is zero or negative.
@@ -46,6 +48,7 @@ final readonly class ShoppingListController
             'items' => $this->show->handle(SignedInUser::id($request)),
             'search' => $term,
             'products' => $this->search->handle($term),
+            'listReading' => ListReadingEnabled::isOn(),
         ]);
     }
 

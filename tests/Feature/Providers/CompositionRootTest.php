@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Application\Routing\RouteLengthsBetweenSectors;
+use App\Application\ShoppingList\ListTextParser;
 use App\Domain\Catalog\ProductCatalog;
 use App\Domain\FloorPlan\ColorClassifier;
 use App\Domain\FloorPlan\FloorPlanDecoder;
@@ -21,7 +22,10 @@ use App\Domain\Visit\DistanceTable;
 use App\Domain\Visit\RouteLengths;
 use App\Domain\Visit\TwoOptOrdering;
 use App\Domain\Visit\VisitOrderingStrategy;
+use App\Http\Middleware\ListReadingEnabled;
 use App\Infrastructure\FloorPlan\GdFloorPlanDecoder;
+use App\Infrastructure\ListParsing\NoListParser;
+use App\Infrastructure\ListParsing\SplittingListParser;
 use App\Infrastructure\Persistence\EloquentAssortmentRepository;
 use App\Infrastructure\Persistence\EloquentProductCatalog;
 use App\Infrastructure\Persistence\EloquentRouteCache;
@@ -55,4 +59,38 @@ it('orders visits by nearest neighbour improved by 2-opt', function (): void {
     $order = app(VisitOrderingStrategy::class)->order(new SectorId(1), $stops, new DistanceTable($lengths));
 
     expect(array_map(static fn (SectorId $id): int => $id->value, $order))->toBe([3, 2, 4]);
+});
+
+it('binds the list parser of the configured driver, none by default', function (string $driver, string $parser): void {
+    config(['services.list_parser.driver' => $driver]);
+
+    expect(get_debug_type(app(ListTextParser::class)))->toBe($parser);
+})->with([
+    'none' => ['none', NoListParser::class],
+    'fake' => ['fake', SplittingListParser::class],
+    'a typo' => ['Fake', NoListParser::class],
+    'an unknown driver' => ['bedrock', NoListParser::class],
+]);
+
+it('turns reading a typed list on only for a driver bound to a parser that reads', function (string $driver, bool $on): void {
+    config(['services.list_parser.driver' => $driver]);
+
+    expect(ListReadingEnabled::isOn())->toBe($on);
+})->with([
+    'none' => ['none', false],
+    'fake' => ['fake', true],
+    'a typo' => ['Fake', false],
+    'an unknown driver, bound to the parser that reads nothing' => ['bedrock', false],
+]);
+
+it('binds a parser that reads for every driver that turns the feature on', function (): void {
+    foreach (ListReadingEnabled::DRIVERS as $driver) {
+        config(['services.list_parser.driver' => $driver]);
+
+        expect(get_debug_type(app(ListTextParser::class)))->not->toBe(NoListParser::class);
+    }
+});
+
+it('reads no typed list unless configured', function (): void {
+    expect(config('services.list_parser.driver'))->toBe('none');
 });

@@ -18,6 +18,8 @@ sign-up, sign-in with a rate limit, password recovery, each user's own list and 
 administrators only; and the pages: choose a store, follow the visit sector by sector ticking items
 off, and the route drawn on the store's layout as SVG; and store management for administrators:
 a store created from its floor plan, its layout and assortment, its routes found on a queue.
+Reading a typed list into products to confirm is behind `LIST_PARSER` (off by default; `fake` for
+local development), see [ADR 0010](.context/docs/adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md).
 
 ## Running locally
 

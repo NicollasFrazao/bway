@@ -15,12 +15,16 @@ use App\Http\Controllers\Admin\RouteGenerationController;
 use App\Http\Controllers\Admin\SectorController;
 use App\Http\Controllers\Admin\StoreController;
 use App\Http\Controllers\Admin\StoreGridController;
+use App\Http\Controllers\ItemBatchController;
+use App\Http\Controllers\ItemSuggestionController;
 use App\Http\Controllers\ShoppingListController;
 use App\Http\Controllers\ShoppingListItemController;
 use App\Http\Controllers\StoreSelectionController;
 use App\Http\Controllers\VisitController;
 use App\Http\Controllers\VisitMapController;
+use App\Http\Middleware\ListReadingEnabled;
 use App\Providers\AccountServiceProvider;
+use App\Providers\ListParsingServiceProvider;
 use Illuminate\Support\Facades\Route;
 
 // An id in a URL is a positive integer, so the identifiers of the domain accept it.
@@ -57,6 +61,16 @@ Route::middleware('auth')->group(static function (): void {
     Route::delete('/shopping-list/items', [ShoppingListController::class, 'clear'])->name('shopping-list.items.clear');
     Route::delete('/shopping-list/items/{product}', [ShoppingListItemController::class, 'destroy'])
         ->name('shopping-list.items.destroy');
+
+    // Reading a typed list (ADR 0010), 404 while LIST_PARSER is none. The suggestions are a
+    // computation that stores nothing, so they answer 200; the batch of chosen products is a form.
+    Route::middleware(ListReadingEnabled::class)->group(static function (): void {
+        Route::post('/shopping-list/item-suggestions', [ItemSuggestionController::class, 'store'])
+            ->middleware('throttle:'.ListParsingServiceProvider::RATE_LIMITER)
+            ->name('shopping-list.item-suggestions.store');
+        Route::post('/shopping-list/item-batches', [ItemBatchController::class, 'store'])
+            ->name('shopping-list.item-batches.store');
+    });
 
     // B6: choose a store, follow the visit, see it on the map.
     Route::get('/stores', [StoreSelectionController::class, 'index'])->name('stores');

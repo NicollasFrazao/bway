@@ -23,7 +23,7 @@ app/
                    repository interfaces, domain exceptions          (PHP's own classes allowed)
   Application/     use cases (command handlers), DTOs                Domain
   Infrastructure/  Eloquent models and repositories, file storage,   Domain, Application, Laravel,
-                   image reading, queued jobs                        database/ factories
+                   image reading, queued jobs, list parsers          database/ factories
   Http/            controllers, form requests, resources, views      Domain, Application, Laravel
   Console/         developer tooling (context:export, context:check) Laravel
   Providers/       composition root: binds ports to adapters         everything
@@ -52,11 +52,13 @@ Checked by `composer check:architecture` (Deptrac, `deptrac.yaml`, run with `--f
 | Domain exception | `app/Domain/<Context>/` | `DuplicateListItem`, `StoreWithoutEntrance` |
 | Use case and its input/output DTOs | `app/Application/<Context>/` | `AddProductToList`, `PlanVisit` |
 | Application-side adapter of a domain port | `app/Application/<Context>/` | `RouteLengthsBetweenSectors`, behind `RouteLengths` |
+| Port of an outside service a use case calls, with its values and error | `app/Application/<Context>/` | `ListTextParser`, `ItemPhrase`, `ListTextUnreadable` |
 | Repository implementation (Eloquent adapter of a port) | `app/Infrastructure/Persistence/` | `EloquentShoppingListRepository` |
 | Eloquent model, named `*Record` (the framework's `User` aside: the guard and the password broker read it) | `app/Infrastructure/Persistence/Eloquent/` | `StoreRecord`, `SectorRecord` |
 | Floor-plan image decoder | `app/Infrastructure/FloorPlan/` | `GdFloorPlanDecoder`, behind the `FloorPlanDecoder` port |
+| List parser (adapter of `ListTextParser`) | `app/Infrastructure/ListParsing/` | `SplittingListParser`, `NoListParser` |
 | Controller, form request, resource | `app/Http/` | `ShoppingListController`, `SessionController` |
-| Binding of an interface to its implementation | `app/Providers/` (`AccountServiceProvider`, `AppServiceProvider`, `PersistenceServiceProvider`, `StoreManagementServiceProvider`, `VisitServiceProvider`) | |
+| Binding of an interface to its implementation | `app/Providers/` (`AccountServiceProvider`, `AppServiceProvider`, `ListParsingServiceProvider`, `PersistenceServiceProvider`, `StoreManagementServiceProvider`, `VisitServiceProvider`) | |
 
 `<Context>` is a folder per part of the domain, created when its first class arrives: `Shared`
 (identifiers, `Name`, the `DomainError` base), `Account`, `Catalog`, `ShoppingList`, `Store`, `Grid`,
@@ -67,8 +69,9 @@ uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `St
 [ADR 0002](adr/0002-domain-model.md), for mapping and routing in
 [ADR 0003](adr/0003-floor-plan-mapping-and-routing.md), for the visit in
 [ADR 0004](adr/0004-visit-planning.md), for persistence in
-[ADR 0005](adr/0005-persistence.md), and for accounts in
-[ADR 0006](adr/0006-accounts-and-authorisation.md).
+[ADR 0005](adr/0005-persistence.md), for accounts in
+[ADR 0006](adr/0006-accounts-and-authorisation.md), and for reading a typed list in
+[ADR 0010](adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md).
 
 ### Design rules inside the layers
 
@@ -107,8 +110,15 @@ uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `St
   corners, for the map) and `ShoppingList\AcquireItem`; the visit pages call them. B5 (#8) added
   `Account\RegisterAccount`, `SignIn`, `ResetPassword` and `AuthoriseStoreManagement`;
   `ShoppingList\ShowShoppingList`, `AddProductToList`, `RemoveProductFromList`, `ClearShoppingList`
-  and `SearchProducts`; and `Store\ListStores`.
+  and `SearchProducts`; and `Store\ListStores`. #86 added, in `ShoppingList`, the `ListTextParser`
+  port with `ItemPhrase`, `ListTextUnreadable` and its `UnreadableReason`; `SuggestListItems` (the
+  catalogue's products for each phrase of a typed list, as `PhraseSuggestions` of
+  `ProductCandidate`s, storing nothing) and `AddChosenProducts` (the products the shopper ticked,
+  through `AddProductToList`, counted in `ChosenProductsAdded`)
+  ([ADR 0010](adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md)).
 - `app/Infrastructure/FloorPlan/` — `GdFloorPlanDecoder` and `GdFloorPlanImage` (GD).
+- `app/Infrastructure/ListParsing/` — #86: `SplittingListParser` (`LIST_PARSER=fake`, deterministic,
+  for development and tests) and `NoListParser` (`none`, the default: reads nothing).
 - `app/Infrastructure/Persistence/` — B4 (#7): the Eloquent adapters of the six repository ports
   (`EloquentProductCatalog`, `EloquentShoppingListRepository`, `EloquentStoreRepository`,
   `EloquentAssortmentRepository`, `EloquentStoreGridRepository`, `EloquentRouteCache`), and in
@@ -126,12 +136,17 @@ uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `St
 - `app/Http/` — B5 (#8): sign-up, sign-in and out, password recovery (`Controllers/Account/`), the
   signed-in user's own list (`ShoppingListController`, `ShoppingListItemController`, the owner from
   `SignedInUser`), and the store list for administrators (`Controllers/Admin/StoreController`); one
-  form request per form.
+  form request per form. #86 added reading a typed list (`ItemSuggestionController`,
+  `ItemBatchController`, `ReadListRequest`, `AddChosenProductsRequest`), hidden by the
+  `ListReadingEnabled` middleware unless `LIST_PARSER` is one of its `DRIVERS`, the drivers bound to
+  a parser that reads.
 - `app/Console/` — `ContextSurfaces` and the two `context:*` commands (see
   [tooling.md](tooling.md)).
 - `app/Providers/` — the composition root. `AccountServiceProvider` binds the account ports and
   defines the `manage-stores` gate; `AppServiceProvider` binds the floor-plan and routing
   ports (`ColorClassifier`, `FloorPlanDecoder`, `Heuristic`, `Pathfinder`);
+  `ListParsingServiceProvider` binds `ListTextParser` by `services.list_parser.driver` and defines
+  the `list-reading` rate limiter (per user, `per_minute` and `per_day`);
   `PersistenceServiceProvider` binds the six repository ports to their Eloquent adapters;
   `VisitServiceProvider` binds `RouteLengths` and the `VisitOrderingStrategy` (2-opt over nearest
   neighbour). Separate providers keep each within PHPMD's coupling limit.
@@ -146,8 +161,9 @@ uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `St
 ### Route map
 
 Every route follows the HTML routes of [api-conventions.md](api-conventions.md): a resource in the
-path, Laravel's resource actions, no verb or extension, and a `303` after every form. The one
-exception, the authentication routes, is [ADR 0009](adr/0009-resource-routes-for-the-html-application.md).
+path, Laravel's resource actions, no verb or extension, and a `303` after every form. The
+exceptions are the authentication routes ([ADR 0009](adr/0009-resource-routes-for-the-html-application.md))
+and `item-suggestions`, which answers 200 ([ADR 0010](adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md)).
 
 | Method and path | Name | Controller | Who |
 | --- | --- | --- | --- |
@@ -161,6 +177,8 @@ exception, the authentication routes, is [ADR 0009](adr/0009-resource-routes-for
 | `POST /shopping-list/items` | `shopping-list.items.store` | `ShoppingListItemController::store` | signed in |
 | `DELETE /shopping-list/items` | `shopping-list.items.clear` | `ShoppingListController::clear` | signed in |
 | `DELETE /shopping-list/items/{product}` | `shopping-list.items.destroy` | `ShoppingListItemController::destroy` | signed in |
+| `POST /shopping-list/item-suggestions` (`200`, `throttle:list-reading`; 404 while `LIST_PARSER=none`) | `shopping-list.item-suggestions.store` | `ItemSuggestionController::store` | signed in |
+| `POST /shopping-list/item-batches` (404 while `LIST_PARSER=none`) | `shopping-list.item-batches.store` | `ItemBatchController::store` | signed in |
 | `GET /stores` | `stores` | `StoreSelectionController` | signed in |
 | `GET /stores/{store}/visit` | `visit` | `VisitController` | signed in |
 | `PUT /stores/{store}/visit/acquired-items/{product}` | `visit.acquired-items.update` | `AcquiredItemController::update` | signed in |

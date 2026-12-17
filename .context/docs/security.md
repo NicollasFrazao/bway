@@ -40,6 +40,13 @@ fixed by a phase of the rewrite:
 - A sign-in answers the same, and takes as long, for an unknown email and a wrong password; the
   recovery form answers the same whether or not the email has an account.
 - The session id is renewed on sign-in and the session invalidated on sign-out.
+- A typed list is never stored: not in the database, not in the session (a refused form does not
+  flash `list_text`), not in a log (a parser failure logs its reason only). It is at most 1,000
+  characters, and each user may send 5 a minute and 50 a day (`429` beyond). Reading it is off
+  unless `LIST_PARSER` names a parser, and its routes answer 404 meanwhile
+  ([ADR 0010](adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md)).
+- Nothing reaches a list from a typed list without the shopper ticking it, and only products the
+  catalogue returns are offered or added.
 
 ## Checks
 
