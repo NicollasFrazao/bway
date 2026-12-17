@@ -5,7 +5,9 @@
         @foreach ($suggestions as $suggestion)
             <fieldset>
                 <legend>{{ $suggestion->phrase->fragment }}</legend>
-                @if ($suggestion->candidates === [])
+                @if ($suggestion->offeredElsewhere)
+                    <p class="muted">{{ __('shopping-list.reading.offered_elsewhere') }}</p>
+                @elseif ($suggestion->candidates === [])
                     <p class="muted">{{ __('shopping-list.reading.not_found') }}</p>
                 @else
                     <ul>

@@ -138,7 +138,8 @@ uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `St
   `SignedInUser`), and the store list for administrators (`Controllers/Admin/StoreController`); one
   form request per form. #86 added reading a typed list (`ItemSuggestionController`,
   `ItemBatchController`, `ReadListRequest`, `AddChosenProductsRequest`), hidden by the
-  `ListReadingEnabled` middleware while `LIST_PARSER` is `none`.
+  `ListReadingEnabled` middleware unless `LIST_PARSER` is one of its `DRIVERS`, the drivers bound to
+  a parser that reads.
 - `app/Console/` — `ContextSurfaces` and the two `context:*` commands (see
   [tooling.md](tooling.md)).
 - `app/Providers/` — the composition root. `AccountServiceProvider` binds the account ports and

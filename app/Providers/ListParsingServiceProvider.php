@@ -26,7 +26,8 @@ final class ListParsingServiceProvider extends ServiceProvider
 
     /**
      * Binds the parser of the configured driver, read when the parser is resolved: `fake` splits the
-     * text, anything else reads nothing.
+     * text, anything else reads nothing. A driver added here goes in `ListReadingEnabled::DRIVERS`
+     * too, which turns the feature on.
      */
     public function register(): void
     {

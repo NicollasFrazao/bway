@@ -103,15 +103,39 @@ it('offers nothing for a phrase the catalogue does not have', function (): void 
         ->and(($suggestions[0] ?? null)?->phrase->fragment)->toBe('caviar');
 });
 
-it('offers each product once in the whole list, and each phrase once', function (): void {
+it('offers each product once in the whole list, and each phrase once, saying where a phrase\'s products went', function (): void {
     $catalog = groceries('Rice', 'Rice flour', 'Rice milk');
 
-    $offers = offers(suggest(ScriptedListParser::reading('rice', 'RICE', 'rice m'), $catalog));
+    $suggestions = suggest(ScriptedListParser::reading('rice', 'RICE', 'rice m'), $catalog);
 
-    expect($offers)->toBe([
+    expect(offers($suggestions))->toBe([
         'rice' => ['Rice [x]', 'Rice flour', 'Rice milk'],
         'rice m' => [],
-    ]);
+    ])->and(($suggestions[1] ?? null)?->offeredElsewhere)->toBeTrue();
+});
+
+it('offers and ticks a product under the phrase that is its exact name, even after a phrase it also matches', function (): void {
+    $suggestions = suggest(ScriptedListParser::reading('rice', 'rice flour'), groceries('Rice', 'Rice flour'));
+
+    expect(offers($suggestions))->toBe(['rice' => ['Rice [x]'], 'rice flour' => ['Rice flour [x]']])
+        ->and(array_map(static fn (PhraseSuggestions $suggestion): bool => $suggestion->offeredElsewhere, $suggestions))
+        ->toBe([false, false]);
+});
+
+it('gives a tie to the earlier phrase, and does not tick what is left of several matches', function (): void {
+    $suggestions = suggest(ScriptedListParser::reading('ric', 'rice', 'caviar'), groceries('Rice', 'Rice flour'));
+
+    expect(offers($suggestions))->toBe(['ric' => ['Rice flour'], 'rice' => ['Rice [x]'], 'caviar' => []])
+        ->and(array_map(static fn (PhraseSuggestions $suggestion): bool => $suggestion->offeredElsewhere, $suggestions))
+        ->toBe([false, false, false]);
+});
+
+it('says so when every product a phrase matches is offered under an earlier phrase', function (): void {
+    $suggestions = suggest(ScriptedListParser::reading('rice', 'ric'), groceries('Rice', 'Rice flour'));
+
+    expect(offers($suggestions))->toBe(['rice' => ['Rice [x]', 'Rice flour'], 'ric' => []])
+        ->and(array_map(static fn (PhraseSuggestions $suggestion): bool => $suggestion->offeredElsewhere, $suggestions))
+        ->toBe([false, true]);
 });
 
 it('marks the products on the list already and does not tick them', function (): void {

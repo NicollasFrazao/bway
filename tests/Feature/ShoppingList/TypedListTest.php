@@ -97,6 +97,18 @@ it('answers the suggestions with 200, ticking the clear matches, and stores noth
     expect(namesOnList($shopper))->toBe(['Bananas']);
 });
 
+it('offers a product under the line that names it, and says when a line\'s products are offered under another', function (): void {
+    readingOn();
+
+    actingAs(User::factory()->create())
+        ->post('/shopping-list/item-suggestions', ['list_text' => "rice, rice flour\nric"])
+        ->assertOk()
+        ->assertSeeInOrder(['rice', 'Rice', 'rice flour', 'Rice flour', 'ric', 'Its products are offered under another line of your list.'])
+        ->assertSee('value="1" checked', false)
+        ->assertSee('value="2" checked', false)
+        ->assertDontSee('Not found in the catalogue.');
+});
+
 it('adds the confirmed products and counts those on the list and those outside the catalogue', function (): void {
     readingOn();
     $shopper = User::factory()->create();

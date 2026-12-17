@@ -44,7 +44,8 @@ final readonly class SuggestListItems
 
     /**
      * Returns the suggestions of each phrase, in the order typed: the exact match first, then the
-     * names that start with the phrase, then the rest; each product offered once in the whole list.
+     * names that start with the phrase, then the rest. Each product is offered once in the whole
+     * list, under the phrase it matches best (on a tie, the earlier phrase).
      *
      * @return list<PhraseSuggestions>
      *
@@ -54,27 +55,69 @@ final readonly class SuggestListItems
     public function handle(UserId $owner, string $text): array
     {
         $list = $this->lists->forOwner($owner);
-        $offered = [];
+        $phrases = $this->phrases($text);
+        $found = array_map(
+            fn (ItemPhrase $phrase): array => $this->catalog->search($phrase->name),
+            $phrases,
+        );
+        $homes = $this->homes($phrases, $found);
         $suggestions = [];
 
-        foreach ($this->phrases($text) as $phrase) {
+        foreach ($phrases as $index => $phrase) {
+            $matches = $found[$index] ?? [];
             $products = array_slice(
-                array_values(array_filter(
-                    $this->ranked($phrase->name),
-                    static fn (Product $product): bool => ! isset($offered[$product->id->value]),
-                )),
+                $this->ranked(
+                    array_values(array_filter(
+                        $matches,
+                        static fn (Product $product): bool => ($homes[$product->id->value] ?? null) === $index,
+                    )),
+                    $phrase->name,
+                ),
                 0,
                 self::MAX_CANDIDATES,
             );
 
-            foreach ($products as $product) {
-                $offered[$product->id->value] = true;
-            }
-
-            $suggestions[] = new PhraseSuggestions($phrase, $this->candidates($phrase, $products, $list));
+            $suggestions[] = new PhraseSuggestions(
+                $phrase,
+                $this->candidates($phrase, $products, count($matches) === 1, $list),
+                count($matches),
+            );
         }
 
         return $suggestions;
+    }
+
+    /**
+     * Picks, for each product found, the phrase it matches best: exactly, then by its start, then
+     * anywhere; on a tie, the earlier phrase.
+     *
+     * @param  list<ItemPhrase>  $phrases
+     * @param  list<list<Product>>  $found  The products the catalogue found for each phrase.
+     * @return array<int, int> The index of each product's phrase, by product id.
+     */
+    private function homes(array $phrases, array $found): array
+    {
+        $homes = [];
+        $ranks = [];
+
+        foreach ($phrases as $index => $phrase) {
+            foreach ($found[$index] ?? [] as $product) {
+                $id = $product->id->value;
+                $rank = $this->rank($product, $phrase->name);
+
+                if (
+                    isset($ranks[$id])
+                    && $rank >= $ranks[$id]
+                ) {
+                    continue;
+                }
+
+                $ranks[$id] = $rank;
+                $homes[$id] = $index;
+            }
+        }
+
+        return $homes;
     }
 
     /**
@@ -96,13 +139,13 @@ final readonly class SuggestListItems
     }
 
     /**
-     * Finds the products that match the name, ranked; within a rank, the catalogue's order.
+     * Ranks the products against the name; within a rank, the catalogue's order.
      *
+     * @param  list<Product>  $products
      * @return list<Product>
      */
-    private function ranked(string $name): array
+    private function ranked(array $products, string $name): array
     {
-        $products = $this->catalog->search($name);
         usort(
             $products,
             fn (Product $a, Product $b): int => $this->rank($a, $name) <=> $this->rank($b, $name),
@@ -126,15 +169,16 @@ final readonly class SuggestListItems
     }
 
     /**
-     * Turns the products of one phrase into candidates, ticking the exact match or the only one.
+     * Turns the products of one phrase into candidates, ticking the exact match, or the product
+     * when it is the only one the catalogue found for the phrase.
      *
      * @param  list<Product>  $products
+     * @param  bool  $isOnly  Whether the catalogue found a single product for the phrase.
      * @return list<ProductCandidate>
      */
-    private function candidates(ItemPhrase $phrase, array $products, ShoppingList $list): array
+    private function candidates(ItemPhrase $phrase, array $products, bool $isOnly, ShoppingList $list): array
     {
         $hasExact = $products !== [] && $this->rank($products[0], $phrase->name) === self::EXACT;
-        $isOnly = count($products) === 1;
 
         return array_map(
             function (Product $product) use ($phrase, $list, $hasExact, $isOnly): ProductCandidate {

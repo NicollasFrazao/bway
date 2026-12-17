@@ -25,6 +25,7 @@ return [
         'title' => 'Confirm the products',
         'intro' => 'Tick the products to add. Nothing is added until you confirm.',
         'not_found' => 'Not found in the catalogue.',
+        'offered_elsewhere' => 'Its products are offered under another line of your list.',
         'on_list' => 'on your list already',
         'confirm' => 'Add the chosen products',
         'back' => 'Back to the list',

@@ -33,8 +33,9 @@ JavaScript ([ADR 0007](0007-web-interface.md)).
 - **The shopper confirms; the catalogue decides.**
   - `SuggestListItems` looks every phrase up with `ProductCatalog::search` and offers only products
     the catalogue returns: the exact name first, then names that start with the phrase, then the rest;
-    at most 5 a phrase and 30 phrases a list; each product offered once; a phrase with nothing found
-    says so. It ticks only an exact match or the only match, never a product already on the list,
+    at most 5 a phrase and 30 phrases a list; each product offered once, under the phrase it matches
+    best (on a tie, the earlier phrase); a phrase with nothing found says so, and a phrase whose
+    products are all offered under other phrases says that instead. It ticks only an exact match or the only match, never a product already on the list,
     which it marks. It stores nothing.
   - `AddChosenProducts` adds the ticked ids through `AddProductToList`, so the catalogue is checked
     again, and counts what was added, what was on the list already and what is unknown.

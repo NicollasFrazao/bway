@@ -22,6 +22,7 @@ use App\Domain\Visit\DistanceTable;
 use App\Domain\Visit\RouteLengths;
 use App\Domain\Visit\TwoOptOrdering;
 use App\Domain\Visit\VisitOrderingStrategy;
+use App\Http\Middleware\ListReadingEnabled;
 use App\Infrastructure\FloorPlan\GdFloorPlanDecoder;
 use App\Infrastructure\ListParsing\NoListParser;
 use App\Infrastructure\ListParsing\SplittingListParser;
@@ -67,8 +68,28 @@ it('binds the list parser of the configured driver, none by default', function (
 })->with([
     'none' => ['none', NoListParser::class],
     'fake' => ['fake', SplittingListParser::class],
+    'a typo' => ['Fake', NoListParser::class],
     'an unknown driver' => ['bedrock', NoListParser::class],
 ]);
+
+it('turns reading a typed list on only for a driver bound to a parser that reads', function (string $driver, bool $on): void {
+    config(['services.list_parser.driver' => $driver]);
+
+    expect(ListReadingEnabled::isOn())->toBe($on);
+})->with([
+    'none' => ['none', false],
+    'fake' => ['fake', true],
+    'a typo' => ['Fake', false],
+    'an unknown driver, bound to the parser that reads nothing' => ['bedrock', false],
+]);
+
+it('binds a parser that reads for every driver that turns the feature on', function (): void {
+    foreach (ListReadingEnabled::DRIVERS as $driver) {
+        config(['services.list_parser.driver' => $driver]);
+
+        expect(get_debug_type(app(ListTextParser::class)))->not->toBe(NoListParser::class);
+    }
+});
 
 it('reads no typed list unless configured', function (): void {
     expect(config('services.list_parser.driver'))->toBe('none');
