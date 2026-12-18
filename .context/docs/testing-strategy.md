@@ -64,7 +64,7 @@ Unit tests never touch the database, so `tests/Unit/` runs without the stack.
   keeps the stores pushed, `FixedRouteLengths` the pairs asked for, `ImmediateTransaction` runs the
   work at once, `PrefixHasher` makes readable hashes and counts the checks spent on unknown emails,
   `ScriptedListParser` answers the phrases or the failure a test scripts and keeps the texts it was
-  given).
+  given, `tests/Support/FixtureListParser.php` replays the phrases of the list parser fixture).
   A mock or a Laravel fake is for an interaction the test is about, not for supplying data:
   `Mockery::spy` checks that the decoy hash is made once (`FrameworkPasswordHasherTest.php`),
   `Notification::fake()` that a reset link is sent.
@@ -129,6 +129,29 @@ binding of 2-opt over nearest neighbour, gives 3, 5, 6, 10, 11 (1,193 steps), th
 120 orders, with the items grouped by sector and the unsold product reported.
 [ADR 0004](adr/0004-visit-planning.md) records why.
 
+## The list parser fixture
+
+`tests/Fixtures/list-parser/lists.json` holds 32 typed lists in Portuguese, written against the
+seeded catalogue: typos, brand names, plurals, quantities, one item a line and comma- or
+semicolon-separated, and products the catalogue does not have. Each entry has its `text`, the
+`expected` catalogue names (an item outside the catalogue expects nothing) and the `phrases` an ideal
+parser answers. `php artisan list-parser:evaluate` measures the configured parser against it; the
+owner runs that against Bedrock by hand ([ADR 0010](adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md)).
+
+CI never calls a model. `tests/Support/FixtureListParser.php` replays each entry's `phrases`, and:
+
+- `tests/Feature/ShoppingList/ListParserFixtureTest.php` runs every entry through `SuggestListItems`
+  and `AddChosenProducts` on the seeded catalogue: every expected product is suggested and ticked,
+  nothing else is ticked, a phrase outside the catalogue gets no candidate, and the ticked products
+  end up on the list. It tests the matching, not the model: a change to the ranking or the ticking
+  that loses a product of the fixture fails here.
+- `tests/Feature/Console/EvaluateListParserCommandTest.php` runs the command on the replay (100%
+  precision and recall), on a scripted parser that misses and over-ticks, on a parser that fails, and
+  on every kind of fixture it refuses.
+
+A list added to the fixture names only products of `ProductCatalogSeeder`, by their exact name, and
+gives the phrases an ideal parser would answer; the feature test then checks it.
+
 ## What each phase must test
 
 | Phase | Tests |
@@ -141,13 +164,15 @@ binding of 2-opt over nearest neighbour, gives 3, 5, 6, 10, 11 (1,193 steps), th
 | B6 web interface | The main flow on the seeded store 1 (`tests/Feature/Visit/`): the store choice, the visit in walking order with the unsold item, ticking an item off and the plan without it, the map with one walk highlighted and one polyline per walk, a store not mapped, ids that are not positive; `MapVisit` on drawn shops, a bending walk kept to its corners |
 | B7 store management | The admin flow over HTTP with real PNG plans (`tests/Support/PngFloorPlan.php`, `tests/Feature/Admin/StoreLayoutTest.php`): a store created from its plan, every refused plan and entrance writing nothing, sectors and partitions added, moved and removed, an overlap and the entrance's removal refused, the assortment, the queued route generation with the unreachable sectors listed, a new plan forgetting the routes; the use cases on in-memory adapters (`tests/Support/StoreKit.php`); the repository contracts for `add`, `save`, `next*Id`, the assortment's `save` and the cache's unreachable pairs |
 | Typed list (#86) | `SuggestListItems` and `AddChosenProducts` on in-memory adapters with `ScriptedListParser` (`tests/Unit/Application/ShoppingList/ListReadingUseCasesTest.php`): the exact match ranked first and ticked, the only match ticked, several matches not ticked, no match, each product and phrase once with each product under the phrase it matches best, a phrase whose products are all offered elsewhere told from one with none, products on the list marked, the 5 and 30 limits, every failure reason let through, nothing stored; the parsers (`tests/Feature/Infrastructure/ListParsing/`); over HTTP (`tests/Feature/ShoppingList/TypedListTest.php`): 404 and no text box with `LIST_PARSER=none`, the suggestions answered 200 storing nothing, the batch adding only catalogue products with its counts, every failure ending on the list page with the fallback message and a warning holding the reason only, a text over 1,000 characters refused without reaching the parser or the session, `429` past the per-minute and the per-day limits; #87: `BedrockNovaListParser` against the AWS SDK's `MockHandler`, with no network and no credentials (`tests/Feature/Infrastructure/ListParsing/BedrockNovaListParserTest.php`): one Converse request carrying the model id, the prompt, the forced `record_items` tool with its schema, `maxTokens` and temperature 0; a tool answer read into phrases; a timeout, throttling, a refusal or another stop reason, a missing or malformed tool input, an empty list and missing access each mapped to their reason without the text in the message; the `bedrock` binding in the composition root |
+| Parser evaluation (#88) | The fixture replayed by `FixtureListParser` through the matching and the confirmation on the seeded catalogue (`tests/Feature/ShoppingList/ListParserFixtureTest.php`); `list-parser:evaluate` printing the misses of each list, precision and recall, a list the parser cannot read, a relative `--fixture`, and failing only on a fixture that is missing, not JSON, malformed or expecting a product the catalogue does not have (`tests/Feature/Console/EvaluateListParserCommandTest.php`) |
 | Routes (#68) | Each route of [ADR 0009](adr/0009-resource-routes-for-the-html-application.md) under its new path and name, the paths it left answering 404 (405 where only the method changed), a `303` after every successful form and a `302` kept for a `GET` (`tests/Feature/Http/ResourceRoutesTest.php` and the `assertStatus(303)` of each flow), and acquiring the same item twice leaving it acquired once (`tests/Feature/Visit/VisitTest.php`) |
 
 ## Today
 
-692 tests (datasets counted one per case): the welcome page and the health route, the route map and
+737 tests (datasets counted one per case): the welcome page and the health route, the route map and
 the `303` after every form, the `context:*`
-commands and their classes, the user model (password hashing, hidden attributes), the accounts and
+commands and their classes, `list-parser:evaluate` and the fixture of the list parser replayed on the
+seeded catalogue (#88), the user model (password hashing, hidden attributes), the accounts and
 the list and store pages of B5 (sign-up, sign-in, rate limits, password reset, a user's own list,
 the `manage-stores` gate, CSRF), reading a typed list (#86: the suggestions, the confirmed batch, the
 parser failures, the length and rate limits, the parsers, and #87's Bedrock adapter on the SDK's

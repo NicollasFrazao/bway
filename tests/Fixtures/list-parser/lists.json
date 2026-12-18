@@ -1,0 +1,319 @@
+[
+    {
+        "text": "arroz\nfeijão\nóleo\nsal\naçúcar",
+        "expected": ["Rice", "Beans", "Cooking oil", "Sugar"],
+        "phrases": [
+            {"name": "rice", "fragment": "arroz"},
+            {"name": "beans", "fragment": "feijão"},
+            {"name": "cooking oil", "fragment": "óleo"},
+            {"name": "salt", "fragment": "sal"},
+            {"name": "sugar", "fragment": "açúcar"}
+        ]
+    },
+    {
+        "text": "2 kg de arroz, 1 kg de feijão, 3 pacotes de macarrão",
+        "expected": ["Rice", "Beans", "Pasta"],
+        "phrases": [
+            {"name": "rice", "fragment": "2 kg de arroz"},
+            {"name": "beans", "fragment": "1 kg de feijão"},
+            {"name": "pasta", "fragment": "3 pacotes de macarrão"}
+        ]
+    },
+    {
+        "text": "arros\nfeijao\nmacarao\nleiti\npão de forma",
+        "expected": ["Rice", "Beans", "Pasta", "Milk", "Bread loaf"],
+        "phrases": [
+            {"name": "rice", "fragment": "arros"},
+            {"name": "beans", "fragment": "feijao"},
+            {"name": "pasta", "fragment": "macarao"},
+            {"name": "milk", "fragment": "leiti"},
+            {"name": "bread loaf", "fragment": "pão de forma"}
+        ]
+    },
+    {
+        "text": "Coca-Cola 2L, Nescau, Omo, Bombril",
+        "expected": ["Soft drinks", "Chocolate powder", "Laundry powder", "Steel wool"],
+        "phrases": [
+            {"name": "soft drinks", "fragment": "Coca-Cola 2L"},
+            {"name": "chocolate powder", "fragment": "Nescau"},
+            {"name": "laundry powder", "fragment": "Omo"},
+            {"name": "steel wool", "fragment": "Bombril"}
+        ]
+    },
+    {
+        "text": "6 ovos\n1 dúzia de bananas\n4 maçãs\nuvas",
+        "expected": ["Eggs", "Bananas", "Apples", "Grapes"],
+        "phrases": [
+            {"name": "eggs", "fragment": "6 ovos"},
+            {"name": "bananas", "fragment": "1 dúzia de bananas"},
+            {"name": "apples", "fragment": "4 maçãs"},
+            {"name": "grapes", "fragment": "uvas"}
+        ]
+    },
+    {
+        "text": "- tomate\n- cebola\n- alho\n- batata\n- cenoura",
+        "expected": ["Tomatoes", "Onions", "Garlic", "Potatoes", "Carrots"],
+        "phrases": [
+            {"name": "tomatoes", "fragment": "tomate"},
+            {"name": "onions", "fragment": "cebola"},
+            {"name": "garlic", "fragment": "alho"},
+            {"name": "potatoes", "fragment": "batata"},
+            {"name": "carrots", "fragment": "cenoura"}
+        ]
+    },
+    {
+        "text": "papel higiênico, pasta de dente, sabonete, shampoo, desodorante",
+        "expected": ["Toilet paper", "Toothpaste", "Soap", "Shampoo", "Deodorant"],
+        "phrases": [
+            {"name": "toilet paper", "fragment": "papel higiênico"},
+            {"name": "toothpaste", "fragment": "pasta de dente"},
+            {"name": "soap", "fragment": "sabonete"},
+            {"name": "shampoo", "fragment": "shampoo"},
+            {"name": "deodorant", "fragment": "desodorante"}
+        ]
+    },
+    {
+        "text": "quinoa, tofu, leite de amêndoas",
+        "expected": [],
+        "phrases": [
+            {"name": "quinoa", "fragment": "quinoa"},
+            {"name": "tofu", "fragment": "tofu"},
+            {"name": "almond milk", "fragment": "leite de amêndoas"}
+        ]
+    },
+    {
+        "text": "cerveja Heineken 12 latas\ncarvão\ngelo\nlinguiça",
+        "expected": ["Beer", "Ice", "Pork sausage"],
+        "phrases": [
+            {"name": "beer", "fragment": "cerveja Heineken 12 latas"},
+            {"name": "charcoal", "fragment": "carvão"},
+            {"name": "ice", "fragment": "gelo"},
+            {"name": "pork sausage", "fragment": "linguiça"}
+        ]
+    },
+    {
+        "text": "Leite Moça, creme de leite, chocolate em pó, granulado",
+        "expected": ["Condensed milk", "Cream", "Chocolate powder"],
+        "phrases": [
+            {"name": "condensed milk", "fragment": "Leite Moça"},
+            {"name": "cream", "fragment": "creme de leite"},
+            {"name": "chocolate powder", "fragment": "chocolate em pó"},
+            {"name": "sprinkles", "fragment": "granulado"}
+        ]
+    },
+    {
+        "text": "fraldas Pampers, lenço umedecido, pomada para assadura",
+        "expected": ["Disposable nappies", "Wet wipes"],
+        "phrases": [
+            {"name": "disposable nappies", "fragment": "fraldas Pampers"},
+            {"name": "wet wipes", "fragment": "lenço umedecido"},
+            {"name": "nappy rash ointment", "fragment": "pomada para assadura"}
+        ]
+    },
+    {
+        "text": "detergente\nágua sanitária\namaciante\nsabão em pó\nesponja de aço",
+        "expected": ["Dish soap", "Bleach", "Fabric softener", "Laundry powder", "Steel wool"],
+        "phrases": [
+            {"name": "dish soap", "fragment": "detergente"},
+            {"name": "bleach", "fragment": "água sanitária"},
+            {"name": "fabric softener", "fragment": "amaciante"},
+            {"name": "laundry powder", "fragment": "sabão em pó"},
+            {"name": "steel wool", "fragment": "esponja de aço"}
+        ]
+    },
+    {
+        "text": "1 frango inteiro, 500g carne moída, peixe",
+        "expected": ["Chicken", "Minced beef", "Fish"],
+        "phrases": [
+            {"name": "chicken", "fragment": "1 frango inteiro"},
+            {"name": "minced beef", "fragment": "500g carne moída"},
+            {"name": "fish", "fragment": "peixe"}
+        ]
+    },
+    {
+        "text": "maçã, laranja, limão, pera, pêssego",
+        "expected": ["Apples", "Oranges", "Lemons", "Pears", "Peaches"],
+        "phrases": [
+            {"name": "apples", "fragment": "maçã"},
+            {"name": "oranges", "fragment": "laranja"},
+            {"name": "lemons", "fragment": "limão"},
+            {"name": "pears", "fragment": "pera"},
+            {"name": "peaches", "fragment": "pêssego"}
+        ]
+    },
+    {
+        "text": "iogurte Danone, queijo mussarela, presunto, manteiga",
+        "expected": ["Yoghurt", "Mozzarella", "Ham", "Butter"],
+        "phrases": [
+            {"name": "yoghurt", "fragment": "iogurte Danone"},
+            {"name": "mozzarella", "fragment": "queijo mussarela"},
+            {"name": "ham", "fragment": "presunto"},
+            {"name": "butter", "fragment": "manteiga"}
+        ]
+    },
+    {
+        "text": "café Pilão\nfiltro de papel\nadoçante",
+        "expected": ["Coffee", "Sweetener"],
+        "phrases": [
+            {"name": "coffee", "fragment": "café Pilão"},
+            {"name": "paper filters", "fragment": "filtro de papel"},
+            {"name": "sweetener", "fragment": "adoçante"}
+        ]
+    },
+    {
+        "text": "refri, suco de laranja, água mineral",
+        "expected": ["Soft drinks", "Juice", "Water"],
+        "phrases": [
+            {"name": "soft drinks", "fragment": "refri"},
+            {"name": "juice", "fragment": "suco de laranja"},
+            {"name": "water", "fragment": "água mineral"}
+        ]
+    },
+    {
+        "text": "vinho tinto, espumante, vodka Absolut",
+        "expected": ["Wine", "Sparkling wine", "Vodka"],
+        "phrases": [
+            {"name": "wine", "fragment": "vinho tinto"},
+            {"name": "sparkling wine", "fragment": "espumante"},
+            {"name": "vodka", "fragment": "vodka Absolut"}
+        ]
+    },
+    {
+        "text": "alface\nrúcula\nagrião\ncouve\ncoentro",
+        "expected": ["Lettuce", "Rocket", "Watercress", "Kale", "Coriander"],
+        "phrases": [
+            {"name": "lettuce", "fragment": "alface"},
+            {"name": "rocket", "fragment": "rúcula"},
+            {"name": "watercress", "fragment": "agrião"},
+            {"name": "kale", "fragment": "couve"},
+            {"name": "coriander", "fragment": "coentro"}
+        ]
+    },
+    {
+        "text": "ração Pedigree 10kg, areia de gato, petisco pro cachorro",
+        "expected": ["Dog food"],
+        "phrases": [
+            {"name": "dog food", "fragment": "ração Pedigree 10kg"},
+            {"name": "cat litter", "fragment": "areia de gato"},
+            {"name": "dog treats", "fragment": "petisco pro cachorro"}
+        ]
+    },
+    {
+        "text": "pilhas AA, lâmpada LED, chinelo havaianas",
+        "expected": ["Batteries", "Flip-flops"],
+        "phrases": [
+            {"name": "batteries", "fragment": "pilhas AA"},
+            {"name": "light bulbs", "fragment": "lâmpada LED"},
+            {"name": "flip-flops", "fragment": "chinelo havaianas"}
+        ]
+    },
+    {
+        "text": "pizza congelada; lasanha; nuggets Sadia; batata frita congelada",
+        "expected": ["Pizza", "Lasagne", "Nuggets", "Frozen chips"],
+        "phrases": [
+            {"name": "pizza", "fragment": "pizza congelada"},
+            {"name": "lasagne", "fragment": "lasanha"},
+            {"name": "nuggets", "fragment": "nuggets Sadia"},
+            {"name": "frozen chips", "fragment": "batata frita congelada"}
+        ]
+    },
+    {
+        "text": "farinha de trigo, fermento, ovos, leite, açúcar, chocolate",
+        "expected": ["Wheat flour", "Yeast", "Eggs", "Milk", "Sugar", "Chocolate"],
+        "phrases": [
+            {"name": "wheat flour", "fragment": "farinha de trigo"},
+            {"name": "yeast", "fragment": "fermento"},
+            {"name": "eggs", "fragment": "ovos"},
+            {"name": "milk", "fragment": "leite"},
+            {"name": "sugar", "fragment": "açúcar"},
+            {"name": "chocolate", "fragment": "chocolate"}
+        ]
+    },
+    {
+        "text": "Toddynho x6, bolacha recheada, salgadinho Ruffles",
+        "expected": ["Chocolate milk", "Cookies", "Crisps"],
+        "phrases": [
+            {"name": "chocolate milk", "fragment": "Toddynho x6"},
+            {"name": "cookies", "fragment": "bolacha recheada"},
+            {"name": "crisps", "fragment": "salgadinho Ruffles"}
+        ]
+    },
+    {
+        "text": "melancia\nmamão\nabacaxi\nmanga\nmaracujá",
+        "expected": ["Watermelon", "Papaya", "Pineapple", "Mango", "Passion fruit"],
+        "phrases": [
+            {"name": "watermelon", "fragment": "melancia"},
+            {"name": "papaya", "fragment": "mamão"},
+            {"name": "pineapple", "fragment": "abacaxi"},
+            {"name": "mango", "fragment": "manga"},
+            {"name": "passion fruit", "fragment": "maracujá"}
+        ]
+    },
+    {
+        "text": "Gatorade, Red Bull, água de coco",
+        "expected": ["Sports drink", "Energy drink", "Coconut water"],
+        "phrases": [
+            {"name": "sports drink", "fragment": "Gatorade"},
+            {"name": "energy drink", "fragment": "Red Bull"},
+            {"name": "coconut water", "fragment": "água de coco"}
+        ]
+    },
+    {
+        "text": "sucrilhos, aveia em flocos, mel, granola",
+        "expected": ["Cereal"],
+        "phrases": [
+            {"name": "cereal", "fragment": "sucrilhos"},
+            {"name": "oats", "fragment": "aveia em flocos"},
+            {"name": "honey", "fragment": "mel"},
+            {"name": "granola", "fragment": "granola"}
+        ]
+    },
+    {
+        "text": "papel toalha, guardanapo, pratos descartáveis, saco de lixo 100L",
+        "expected": ["Paper towels", "Napkins", "Disposable plates", "Bin bags"],
+        "phrases": [
+            {"name": "paper towels", "fragment": "papel toalha"},
+            {"name": "napkins", "fragment": "guardanapo"},
+            {"name": "disposable plates", "fragment": "pratos descartáveis"},
+            {"name": "bin bags", "fragment": "saco de lixo 100L"}
+        ]
+    },
+    {
+        "text": "macarrão integral, arroz integral, azeite extra virgem",
+        "expected": ["Wholewheat pasta", "Brown rice", "Olive oil"],
+        "phrases": [
+            {"name": "wholewheat pasta", "fragment": "macarrão integral"},
+            {"name": "brown rice", "fragment": "arroz integral"},
+            {"name": "olive oil", "fragment": "azeite extra virgem"}
+        ]
+    },
+    {
+        "text": "3x tomati\n2 pct de fejão carioca\n1 lata de milho\nmolho de tomate",
+        "expected": ["Tomatoes", "Beans", "Sweetcorn", "Tomato sauce"],
+        "phrases": [
+            {"name": "tomatoes", "fragment": "3x tomati"},
+            {"name": "beans", "fragment": "2 pct de fejão carioca"},
+            {"name": "sweetcorn", "fragment": "1 lata de milho"},
+            {"name": "tomato sauce", "fragment": "molho de tomate"}
+        ]
+    },
+    {
+        "text": "lâmina de barbear, espuma de barbear, enxaguante bucal, fio dental",
+        "expected": ["Razor blades", "Shaving cream", "Mouthwash", "Dental floss"],
+        "phrases": [
+            {"name": "razor blades", "fragment": "lâmina de barbear"},
+            {"name": "shaving cream", "fragment": "espuma de barbear"},
+            {"name": "mouthwash", "fragment": "enxaguante bucal"},
+            {"name": "dental floss", "fragment": "fio dental"}
+        ]
+    },
+    {
+        "text": "sorvete de chocolate, picolé, chantilly",
+        "expected": ["Ice cream"],
+        "phrases": [
+            {"name": "ice cream", "fragment": "sorvete de chocolate"},
+            {"name": "ice lollies", "fragment": "picolé"},
+            {"name": "whipped cream", "fragment": "chantilly"}
+        ]
+    }
+]

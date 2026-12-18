@@ -66,9 +66,13 @@ dependencies on purpose: every npm package here is a dev dependency (Vite builds
 | --- | --- |
 | `php artisan context:export` | Writes `AGENTS.md`, `.claude/CLAUDE.md` and `.github/copilot-instructions.md` as byte copies of `.context/docs/README.md` |
 | `php artisan context:check` | Fails, naming the surface and the first differing line, when a surface is not a byte copy |
+| `php artisan list-parser:evaluate [--fixture=]` | Runs every list of `tests/Fixtures/list-parser/lists.json` (or `--fixture`) through the bound `ListTextParser` and `SuggestListItems`, and prints the misses of each list and the precision and recall of the candidates ticked in advance; fails only when the fixture cannot be used |
 
-Both live in `app/Console/` (`ContextSurfaces`, `SurfaceDifference`, `SourceMissing` and the two
-commands), so the same gates that guard the application guard them.
+They live in `app/Console/` (`ContextSurfaces`, `SurfaceDifference`, `SourceMissing`, the classes of
+`ListParserEvaluation/` and the three commands), so the same gates that guard the application guard
+them. `list-parser:evaluate` is not part of the gate: CI covers it with the fixture replayed
+(`tests/Feature/Console/EvaluateListParserCommandTest.php`), and the owner runs it against Bedrock
+by hand.
 
 ## Git hooks (husky)
 
