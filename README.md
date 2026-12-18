@@ -46,6 +46,21 @@ AWS_SECRET_ACCESS_KEY=...
 
 A call costs about $0.00013 with Nova Micro; ADR 0010 has the estimate.
 
+#### Measuring the parser before a change ships
+
+`php artisan list-parser:evaluate` runs the 32 Portuguese lists of
+`tests/Fixtures/list-parser/lists.json` through the configured parser and the matching against the
+seeded catalogue, and prints the misses of each list and the precision and recall of the products
+ticked in advance. A pull request that changes the prompt, the model or the matching runs it
+against Bedrock and pastes the result into its description:
+
+```bash
+docker compose exec app php artisan list-parser:evaluate    # with LIST_PARSER=bedrock in .env
+```
+
+It costs one Bedrock call a list, about $0.005 for the whole fixture with Nova Micro. CI runs the
+same fixture with each list's ideal answer replayed, so it checks the matching, never the model.
+
 ## Running locally
 
 Requirements: Docker with Compose v2; Node.js 22 for the git hooks and the JavaScript checks.

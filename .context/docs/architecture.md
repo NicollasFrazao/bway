@@ -25,7 +25,8 @@ app/
   Infrastructure/  Eloquent models and repositories, file storage,   Domain, Application, Laravel,
                    image reading, queued jobs, list parsers          database/ factories
   Http/            controllers, form requests, resources, views      Domain, Application, Laravel
-  Console/         developer tooling (context:export, context:check) Laravel
+  Console/         developer tooling (context:*,                     Domain, Application, Laravel
+                   list-parser:evaluate)
   Providers/       composition root: binds ports to adapters         everything
 ```
 
@@ -38,6 +39,7 @@ Checked by `composer check:architecture` (Deptrac, `deptrac.yaml`, run with `--f
 | `Domain` depends on nothing outside `Domain` | The A* search, the visit order and the list rules are tested in milliseconds, with hand-made grids, and cannot reach I/O or the framework by accident. |
 | `Application` depends only on `Domain` | A use case talks to storage through the repository interfaces declared in `Domain`; swapping Eloquent for anything else touches `Infrastructure` and the provider only. |
 | `Infrastructure` and `Http` never depend on each other | A controller reaches the database only through a use case. |
+| `Console` depends on `Domain`, `Application` and Laravel only | `list-parser:evaluate` runs the use cases through their ports, as a controller does; it never reaches an adapter, so the parser it measures is the one the composition root binds ([ADR 0010](adr/0010-reading-a-typed-list-with-a-model-on-bedrock.md)). |
 | Only `Providers` sees every layer | Bindings live in one place, so the wiring is readable in one file. |
 | Every third-party class belongs to the `Vendor` layer | A dependency on a namespace Deptrac does not know is reported as uncovered and fails the job: a new package has to be classified before it is used. |
 
@@ -143,8 +145,11 @@ uses `Grid`; `Routing` uses `Grid` and `Store`; `Visit` uses `ShoppingList`, `St
   `ItemBatchController`, `ReadListRequest`, `AddChosenProductsRequest`), hidden by the
   `ListReadingEnabled` middleware unless `LIST_PARSER` is one of its `DRIVERS`, the drivers bound to
   a parser that reads.
-- `app/Console/` — `ContextSurfaces` and the two `context:*` commands (see
-  [tooling.md](tooling.md)).
+- `app/Console/` — `ContextSurfaces` and the two `context:*` commands; #88 added
+  `list-parser:evaluate` (`EvaluateListParserCommand`) with `ListParserEvaluation/`: the fixture
+  reader (`EvaluationFixture`, `FixtureList`, `FixtureUnreadable`), `ListParserEvaluator`, which
+  runs `SuggestListItems` on the bound parser over `NoShoppingLists` (always empty, so nothing counts
+  as on a list already), and `ListOutcome` and `EvaluationScore` (see [tooling.md](tooling.md)).
 - `app/Providers/` — the composition root. `AccountServiceProvider` binds the account ports and
   defines the `manage-stores` gate; `AppServiceProvider` binds the floor-plan and routing
   ports (`ColorClassifier`, `FloorPlanDecoder`, `Heuristic`, `Pathfinder`);

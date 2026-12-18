@@ -88,6 +88,19 @@ in [tooling.md](tooling.md).
    and `AWS_SECRET_ACCESS_KEY` (or an `AWS_PROFILE`). The SDK reads them from its default chain.
 3. Without AWS, `LIST_PARSER=fake` reads lists with no network; the tests never call Bedrock.
 
+### Measure the list parser
+
+1. With the parser to measure configured (`LIST_PARSER` in `.env`) and the catalogue seeded:
+   `docker compose exec app php artisan list-parser:evaluate`.
+2. It prints one line per list of `tests/Fixtures/list-parser/lists.json` (`no miss`, or the
+   products missed, the products ticked but not expected and the reason a list was unreadable), then
+   the precision and recall of the products ticked in advance. `--fixture=path/to/lists.json` reads
+   another fixture, absolute or relative to the repository root.
+3. A poor score still exits 0; only a fixture that is missing, is not JSON, is malformed or expects a
+   product the catalogue does not have exits 1.
+4. A pull request that changes the prompt, the model or the matching pastes the result against
+   Bedrock into its description (the README, "Measuring the parser before a change ships").
+
 ### Add a domain class (from B1 on)
 
 1. Put it in `app/Domain/<Context>/` ([architecture.md](architecture.md), "Where things go").

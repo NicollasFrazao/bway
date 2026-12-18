@@ -1,8 +1,9 @@
 # 0010. Reading a typed list with a model on Bedrock, behind a parser port, confirmed by the shopper
 
 - Status: accepted
-- Date: 2026-12-16 (proposed), 2026-12-17 (accepted, with the Bedrock adapter)
-- Issue: [#86](https://github.com/NicollasFrazao/bway/issues/86), [#87](https://github.com/NicollasFrazao/bway/issues/87) (part of [#84](https://github.com/NicollasFrazao/bway/issues/84))
+- Date: 2026-12-16 (proposed), 2026-12-17 (accepted, with the Bedrock adapter), 2026-12-18 (the
+  evaluation of the parser and the `Console` layer rule)
+- Issue: [#86](https://github.com/NicollasFrazao/bway/issues/86), [#87](https://github.com/NicollasFrazao/bway/issues/87), [#88](https://github.com/NicollasFrazao/bway/issues/88) (part of [#84](https://github.com/NicollasFrazao/bway/issues/84))
 
 ## Context
 
@@ -116,6 +117,27 @@ JavaScript ([ADR 0007](0007-web-interface.md)).
     prompts or use them for training; the owner keeps Bedrock's model invocation logging off for this
     account, or it would store the text in their own AWS account.
 
+- **Measuring the parser** (`php artisan list-parser:evaluate`, #88).
+  - **Fixture:** `tests/Fixtures/list-parser/lists.json`, 32 lists in Portuguese written against the
+    seeded catalogue (`ProductCatalogSeeder`): typos, brand names, plurals, quantities, one item a
+    line and comma- or semicolon-separated, and products the catalogue does not have. Each entry
+    holds the `text`, the `expected` catalogue names (resolved to ids by an exact name match, so the
+    fixture does not depend on auto-increment ids; an item outside the catalogue expects nothing),
+    and the `phrases` an ideal parser answers.
+  - **Measure:** each list goes through the bound `ListTextParser` and `SuggestListItems`, over a
+    shopping list that is always empty; the candidates ticked in advance are the prediction, since
+    they are what a shopper who only presses "Add" gets. Precision and recall are counted product by
+    product over the whole fixture; a list the parser cannot read counts as nothing ticked. The
+    command prints the misses of each list and fails only when the fixture cannot be used.
+  - **Who runs it:** the owner, against Bedrock, on a pull request that changes the prompt, the
+    model or the matching, pasting the result into it. CI replays each entry's `phrases`
+    (`tests/Support/FixtureListParser`) through the matching and the confirmation on the seeded
+    catalogue: it tests the matching, never the model.
+  - **Layer rule:** `Console` may now depend on `Domain` and `Application` as well as the framework
+    (`deptrac.yaml`), where [ADR 0001](0001-layered-architecture.md) allowed the framework only. The
+    command runs the use cases through their ports, as a controller does, and never an adapter, so
+    the parser it measures is the one the composition root binds.
+
 ## Alternatives considered
 
 - **Add the products the model names directly.** One step fewer, but a misread or invented product
@@ -132,6 +154,11 @@ JavaScript ([ADR 0007](0007-web-interface.md)).
 - **303 to a suggestions page keyed in the session.** Follows post/redirect/get, at the price of
   keeping the text or its reading in the session, which the privacy rule above forbids.
 - **Keep quantities.** Needs a quantity on `ListItem` and in the visit; out of scope for #84.
+- **Run the evaluation against Bedrock in CI.** It would measure the model on every pull request, at
+  the price of AWS credentials in CI, a cost per run and a check that fails when AWS does; the owner
+  runs it by hand where it matters, and CI checks the deterministic part.
+- **Measure every candidate offered, not the ticked ones.** Recall would look better, but an offered
+  box the shopper has to find and tick is not what the feature promises; the ticked set is.
 
 ## Consequences
 

@@ -23,7 +23,8 @@ deptrac:
           collectors:
               - type: classLike
                 value: ^App\\Http\\.*
-        # Developer tooling (php artisan context:*): no business code.
+        # Developer tooling: php artisan context:* (no business code) and list-parser:evaluate, which
+        # runs the use cases of the application through their ports (ADR 0010).
         - name: Console
           collectors:
               - type: classLike
@@ -59,6 +60,8 @@ deptrac:
             - Application
             - Vendor
         Console:
+            - Domain
+            - Application
             - Vendor
         Providers:
             - Domain

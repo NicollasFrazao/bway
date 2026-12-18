@@ -1,6 +1,7 @@
 # 0001. Layered architecture: Domain, Application, Infrastructure, Http
 
-- Status: accepted
+- Status: accepted; what `app/Console` may depend on is superseded by
+  [ADR 0010](0010-reading-a-typed-list-with-a-model-on-bedrock.md) (`Domain` and `Application` too)
 - Date: 2026-11-01
 - Issue: [#3](https://github.com/NicollasFrazao/bway/issues/3)
 
